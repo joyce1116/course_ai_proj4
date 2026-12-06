@@ -1,0 +1,10 @@
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+data/
+.cache/
+__pycache__/
+*.py[cod]
+.idea/
+*.tmp

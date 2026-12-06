@@ -1,0 +1,67 @@
+{
+  "best_epoch": 35,
+  "best_val_bleu4": 23.530698479857453,
+  "best_val_loss": 2.247739839421745,
+  "epochs_completed": 43,
+  "early_stopped": 1,
+  "train_time_sec": 325.04396484140307,
+  "training_wall_time_sec": 419.1174411261454,
+  "process_wall_time_sec": 459.2418372510001,
+  "setup_time_sec": 40.12439429759979,
+  "val_loss_time_sec": 6.734890233725309,
+  "val_generation_bleu_time_sec": 63.72153590898961,
+  "parameter_counts": {
+    "source_embedding": 2051072,
+    "target_embedding": 1584640,
+    "encoder": 1052672,
+    "decoder": 1052672,
+    "output_layer": 1590830,
+    "total_trainable": 7331886
+  },
+  "data_statistics": {
+    "train": {
+      "samples": 29000,
+      "source": {
+        "tokens": 360634,
+        "min_length": 1,
+        "max_length": 44,
+        "mean_length": 12.435655172413792,
+        "unknown_tokens": 11199,
+        "unknown_rate": 0.031053644415113383,
+        "vocab_size": 8012
+      },
+      "target": {
+        "tokens": 380188,
+        "min_length": 4,
+        "max_length": 41,
+        "mean_length": 13.10993103448276,
+        "unknown_tokens": 4646,
+        "unknown_rate": 0.012220269971698212,
+        "vocab_size": 6190
+      },
+      "loss_target_tokens_including_eos": 409188
+    },
+    "validation": {
+      "samples": 1014,
+      "source": {
+        "tokens": 12804,
+        "min_length": 3,
+        "max_length": 33,
+        "mean_length": 12.627218934911243,
+        "unknown_tokens": 595,
+        "unknown_rate": 0.0464698531708841,
+        "vocab_size": 8012
+      },
+      "target": {
+        "tokens": 13426,
+        "min_length": 4,
+        "max_length": 32,
+        "mean_length": 13.240631163708088,
+        "unknown_tokens": 275,
+        "unknown_rate": 0.020482645612989722,
+        "vocab_size": 6190
+      },
+      "loss_target_tokens_including_eos": 14440
+    }
+  }
+}

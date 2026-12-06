@@ -25,30 +25,6 @@ class TextProcessor:
         tokens = [w for w in self.tokenizers.tokenize(clean, "en") if w not in SPECIALS]
         return clean, tokens
 
-    def settings(self):
-        return {
-            "language": "en", "lowercase": False, "keep_punctuation": True,
-            "unicode_normalization": None, "removed_specials": SPECIALS,
-            "unknown_handling": "remove <unk> as a special token; never replace from the reference",
-            "detokenizer": "nltk.tokenize.treebank.TreebankWordDetokenizer (defaults)",
-            "reference_and_prediction": "saved spaCy en tokenizer -> remove specials -> detokenize -> tokenize",
-            "reference_source": "original English, never vocabulary-encoded reference IDs",
-            "bleu": {"implementation": "nltk.translate.bleu_score.corpus_bleu",
-                     "weights": BLEU_WEIGHTS, "smoothing_function": None, "auto_reweigh": False,
-                     "aggregation": "corpus", "scale": "0-100"},
-            "rouge_l": {"implementation": "token LCS; harmonic mean of precision and recall",
-                        "aggregation": "arithmetic mean of per-sample F1", "stemming": False,
-                        "scale": "0-1", "empty_prediction_f1": 0.0},
-            "empty_or_truncated_samples": "retained in every metric and denominator",
-            "generation": {"strategy": "greedy", "argmax": "full vocabulary; no beam or token suppression",
-                           "stop": "first EOS per row", "limit": "max_new_tokens excludes initial BOS",
-                           "generated_length": "content tokens after removing specials",
-                           "generated_steps": "emitted steps including EOS when present",
-                           "hit_length_limit": "no EOS within max_new_tokens (truncated)",
-                           "reached_max_new_tokens": "emitted exactly max_new_tokens; may include EOS on the final step"},
-        }
-
-
 def bleu(rows, order=4):
     if not rows:
         raise ValueError("Cannot score an empty dataset.")

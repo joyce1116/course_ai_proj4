@@ -8,7 +8,6 @@ or a datasets.DatasetDict saved with save_to_disk. Rows need de/en string fields
 
 import base64
 import csv
-import hashlib
 import json
 import os
 from collections import Counter
@@ -20,11 +19,6 @@ SPLIT_SIZES = {"train": 29000, "validation": 1014, "test": 1000}
 HF_SPLIT_FILES = {"train": "train.jsonl", "validation": "val.jsonl", "test": "test.jsonl"}
 SPECIALS = ["<pad>", "<unk>", "<bos>", "<eos>"]
 SPECIAL_IDS = {token: index for index, token in enumerate(SPECIALS)}
-
-
-def content_hash(value):
-    raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
 def read_json(path):
@@ -88,7 +82,6 @@ def load_raw_splits(source, data_dir, cache_dir, revision="main", splits=None):
         local_only = os.environ.get("HF_HUB_OFFLINE", "").upper() in ("1", "ON", "YES", "TRUE")
         download_revision = revision
         raw = {}
-        provenance["download_method"] = "hf_hub_download; explicit original JSONL filenames"
         provenance["hf_files"] = {}
         for split in splits:
             filename = HF_SPLIT_FILES[split]
@@ -112,8 +105,7 @@ def load_raw_splits(source, data_dir, cache_dir, revision="main", splits=None):
             if (cached_path.parent.parent.name == "snapshots" and len(commit) == 40
                     and all(c in "0123456789abcdef" for c in commit)):
                 download_revision = commit
-                provenance["revision_resolved"] = commit
-            provenance["hf_files"][split] = {"filename": filename, "cache_path": str(cached_path)}
+            provenance["hf_files"][split] = filename
             raw[split] = _read_local_file(cached_path)
     elif source == "local":
         if not root.is_dir():
@@ -149,11 +141,11 @@ def load_raw_splits(source, data_dir, cache_dir, revision="main", splits=None):
             rows.append({"sample_id": index, "split": split, "de": pair["de"], "en": pair["en"]})
         if len(rows) != SPLIT_SIZES[split]:
             raise ValueError(f"{split}: expected {SPLIT_SIZES[split]} original rows, got {len(rows)}.")
-        identities[split] = {"count": len(rows), "sha256": content_hash(rows)}
+        identities[split] = {"count": len(rows)}
         manifest = provenance.get("download_manifest", {})
         expected = manifest.get("splits", {}).get(split)
-        if expected and expected != identities[split]:
-            raise ValueError(f"Local {split} differs from its download manifest.")
+        if expected and expected["count"] != len(rows):
+            raise ValueError(f"Local {split} count differs from its download manifest.")
         result[split] = rows
     provenance["splits"] = identities
     return result, provenance
@@ -171,8 +163,6 @@ class Tokenizers:
                 raise RuntimeError(f"Tokenizer requires spaCy {state['spacy_version']}; got {spacy.__version__}.")
             for lang in self.nlp:
                 blob = base64.b64decode(state["tokenizer_bytes_base64"][lang])
-                if hashlib.sha256(blob).hexdigest() != state["sha256"][lang]:
-                    raise ValueError(f"Corrupt {lang} tokenizer state.")
                 self.nlp[lang].tokenizer.from_bytes(blob)
         self.version = spacy.__version__
 
@@ -182,12 +172,8 @@ class Tokenizers:
     def state(self):
         blobs = {lang: nlp.tokenizer.to_bytes() for lang, nlp in self.nlp.items()}
         return {
-            "implementation": "spacy.blank(lang).tokenizer; persisted bytes",
-            "spacy_version": self.version, "languages": ["de", "en"],
-            "lowercase": False, "unicode_normalization": None, "discard_space_tokens": True,
-            "truncate_input": False, "special_tokens": SPECIAL_IDS,
+            "spacy_version": self.version,
             "tokenizer_bytes_base64": {k: base64.b64encode(v).decode("ascii") for k, v in blobs.items()},
-            "sha256": {k: hashlib.sha256(v).hexdigest() for k, v in blobs.items()},
         }
 
 
@@ -206,10 +192,7 @@ class Vocabulary:
         # Sorting resolves frequency ties independently of dict/set iteration.
         words = sorted((w for w, n in counts.items() if n >= min_freq and w not in SPECIALS),
                        key=lambda w: (-counts[w], w))
-        return cls({"itos": SPECIALS + words, "special_ids": SPECIAL_IDS,
-                    "min_freq": min_freq, "built_from": "train only",
-                    "train_frequencies": dict(sorted(counts.items())),
-                    "ordering": "specials; descending frequency; lexicographic ties"})
+        return cls({"itos": SPECIALS + words, "special_ids": SPECIAL_IDS, "min_freq": min_freq})
 
     def encode(self, words):
         return [self.bos] + [self.stoi.get(w, self.unk) for w in words] + [self.eos]
@@ -244,7 +227,7 @@ class TranslationDataset:
         return self.items[index]
 
     def statistics(self, source_vocab, target_vocab):
-        result = {"samples": len(self), "no_truncation": True, "lengths_exclude_bos_eos": True}
+        result = {"samples": len(self)}
         for name, vocab in (("source", source_vocab), ("target", target_vocab)):
             lengths = [len(row[name + "_tokens"]) for row in self.items]
             unknown = sum(i == vocab.unk for row in self.items for i in row[name + "_ids"])
@@ -275,31 +258,15 @@ class DynamicCollator:
         }
 
 
-def create_artifacts(raw, min_freq, provenance):
+def create_preprocessing(raw, min_freq):
     tokenizers = Tokenizers()
     source = Vocabulary.build((tokenizers.tokenize(row["de"], "de") for row in raw["train"]), min_freq)
     target = Vocabulary.build((tokenizers.tokenize(row["en"], "en") for row in raw["train"]), min_freq)
-    artifacts = {"schema_version": 1, "source_vocab": source.saved, "target_vocab": target.saved,
-                 "tokenizers": tokenizers.state(), "data_provenance": provenance}
-    return artifacts, tokenizers, source, target
+    return tokenizers, source, target
 
 
-def restore_artifacts(artifacts):
-    if artifacts["schema_version"] != 1:
-        raise ValueError("Unsupported preprocessing schema.")
-    return (Tokenizers(artifacts["tokenizers"]), Vocabulary(artifacts["source_vocab"]),
-            Vocabulary(artifacts["target_vocab"]))
-
-
-def save_artifacts(directory, artifacts):
-    root = Path(directory)
-    write_json(root / "source_vocab.json", artifacts["source_vocab"])
-    write_json(root / "target_vocab.json", artifacts["target_vocab"])
-    settings = dict(artifacts["tokenizers"])
-    for lang, blob in settings.pop("tokenizer_bytes_base64").items():
-        root.mkdir(parents=True, exist_ok=True)
-        (root / f"tokenizer_{lang}.bin").write_bytes(base64.b64decode(blob))
-    write_json(root / "tokenization.json", settings)
-    write_json(root / "data_provenance.json", artifacts["data_provenance"])
-    write_json(root / "data_statistics.json", artifacts["statistics"])
-    write_json(root / "preprocessing_fingerprint.json", {"sha256": content_hash(artifacts)})
+def restore_preprocessing(checkpoint):
+    # The old best.pt embeds this under artifacts; new files store it directly.
+    saved = checkpoint.get("artifacts", checkpoint)
+    return (Tokenizers(saved["tokenizers"]), Vocabulary(saved["source_vocab"]),
+            Vocabulary(saved["target_vocab"]))

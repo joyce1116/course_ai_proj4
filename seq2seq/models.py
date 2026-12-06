@@ -111,6 +111,4 @@ def parameter_counts(model):
     total = sum(p.numel() for p in model.parameters() if p.requires_grad)
     if sum(groups.values()) != total:
         raise RuntimeError("Parameter groups must partition every trainable parameter.")
-    return {**groups, "total_trainable": total, "precision": "float32",
-            "encoder_decoder_counts_exclude_embeddings": True,
-            "padding_embedding_rows_included": True}
+    return {**groups, "total_trainable": total}

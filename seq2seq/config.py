@@ -12,7 +12,7 @@ from pathlib import Path
 DEFAULTS = {
     "model": "rnn", "data_source": "local", "data_dir": "data/multi30k",
     "cache_dir": ".cache/huggingface", "dataset_revision": "main", "offline": False,
-    "output_root": "outputs", "run_name": "rnn", "gpus": "0", "seed": 42,
+    "output_root": "outputs", "gpus": "0", "seed": 42,
     "min_freq": 2, "embedding_dim": 256, "hidden_size": 256, "num_layers": 2,
     "dropout": 0.2, "batch_size": 128, "eval_batch_size": 128, "epochs": 50,
     "learning_rate": 1e-3, "adam_beta1": 0.9, "adam_beta2": 0.999,
@@ -20,6 +20,13 @@ DEFAULTS = {
     "max_grad_norm": 1.0, "patience": 8, "max_new_tokens": 100,
     "num_workers": 0, "fixed_sample_count": 8, "deterministic": True,
 }
+
+HYPERPARAMETER_KEYS = (
+    "model", "seed", "min_freq", "embedding_dim", "hidden_size", "num_layers", "dropout",
+    "batch_size", "eval_batch_size", "epochs", "learning_rate", "adam_beta1", "adam_beta2",
+    "adam_eps", "weight_decay", "teacher_forcing_ratio", "max_grad_norm", "patience",
+    "max_new_tokens", "num_workers", "fixed_sample_count", "deterministic",
+)
 
 
 def configure_environment(args):
@@ -62,17 +69,9 @@ def parse_train_args(argv=None):
         else:
             parser.add_argument(flag, type=type(value))
     parser.set_defaults(**defaults)
-    parser.add_argument("--resume", type=Path, help="Resume an epoch-boundary last.pt into a NEW run.")
+    parser.add_argument("--plot", action="store_true", help="Draw loss, BLEU and gradient curves after training.")
     args = parser.parse_args(argv)
     validate_config(vars(args))
-    command = sys.argv[1:] if argv is None else argv
-    args.explicit_keys = set(extra if known.config else ())
-    for item in command:
-        if item.startswith("--"):
-            key = item.split("=", 1)[0][2:]
-            if key.startswith("no-"):
-                key = key[3:]
-            args.explicit_keys.add(key.replace("-", "_"))
     return args
 
 

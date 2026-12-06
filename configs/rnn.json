@@ -6,7 +6,6 @@
   "dataset_revision": "main",
   "offline": false,
   "output_root": "outputs",
-  "run_name": "rnn",
   "gpus": "0",
   "seed": 42,
   "min_freq": 2,
