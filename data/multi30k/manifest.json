@@ -1,0 +1,36 @@
+{
+  "dataset": "bentrevett/multi30k",
+  "source": "hf",
+  "revision_requested": "main",
+  "download_method": "hf_hub_download; explicit original JSONL filenames",
+  "hf_files": {
+    "train": {
+      "filename": "train.jsonl",
+      "cache_path": "/home/homework2_cxy/.cache/huggingface/hub/datasets--bentrevett--multi30k/snapshots/4589883f3d09d4ef6361784e03f0ead219836469/train.jsonl"
+    },
+    "validation": {
+      "filename": "val.jsonl",
+      "cache_path": "/home/homework2_cxy/.cache/huggingface/hub/datasets--bentrevett--multi30k/snapshots/4589883f3d09d4ef6361784e03f0ead219836469/val.jsonl"
+    },
+    "test": {
+      "filename": "test.jsonl",
+      "cache_path": "/home/homework2_cxy/.cache/huggingface/hub/datasets--bentrevett--multi30k/snapshots/4589883f3d09d4ef6361784e03f0ead219836469/test.jsonl"
+    }
+  },
+  "revision_resolved": "4589883f3d09d4ef6361784e03f0ead219836469",
+  "splits": {
+    "train": {
+      "count": 29000,
+      "sha256": "007a5cfaf875fc05c6200eaaa473d8bf81d8c6833986ca54a6dfbc7691625a8e"
+    },
+    "validation": {
+      "count": 1014,
+      "sha256": "81749faae915ab9c2ea5cc65af3c542d864fe7ece5643711784ee86a0898a15b"
+    },
+    "test": {
+      "count": 1000,
+      "sha256": "ed154a67e3e95c356462bd3f044cebee08325a6a66e3889d8a75ee3a9b15b892"
+    }
+  },
+  "downloaded_at_utc": "2026-12-03T05:37:09.935247+00:00"
+}

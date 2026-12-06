@@ -1,0 +1,115 @@
+"""Standard-library-only CLI: CUDA visibility is set before importing torch."""
+
+import argparse
+import json
+import math
+import os
+import re
+import sys
+from pathlib import Path
+
+
+DEFAULTS = {
+    "model": "rnn", "data_source": "local", "data_dir": "data/multi30k",
+    "cache_dir": ".cache/huggingface", "dataset_revision": "main", "offline": False,
+    "output_root": "outputs", "run_name": "rnn", "gpus": "0", "seed": 42,
+    "min_freq": 2, "embedding_dim": 256, "hidden_size": 256, "num_layers": 2,
+    "dropout": 0.2, "batch_size": 128, "eval_batch_size": 128, "epochs": 50,
+    "learning_rate": 1e-3, "adam_beta1": 0.9, "adam_beta2": 0.999,
+    "adam_eps": 1e-8, "weight_decay": 0.0, "teacher_forcing_ratio": 1.0,
+    "max_grad_norm": 1.0, "patience": 8, "max_new_tokens": 100,
+    "num_workers": 0, "fixed_sample_count": 8, "deterministic": True,
+}
+
+
+def configure_environment(args):
+    """Only stdlib may be imported before this call in experiment entry points.
+
+    --gpus is a physical GPU index; after masking it becomes cuda:0.
+    cpu/-1 explicitly selects CPU. This experiment uses one GPU per process.
+    """
+    if any(name == "torch" or name.startswith("torch.") for name in sys.modules):
+        raise RuntimeError("CUDA visibility must be configured before importing PyTorch.")
+    gpu = str(args.gpus).strip().lower()
+    if gpu not in ("cpu", "-1") and not re.fullmatch(r"\d+", gpu):
+        raise ValueError("--gpus expects one physical GPU index (e.g. 0 or 2), or cpu/-1.")
+    os.environ["CUDA_VISIBLE_DEVICES"] = "" if gpu in ("cpu", "-1") else gpu
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
+    os.environ["HF_HOME"] = str(Path(args.cache_dir).expanduser().resolve())
+    os.environ["HF_DATASETS_CACHE"] = str(Path(os.environ["HF_HOME"]) / "datasets")
+    if args.offline:
+        os.environ["HF_HUB_OFFLINE"] = "1"
+        os.environ["HF_DATASETS_OFFLINE"] = "1"
+        os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
+
+def parse_train_args(argv=None):
+    pre = argparse.ArgumentParser(add_help=False)
+    pre.add_argument("--config", type=Path)
+    known, _ = pre.parse_known_args(argv)
+    defaults = dict(DEFAULTS)
+    if known.config:
+        extra = json.loads(known.config.read_text(encoding="utf-8"))
+        unknown = set(extra) - set(defaults)
+        if unknown:
+            raise ValueError(f"Unknown config keys: {sorted(unknown)}")
+        defaults.update(extra)
+    parser = argparse.ArgumentParser(description="Train LSTM Seq2Seq; never evaluates test.", parents=[pre])
+    for key, value in DEFAULTS.items():
+        flag = "--" + key.replace("_", "-")
+        if isinstance(value, bool):
+            parser.add_argument(flag, action=argparse.BooleanOptionalAction)
+        else:
+            parser.add_argument(flag, type=type(value))
+    parser.set_defaults(**defaults)
+    parser.add_argument("--resume", type=Path, help="Resume an epoch-boundary last.pt into a NEW run.")
+    args = parser.parse_args(argv)
+    validate_config(vars(args))
+    command = sys.argv[1:] if argv is None else argv
+    args.explicit_keys = set(extra if known.config else ())
+    for item in command:
+        if item.startswith("--"):
+            key = item.split("=", 1)[0][2:]
+            if key.startswith("no-"):
+                key = key[3:]
+            args.explicit_keys.add(key.replace("-", "_"))
+    return args
+
+
+def validate_config(c):
+    if c["model"] != "rnn":
+        raise ValueError("Only rnn is implemented in this delivery.")
+    if c["data_source"] not in ("local", "hf"):
+        raise ValueError("data_source must be local or hf.")
+    for key in ("min_freq", "embedding_dim", "hidden_size", "num_layers", "batch_size",
+                "eval_batch_size", "epochs", "patience", "max_new_tokens"):
+        if not isinstance(c[key], int) or isinstance(c[key], bool) or c[key] <= 0:
+            raise ValueError(f"{key} must be a positive integer.")
+    for key in ("num_workers", "fixed_sample_count", "seed"):
+        if not isinstance(c[key], int) or c[key] < 0:
+            raise ValueError(f"{key} must be a nonnegative integer.")
+    for key in ("dropout", "teacher_forcing_ratio", "learning_rate", "adam_beta1", "adam_beta2",
+                "adam_eps", "weight_decay", "max_grad_norm"):
+        if not isinstance(c[key], (int, float)) or not math.isfinite(c[key]):
+            raise ValueError(f"{key} must be finite and numeric.")
+    if not 0 <= c["dropout"] < 1 or not 0 <= c["teacher_forcing_ratio"] <= 1:
+        raise ValueError("dropout must be in [0,1); teacher_forcing_ratio in [0,1].")
+    if c["learning_rate"] <= 0 or c["adam_eps"] <= 0 or c["max_grad_norm"] <= 0:
+        raise ValueError("learning_rate, adam_eps and max_grad_norm must be positive.")
+    if c["weight_decay"] < 0 or not all(0 <= c[k] < 1 for k in ("adam_beta1", "adam_beta2")):
+        raise ValueError("Invalid Adam settings.")
+
+
+def evaluation_parser():
+    p = argparse.ArgumentParser(description="Evaluate one selected checkpoint on the full test split.")
+    p.add_argument("--checkpoint", type=Path, required=True)
+    p.add_argument("--data-source", choices=["local", "hf"], default="local")
+    p.add_argument("--data-dir", default="data/multi30k")
+    p.add_argument("--dataset-revision", default="main")
+    p.add_argument("--cache-dir", default=".cache/huggingface")
+    p.add_argument("--offline", action="store_true")
+    p.add_argument("--gpus", default="0")
+    p.add_argument("--batch-size", type=int, default=None, help="Default: checkpoint eval_batch_size.")
+    p.add_argument("--max-new-tokens", type=int, default=None, help="Default: checkpoint setting.")
+    p.add_argument("--output-root", default="evaluations")
+    return p

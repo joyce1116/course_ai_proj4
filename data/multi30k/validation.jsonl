@@ -1,0 +1,1014 @@
+{"sample_id": 0, "split": "validation", "de": "Eine Gruppe von Männern lädt Baumwolle auf einen Lastwagen", "en": "A group of men are loading cotton onto a truck"}
+{"sample_id": 1, "split": "validation", "de": "Ein Mann schläft in einem grünen Raum auf einem Sofa.", "en": "A man sleeping in a green room on a couch."}
+{"sample_id": 2, "split": "validation", "de": "Ein Junge mit Kopfhörern sitzt auf den Schultern einer Frau.", "en": "A boy wearing headphones sits on a woman's shoulders."}
+{"sample_id": 3, "split": "validation", "de": "Zwei Männer bauen eine blaue Eisfischerhütte auf einem zugefrorenen See auf", "en": "Two men setting up a blue ice fishing hut on an iced over lake"}
+{"sample_id": 4, "split": "validation", "de": "Ein Mann mit beginnender Glatze, der eine rote Rettungsweste trägt, sitzt in einem kleinen Boot.", "en": "A balding man wearing a red life jacket is sitting in a small boat."}
+{"sample_id": 5, "split": "validation", "de": "Eine Frau in einem rotem Mantel, die eine vermutlich aus Asien stammende Handtasche in einem blauen Farbton hält, springt für einen Schnappschuss in die Luft.", "en": "A lady in a red coat, holding a bluish hand bag likely of asian descent, jumping off the ground for a snapshot."}
+{"sample_id": 6, "split": "validation", "de": "Ein brauner Hund rennt dem schwarzen Hund hinterher.", "en": "A brown dog is running after the black dog."}
+{"sample_id": 7, "split": "validation", "de": "Ein kleiner Junge mit einem Giants-Trikot schwingt einen Baseballschläger in Richtung eines ankommenden Balls.", "en": "A young boy wearing a Giants jersey swings a baseball bat at an incoming pitch."}
+{"sample_id": 8, "split": "validation", "de": "Ein Mann telefoniert in einem unaufgeräumten Büro", "en": "A man in a cluttered office is using the telephone"}
+{"sample_id": 9, "split": "validation", "de": "Eine lächelnde Frau mit einem pfirsichfarbenen Trägershirt hält ein Mountainbike", "en": "A smiling woman in a peach tank top stands holding a mountain bike"}
+{"sample_id": 10, "split": "validation", "de": "Ein kleines Kind steht allein auf einem zerklüfteten Felsen.", "en": "A young child is standing alone on some jagged rocks."}
+{"sample_id": 11, "split": "validation", "de": "Eine Person auf einem Schneemobil mitten im Sprung.", "en": "A person on a snowmobile in mid jump."}
+{"sample_id": 12, "split": "validation", "de": "Drei kleine Kinder stehen um ein blau-weißes Fass herum.", "en": "Three young children stand around a blue and white barrel."}
+{"sample_id": 13, "split": "validation", "de": "Eine Frau sitzt bei ihrem Trockenblumensortiment auf einem Freiluftmarkt.", "en": "A woman is sitting by her dried flower display at an outside market."}
+{"sample_id": 14, "split": "validation", "de": "Eine Frau spielt ein Lied auf ihrer Geige.", "en": "A female playing a song on her violin."}
+{"sample_id": 15, "split": "validation", "de": "Drei Menschen auf zwei Geländemotorrädern und einem Quad fahren durch braunes Gras.", "en": "Three people on two dirt-bikes and one four-wheeler are riding through brown grass."}
+{"sample_id": 16, "split": "validation", "de": "Ein halbnackter Mann schläft draußen auf seinem Stuhl.", "en": "A half naked man is sleeping on his chair outdoors."}
+{"sample_id": 17, "split": "validation", "de": "Eine Gruppe von Menschen steht vor einer Bude auf einem Parkplatz.", "en": "A group of people standing in front of a hut in a parking lot."}
+{"sample_id": 18, "split": "validation", "de": "Eine junge Frau fertigt im Regenwald Teppiche an", "en": "A young woman is making rugs in the rain forest"}
+{"sample_id": 19, "split": "validation", "de": "Drei Mädchen, von denen eines gerade trinkt, stehen in einer belebten Straße und schneiden Grimassen.", "en": "Three girls make faces as one takes a drink while they stand in a busy street."}
+{"sample_id": 20, "split": "validation", "de": "Ein einzelner Mann in einem schwarzen T-Shirt überragt die anderen Menschen in einer gut besuchten Bar.", "en": "A single man in a black t-shirt standing above the crowd at a busy bar."}
+{"sample_id": 21, "split": "validation", "de": "Frau und Mann gehen über hölzerne Hängebrücke mit Warnschild daneben.", "en": "Woman and man walking across wooden rope bridge with a caution sign beside it."}
+{"sample_id": 22, "split": "validation", "de": "Ein Mann mit einem Rock hüpft und jongliert dabei mit Messern.", "en": "A man in a skirt is jumping while juggling knives."}
+{"sample_id": 23, "split": "validation", "de": "Ein asiatisches Mädchen mit grünem Hut und Schürze serviert Getränke auf einem Tablett.", "en": "An Asian girl in a green hat and apron is serving drinks on a tray."}
+{"sample_id": 24, "split": "validation", "de": "Bauarbeiter stehen auf einer Maschine", "en": "Construction workers standing on top of a piece of machinery."}
+{"sample_id": 25, "split": "validation", "de": "Zwei Hunde spielen im hohen Gras mit einem orangen Spielzeug.", "en": "Two dogs play with an orange toy in tall grass."}
+{"sample_id": 26, "split": "validation", "de": "Ein süßes Baby lächelt einem anderen Kind zu.", "en": "A cute baby is smiling at another child."}
+{"sample_id": 27, "split": "validation", "de": "Drei Männer gehen auf einer Straße in den Bergen.", "en": "Three men are walking on a road in the mountains."}
+{"sample_id": 28, "split": "validation", "de": "Eine Person beim Parasailing über einem großen Gewässer.", "en": "A person is parasailing over a large body of water."}
+{"sample_id": 29, "split": "validation", "de": "Ein Traktor bewegt Erde für den Bau einer Stützmauer.", "en": "A tractor is moving dirt to help build up a retaining wall."}
+{"sample_id": 30, "split": "validation", "de": "Ein junges Mädchen läuft allein durch einen Park.", "en": "A young girl running by herself in a park."}
+{"sample_id": 31, "split": "validation", "de": "Eine Person überquert die Straße und meidet dabei die ausgelaufene Farbe.", "en": "A person crosses the street and avoids the spill of paint."}
+{"sample_id": 32, "split": "validation", "de": "Kind spielt auf einem Spielplatz und hängt dabei an Stangen.", "en": "Child playing on a playground, hanging from bars."}
+{"sample_id": 33, "split": "validation", "de": "Eine Person in einem roten Langarmshirt liegt auf sehr ungewöhnliche Art auf einer Mauer vor einem Laternenpfahl.", "en": "A person wearing a red long-sleeved shirt is lying down on a wall in front of a lamp post in a very unusual manner."}
+{"sample_id": 34, "split": "validation", "de": "Eine Gruppe von Menschen sammelt sich um einen Mann in einem Anzug und einen kleinen Jungen.", "en": "A group of people collect around a man in a suit and a little boy."}
+{"sample_id": 35, "split": "validation", "de": "Eine Frau sitzt an einer dunklen Bar.", "en": "A woman sits at a dark bar."}
+{"sample_id": 36, "split": "validation", "de": "Menschen gehen auf einem Gehweg, an dem ein Freiluftmarkt stattfindet.", "en": "People are walking down a sidewalk where there is an outdoors market."}
+{"sample_id": 37, "split": "validation", "de": "Ein Mann mit einem blauen Rucksack liest die Zeitung, während er auf die U-Bahn wartet.", "en": "A man with a blue backpack reads the paper while waiting to board the subway."}
+{"sample_id": 38, "split": "validation", "de": "Ein großer brauner Hund hält sein Gesicht in den Rasensprenger.", "en": "A large brown dog is sticking his face in the sprinkler."}
+{"sample_id": 39, "split": "validation", "de": "Ein blonder Junge in einem blauen T-Shirt steht lächelnd vor einem Boot aus grünem Nylongewebe.", "en": "A blond boy in a blue t-shirt stands smiling before a craft of green nylon fabric."}
+{"sample_id": 40, "split": "validation", "de": "Ein junger weißer Mann fegt eine Veranda mit einem großen Besen.", "en": "A young white male is sweeping a porch with a large broom."}
+{"sample_id": 41, "split": "validation", "de": "Eine Person wirft gerade eine grüne Bowlingkugel eine Bowlingbahn entlang.", "en": "A person about in the middle of throwing a green bowling ball down a bowling lane."}
+{"sample_id": 42, "split": "validation", "de": "Eine Band gibt ein Rockkonzert vor Zuschauern in einer Bar.", "en": "A band plays a rock show to a bar audience."}
+{"sample_id": 43, "split": "validation", "de": "Ein älterer Mann geht mit einem braunen Hund an einer roten Leine spazieren.", "en": "An elderly man is walking a brown dog using a red leash."}
+{"sample_id": 44, "split": "validation", "de": "Ein Mann fährt ein altmodisches rotes Rennauto.", "en": "A man drives an old-fashioned red race car."}
+{"sample_id": 45, "split": "validation", "de": "Junge Erwachsene in einer geraden Linie, die rote, gelbe und schwarze T-Shirts tragen, führen einen Sketch auf.", "en": "Young adults wearing red, yellow, and black shirts in a straight line perform a sketch."}
+{"sample_id": 46, "split": "validation", "de": "Ein kleiner Junge wirft einen Stein in ruhiges Wasser.", "en": "A young boy, throwing a stone into calm water."}
+{"sample_id": 47, "split": "validation", "de": "Zwei kurzhaarige Frauen stehen einander gegenüber und die blonde Frau spricht.", "en": "Two women with short hair are facing each other and the blond one is talking."}
+{"sample_id": 48, "split": "validation", "de": "Eine aufwendig kostümierte Figur vor einem prächtig geschmückten Bauwerk.", "en": "An elaborate costumed figure is in front of a brightly decorated structure."}
+{"sample_id": 49, "split": "validation", "de": "Ein Hund geht mit einem Tuch im Maul durch einen kleinen Bach.", "en": "A dog walking through a small stream with a rag in his mouth."}
+{"sample_id": 50, "split": "validation", "de": "Drei kleine Hunde schnüffeln an etwas.", "en": "Three small dogs sniff at something."}
+{"sample_id": 51, "split": "validation", "de": "Zwei Männer paddeln in einem Kajak einen Fluss mit grünen Bäumen auf beiden Seiten entlang.", "en": "Two man are paddling a kayak along a river with green trees on either side."}
+{"sample_id": 52, "split": "validation", "de": "Zwei Mädchen gehen eine Straße entlang.", "en": "Two girls walking down the street."}
+{"sample_id": 53, "split": "validation", "de": "Eine Gruppe von Kindern sitzt hinten in einem Van und sieht sich ein Buch an.", "en": "A group of kids sitting in the back of a van together looking at a book."}
+{"sample_id": 54, "split": "validation", "de": "Strandbesucher blicken auf ein Herz, das von einem Himmelsschreiber am Himmel hinterlassen wurde.", "en": "Beach goers look at a heart left in the sky by a sky writer."}
+{"sample_id": 55, "split": "validation", "de": "Ein Mädchen sitzt in bequemer Haltung an einem öffentlichen Ort und liest ein Buch, das sie mit ihrer Hand geöffnet hält, an der sich ein Ring mit einem Schmetterling befindet.", "en": "Sitting casually in a public place, a girl reads holding the book open with her hand on which is a butterfly ring."}
+{"sample_id": 56, "split": "validation", "de": "Ein Mann isst in einem Restaurant zu Mittag.", "en": "A man in a restaurant having lunch."}
+{"sample_id": 57, "split": "validation", "de": "Ein Mann mit Anzug und Brille hält einen Gegenstand in den Händen.", "en": "A man in a suit and glass has an object in his hands."}
+{"sample_id": 58, "split": "validation", "de": "Ein Mann in einem schwarzen Neoprenanzug surft auf einer Welle.", "en": "A man in a black wetsuit is surfing on a wave."}
+{"sample_id": 59, "split": "validation", "de": "Eine Frau mit pinkfarbener Tasche sitzt auf einer Bank.", "en": "A woman with a pink purse is sitting on a bench."}
+{"sample_id": 60, "split": "validation", "de": "Drei Frauen sitzen da und lächeln.", "en": "Three women smiling and sitting down."}
+{"sample_id": 61, "split": "validation", "de": "Ein rotes Flugzeug fliegt über einem Boot und zieht dabei pinkfarbenen Rauch hinter sich her.", "en": "A red plane flying over a boat as it trails pink smoke."}
+{"sample_id": 62, "split": "validation", "de": "Ein Mann in einem Klettergurt klettert an einer Felswand", "en": "A man in a harness climbing a rock wall"}
+{"sample_id": 63, "split": "validation", "de": "Zwei Bauarbeiter helfen beim Beladen eines Kippers auf einer innerstädtischen Baustelle.", "en": "Two construction workers assist in the loading of a dump truck at an urban construction site."}
+{"sample_id": 64, "split": "validation", "de": "Eine bunt gekleidete Frau geht an einem weißen Lastwagen vorbei, der mit Flaschen gefüllt ist.", "en": "A woman in a colorful outfit is walking by a white truck filled with bottles."}
+{"sample_id": 65, "split": "validation", "de": "Eine Frau mit blauem Hut und gelbem Rock springt an einer mit Flieder bewachsenen Stelle in die Luft.", "en": "A woman in a blue hat and yellow skirt is jumping in an area with lilacs."}
+{"sample_id": 66, "split": "validation", "de": "Ein Mann mit goldfarbener Kleidung steht neben seinem goldfarbenen Fahrrad.", "en": "A man is wearing a gold outfit while standing with his gold bike."}
+{"sample_id": 67, "split": "validation", "de": "Baby sieht sich die Blätter am Zweig eines Baumes an.", "en": "Baby looking at the leaves on a branch of a tree."}
+{"sample_id": 68, "split": "validation", "de": "Eine Reinigungskraft ist im Begriff, eine Bahnstation zu wischen.", "en": "A janitor about to mop in a train station."}
+{"sample_id": 69, "split": "validation", "de": "Zwei kleine schwarze Jungen spielen mit Plastikflaschen und haben dabei viel Spaß.", "en": "Two little black boys are playing with plastic bottles and having a lot of fun."}
+{"sample_id": 70, "split": "validation", "de": "Ampeln schalten auf Grün, während die Menschen sich Motorräder ansehen.", "en": "Green traffic signals light up as people look at motorcycles."}
+{"sample_id": 71, "split": "validation", "de": "Zwei Menschen klettern mit einem Seil an einem Felsen.", "en": "Two people are climbing a rock wall with a rope."}
+{"sample_id": 72, "split": "validation", "de": "Ein Mann und eine Frau fischen am Strand.", "en": "A man and woman fishing at the beach."}
+{"sample_id": 73, "split": "validation", "de": "Ein Kind macht einen Rückwärtssalto, während es auf einem Trampolin hüpft.", "en": "A child is doing a back flip whilst jumping on a trampoline."}
+{"sample_id": 74, "split": "validation", "de": "Kinder fahren in einem Kettenkarussell", "en": "Kids are riding a swinging carnival ride"}
+{"sample_id": 75, "split": "validation", "de": "Zwei Menschen halten einen großen umgekehrten Globus mit einem Durchmesser von ca. 120 cm und es wirkt so, als würde ein Kind über die Antarktis springen.", "en": "Two people are holding a large upside-down earth globe, about 4' in diameter, and a child appears to be jumping over Antarctica."}
+{"sample_id": 76, "split": "validation", "de": "Zwei Männer beim Militär spielen Baseball.", "en": "Two men in the military are playing baseball."}
+{"sample_id": 77, "split": "validation", "de": "Eine Frau in einem schwarzen Kleid schiebt einen Wagen mit Thermoskannen einen gepflasterten Fußgängerweg entlang.", "en": "A woman in a black dress is pushing a cart with thermos down a paved walkway."}
+{"sample_id": 78, "split": "validation", "de": "Ein Polizist hält ein Fahrzeug am Straßenrand an.", "en": "A policeman stopping a vehicle on the side of the road."}
+{"sample_id": 79, "split": "validation", "de": "Mann steht auf einem Pier neben einem Boot an einem ruhigen See.", "en": "Man standing on a pier next to a boat on a still lake."}
+{"sample_id": 80, "split": "validation", "de": "Eine Gruppe schottischer Offiziere gibt eine Vorführung.", "en": "A group of Scottish officers doing a demonstration."}
+{"sample_id": 81, "split": "validation", "de": "Eine Frau und ein Kind sitzen zusammen in einem Türrahmen an einem grauen Gehweg, während ein Mann und zwei Frauen vorbeigehen.", "en": "A woman and a child sit together in a door frame along a gray sidewalk, as a man and two women walk past."}
+{"sample_id": 82, "split": "validation", "de": "Ein einzelner Feuerwehrmann hilft bei der Bekämpfung eines großen Brandes.", "en": "A lone firefighter helps tame a large fire."}
+{"sample_id": 83, "split": "validation", "de": "Eine Person in einem lilafarbenen Oberteil malt ein Bild von einer Frau auf eine weiße Wand.", "en": "A person with a purple shirt is painting an image of a woman on a white wall."}
+{"sample_id": 84, "split": "validation", "de": "Ein kleines Mädchen liegt auf dem Boden, während ihre jüngere Schwester Krankenschwester spielt.", "en": "A small girl is lying on the floor while her younger sister is pretending to be a nurse."}
+{"sample_id": 85, "split": "validation", "de": "Eine junge Frau und eine ältere Frau in traditionellen Saris spinnen Textilien, während drei weitere Personen in moderner Kleidung nur von der Taille abwärts auf dem Bild zu sehen sind.", "en": "A young woman and older woman wear traditional saris as they spin textiles, three people are pictured at only the waists, and wear modern clothes."}
+{"sample_id": 86, "split": "validation", "de": "Frauen gehen durch den Tiefschnee einen steilen Abhang hinunter.", "en": "Women walking through deep snow and down a steep hill."}
+{"sample_id": 87, "split": "validation", "de": "Der FedEx-Fahrer hört dem Arbeiter mit dem grünen Schutzhelm zu, während die zu versendende Ausrüstung eingeladen wird.", "en": "The FedEx driver listens to the workman in the green hard hat while the equipment to ship is being loaded."}
+{"sample_id": 88, "split": "validation", "de": "Der braune Hund trägt ein schwarzes Halsband.", "en": "The brown dog is wearing a black collar."}
+{"sample_id": 89, "split": "validation", "de": "Ein braun-weißer Hund rennt eine gelb-blaue Rampe hinunter.", "en": "A brown a white dog runs down a yellow and blue ramp."}
+{"sample_id": 90, "split": "validation", "de": "Ein Kind macht sich bereit, ein Buch zu lesen.", "en": "A child is getting ready to read a book."}
+{"sample_id": 91, "split": "validation", "de": "Ein älterer Japaner versucht, eine kleine rot-graue Maschine zu reparieren.", "en": "A older Japanese man trying to fix a small red and gray machine."}
+{"sample_id": 92, "split": "validation", "de": "Ein kleines Kind und eine Frau stehen um einen Hahn im Käfig herum.", "en": "A young child and a woman are standing around a caged rooster."}
+{"sample_id": 93, "split": "validation", "de": "Ein als Spiderman verkleidetes Kind klingelt an der Tür.", "en": "A child that is dressed as Spiderman is ringing the doorbell."}
+{"sample_id": 94, "split": "validation", "de": "Ein braun gekleideter Mann hält ein Lichtschwert.", "en": "A man dressed in brown holding a light saber."}
+{"sample_id": 95, "split": "validation", "de": "Eine junge Frau singt in ein Mikrofon, während ein Mann hinter ihr eine Gitarre hält.", "en": "A young woman stands singing at a microphone while a man behind her holds a guitar."}
+{"sample_id": 96, "split": "validation", "de": "Zwei Kinder graben Löcher in die Erde.", "en": "Twp children dig holes in the dirt."}
+{"sample_id": 97, "split": "validation", "de": "Viele Stühle sind leer und nur einige wenige Menschen genießen die Sonne.", "en": "Many of the chairs are empty with only a few people enjoying the sun."}
+{"sample_id": 98, "split": "validation", "de": "Einige Männer sitzen in einem Boot in der Nähe eines Strandes, der mit gestapelten Holzstämmen und Stöcken bedeckt ist.", "en": "Some men are sitting on a boat near a beach covered in stacked logs and sticks."}
+{"sample_id": 99, "split": "validation", "de": "Ein junger Mann trägt etwas in einem großen schwarzen Plastikmüllsack.", "en": "A young man is carrying something in a large black plastic garbage bag."}
+{"sample_id": 100, "split": "validation", "de": "Ein älterer, übergewichtiger Mann wendet einen Pfannkuchen, während er Frühstück macht.", "en": "An older, overweight man flips a pancake while making breakfast."}
+{"sample_id": 101, "split": "validation", "de": "Männer in gelben Anzügen und ein Klavier befinden sich auf der Bühne und ein Mann spielt einen Kontrabass.", "en": "Men wearing yellow suits are on stage with a piano and one man is playing an upright bass."}
+{"sample_id": 102, "split": "validation", "de": "Mehrere Menschen stehen in der Dämmerung in der Nähe einiger Bäume.", "en": "Several people are standing near trees at dusk."}
+{"sample_id": 103, "split": "validation", "de": "Ein brauner Hund kaut auf einem großen Holzstück herum.", "en": "A brown dog chewing on a large piece of wood."}
+{"sample_id": 104, "split": "validation", "de": "Ein Wanderer posiert für ein Foto in einer trockenen Berglandschaft.", "en": "A hiker posing for a photo in an arid mountain landscape."}
+{"sample_id": 105, "split": "validation", "de": "Eine Gruppe von Kindern spielt im Wasser unter einer Brücke.", "en": "A group of children play in the water under a bridge."}
+{"sample_id": 106, "split": "validation", "de": "Eine Frau lächelt neben einem Mann, der ebenfalls lächelt und eine Zuckerwatte hält.", "en": "A woman is smiling next to man who is also smiling while holding cotton candy cone."}
+{"sample_id": 107, "split": "validation", "de": "Zwei Frauen stehen vor einer Schulklasse und sprechen über ein Buch.", "en": "Two women are standing in front of a class of children talking about a book."}
+{"sample_id": 108, "split": "validation", "de": "Zwei brünette Frauen sprechen vor einer Klasse voll mit blonden Kindern.", "en": "Two brunette women talking to a classroom full of blond children."}
+{"sample_id": 109, "split": "validation", "de": "Eine Person mit Hut und Schal blickt nach rechts.", "en": "A person wearing a hat and scarf looks to the right."}
+{"sample_id": 110, "split": "validation", "de": "Zwei Menschen überqueren eine Straße.", "en": "Two people walking across a street."}
+{"sample_id": 111, "split": "validation", "de": "Ein alter Mann hält einen Hund empor, während sein anderer Hund auf seinen Schoß klettert.", "en": "An old man is holding up one dog while his other dog climbs on his lap."}
+{"sample_id": 112, "split": "validation", "de": "Drei Kinder sehen zu, wie ein Mann auf einer Bühne Gitarre spielt.", "en": "Three children watch a man on stage playing guitar."}
+{"sample_id": 113, "split": "validation", "de": "Ein Junge übernimmt bei einem Rennen einen Stab von einem Mädchen.", "en": "A boy who is taking a stick from a girl in the middle of a race."}
+{"sample_id": 114, "split": "validation", "de": "Ein blauer Jeep fährt in tiefes, schlammiges Wasser.", "en": "A blue Jeep drive into deep, muddy water."}
+{"sample_id": 115, "split": "validation", "de": "Die Frau mit einem schwarzen Hut macht ein Foto bei Schneefall.", "en": "The lady wearing a black hat is taking a picture while the snowfalls."}
+{"sample_id": 116, "split": "validation", "de": "Ein Mann sitzt auf dem Boden und spielt Gitarre.", "en": "A man sitting on the ground, playing guitar."}
+{"sample_id": 117, "split": "validation", "de": "Ein Hund geht durch eine seichte Wasseransammlung, die sich an einem felsigen Berghang befindet.", "en": "A dog treads through a shallow area of water located on a rocky mountainside."}
+{"sample_id": 118, "split": "validation", "de": "Eine junge Asiatin vollführt in einem belebten Stadtteil einen Luftsprung.", "en": "A young Asian woman is jumping midair in a crowded city part."}
+{"sample_id": 119, "split": "validation", "de": "Eine Drei-Mann-Band tritt auf einer Bühne auf.", "en": "A three man band is performing on stage."}
+{"sample_id": 120, "split": "validation", "de": "Vier Menschen protestieren gegen die Behandlung junger Arbeiter durch Equinox.", "en": "Four people are protesting the treatment of young workers by Equinox."}
+{"sample_id": 121, "split": "validation", "de": "Ein Mann brät Burger auf einem schwarzen Grill.", "en": "A man cooking burgers on a black grill."}
+{"sample_id": 122, "split": "validation", "de": "Ein Mann mit einer roten Baseballkappe lehnt an einem Laternenpfahl.", "en": "A man in a red baseball cap is leaning against a light pole."}
+{"sample_id": 123, "split": "validation", "de": "Ein kleiner Junge in einem gelben T-Shirt hängt an einem Ring und ist dabei von anderen Kindern umgeben.", "en": "A young boy in yellow t-shirt hanging from a ring with other kids around."}
+{"sample_id": 124, "split": "validation", "de": "Ein kleines Kind isst Obst und trinkt ein Glas Saft.", "en": "A small child eating fruit and drinking a glass of juice."}
+{"sample_id": 125, "split": "validation", "de": "Ein Mann und zwei Frauen in Shorts gehen die Straße entlang.", "en": "One man and two women wearing shorts, walk down the street."}
+{"sample_id": 126, "split": "validation", "de": "Zwei Pudel rennen durch den Schnee.", "en": "Two poodles are running through the snow."}
+{"sample_id": 127, "split": "validation", "de": "Ein kleines rothaariges Mädchen in einem Spidermananzug reitet auf einem Spielzeugpferd.", "en": "A little redheaded girl wears a Spider-Man suit while riding a play horse."}
+{"sample_id": 128, "split": "validation", "de": "Mann in einem kleinen weißen Boot auf einem See.", "en": "Man in a small white boat on a lake."}
+{"sample_id": 129, "split": "validation", "de": "Die Skier befinden sich vor der Hütte.", "en": "The skiers are in front of the lodge."}
+{"sample_id": 130, "split": "validation", "de": "Menschen werden beim Klettern oder Wandern fotografiert.", "en": "People are being photographed while mountain climbing or hiking."}
+{"sample_id": 131, "split": "validation", "de": "Einige Menschen schwimmen in einem Gewässer.", "en": "Several people swim in a body of water."}
+{"sample_id": 132, "split": "validation", "de": "Frauen in Strandbikinis spielen Volleyball bei sonnigem Wetter.", "en": "Women in beach bikinis play volleyball in the sunny weather."}
+{"sample_id": 133, "split": "validation", "de": "Ein Mann und eine Frau sitzen einander gegenüber an einem Restauranttisch.", "en": "A man and woman sit across from each other at a restaurant table."}
+{"sample_id": 134, "split": "validation", "de": "Eine Mutter und zwei Kinder posieren mit lustigen Gesichtern.", "en": "A mother and two children are posing with funny faces."}
+{"sample_id": 135, "split": "validation", "de": "Ein Golden Labrador schwimmt mit einem roten Spielzeug im Maul durch das Wasser.", "en": "A Golden Labrador is swimming through water with a red toy in its mouth."}
+{"sample_id": 136, "split": "validation", "de": "Vier Männer stehen bei einem gelben Auto.", "en": "Four men standing near a yellow car."}
+{"sample_id": 137, "split": "validation", "de": "Eine Gruppe von Männern, Frauen und Kindern, die alle Hüte tragen, unterhält sich am Strand.", "en": "A group of men, women, and children, all wearing hats, talk on the beach."}
+{"sample_id": 138, "split": "validation", "de": "Kleiner Junge im Tarnanzug krabbelt auf braunem Fußboden", "en": "Little boy in Cami crawling on brown floor"}
+{"sample_id": 139, "split": "validation", "de": "Ein kleines Mädchen spendet an einer Ladenfront mit weißen Plastikbehältern für die Heilsarmee.", "en": "A little girl donates to the Salvation Army near a storefront with white, plastic containers."}
+{"sample_id": 140, "split": "validation", "de": "Ein gelber Hund am Strand trägt einen Ball im Maul.", "en": "A yellow dog carries a ball in its mouth on the beach."}
+{"sample_id": 141, "split": "validation", "de": "Ein Mann in einem roten T-Shirt steht mit zwei Mädchen vor einem alten Bauwerk.", "en": "A man in a red shirt is standing with two fitls in front of an old structure."}
+{"sample_id": 142, "split": "validation", "de": "Mann sieht einer Frau in einer Bar beim Sprechen zu.", "en": "Man looks on as woman is talking while at a bar."}
+{"sample_id": 143, "split": "validation", "de": "Eine Band spielt auf einer Freilichtbühne am Fluss.", "en": "A band playing in an outdoor theater, along the river."}
+{"sample_id": 144, "split": "validation", "de": "Zwei Frauen lächeln bei einer Veranstaltung.", "en": "Two women are smiling at an event."}
+{"sample_id": 145, "split": "validation", "de": "Ein Frau in einer rosafarbenen Bluse zeigt einem Mann in einem gestreiften Pullover, wie eine Handarbeit aus Garn hergestellt wird.", "en": "A woman wearing a pink shirt showing a man with a striped sweater how to do some work with yarn."}
+{"sample_id": 146, "split": "validation", "de": "Ein Kind sitzt auf einer Gesteinsformation.", "en": "A child sitting on a rock formation."}
+{"sample_id": 147, "split": "validation", "de": "Ein Mann sitzt mit einem Bier in der Hand auf einem Stuhl und brät an einem Holzstab etwas zu essen.", "en": "A man sitting on a chair with a beer in his hands roasting something to eat on a wooden stick."}
+{"sample_id": 148, "split": "validation", "de": "Ein Polizist in Uniform trägt einen Ohrhörer.", "en": "A police officer in his uniform wearing an ear piece."}
+{"sample_id": 149, "split": "validation", "de": "Ein Mann in Feuerwehrkleidung überquert die Straße bei einem weißen Bus und einem roten Sattelschlepper.", "en": "There is a man in fireman's gear crossing the road near a white bus and a red semi."}
+{"sample_id": 150, "split": "validation", "de": "Ein schwarzer und ein weißer Hund schwimmen im klaren Wasser.", "en": "A black and white dog swimming in clear water."}
+{"sample_id": 151, "split": "validation", "de": "Eine Band spielt bei einem Konzert Musik auf einer Bühne.", "en": "A band is playing music on stage at a concert."}
+{"sample_id": 152, "split": "validation", "de": "Drei Menschen spielen Musikinstrumente und eine andere Person sieht so aus, als ob sie singen würde.", "en": "There are 3 people playing musical instrument and one other person looks like she is singing."}
+{"sample_id": 153, "split": "validation", "de": "Ein Mann spielt Keyboard und singt in ein Mikrofon.", "en": "A man playing a keyboard and singing into a microphone."}
+{"sample_id": 154, "split": "validation", "de": "Ein kleiner Junge springt in das Wasser.", "en": "A young boy jumps into water."}
+{"sample_id": 155, "split": "validation", "de": "Eine Frau liest eine Karte und sitzt dabei auf der Kante eines Sofas, während eine andere Frau mit einem Trinkglas in der Hand neben ihr steht.", "en": "A woman is reading a card while sitting on an end of a couch, while another woman is standing next to her holding a glass to drink."}
+{"sample_id": 156, "split": "validation", "de": "Bauarbeiter arbeiten hart an einem Bauvorhaben.", "en": "There are construction workers working hard on a project."}
+{"sample_id": 157, "split": "validation", "de": "Ein Mann rasiert sich, während er am Strand vor dem Meer sitzt.", "en": "A man is shaving while sitting on the beach in front of the ocean."}
+{"sample_id": 158, "split": "validation", "de": "Eine blonde Frau in einem blauen T-Shirt packt eine Mütze aus.", "en": "A blond-haired woman wearing a blue shirt unwraps a hat."}
+{"sample_id": 159, "split": "validation", "de": "Zwei Männer unterhalten sich hinter einer Orgel, während rechts eine einzelne Frau steht.", "en": "Two men talk to each other behind an organ while a lone woman stands to their right."}
+{"sample_id": 160, "split": "validation", "de": "Ein junger Mann mit blondem Haar spricht in ein Mikrofon.", "en": "A young blond-haired man speaks into a microphone."}
+{"sample_id": 161, "split": "validation", "de": "Ein Hoteldiener in einem Mantel schiebt eine Ladung Gepäck.", "en": "A motel valet man wearing a trench coat pushing a load of luggage."}
+{"sample_id": 162, "split": "validation", "de": "Hund kauert zwischen Pflanzen, um Kamera anzusehen.", "en": "Dog in plants crouches to look at camera."}
+{"sample_id": 163, "split": "validation", "de": "Eine Gruppe spielt vor einer Menschenmenge Musik auf einer Bühne.", "en": "A group is playing music on stage in front of a crowd of people."}
+{"sample_id": 164, "split": "validation", "de": "Drei Hunde spielen im Schnee.", "en": "Three dogs playing in the snow."}
+{"sample_id": 165, "split": "validation", "de": "Ein Mann und eine Frau unterhalten sich, während sie neben einem Baum stehen.", "en": "A man and a woman talk while standing next to a tree."}
+{"sample_id": 166, "split": "validation", "de": "Ein Hund springt einem gelb-schwarzen Ball hinterher.", "en": "A dog jumps for a yellow and black ball."}
+{"sample_id": 167, "split": "validation", "de": "Eine ältere Dame in einem grau-roten Pullover kocht eine Mahlzeit.", "en": "An older lady in a gray and red sweater is cooking on a meal."}
+{"sample_id": 168, "split": "validation", "de": "Frau im Mantel bei Schneefall vor einem Haus", "en": "Woman in coat outside a house while snowing"}
+{"sample_id": 169, "split": "validation", "de": "Eine Frau trägt eine andere Frau mit gleicher Sportkleidung auf ihrem Rücken.", "en": "A woman carrying another woman wearing matching exercise attire on her back."}
+{"sample_id": 170, "split": "validation", "de": "Ein Kind steht neben einem Kinderwagen und hält ein Spielzeugschwert.", "en": "A child standing by a stroller and holding a toy sword."}
+{"sample_id": 171, "split": "validation", "de": "Ein Typ mit lockigem Haar fährt mit dem Skateboard eine graue Rampe mit gelben Buchstaben entlang.", "en": "A guy with curly hair is skateboarding along a gray ramp with yellow letters."}
+{"sample_id": 172, "split": "validation", "de": "Ein Mann rollt einen runden Tisch über den Boden.", "en": "A man is rolling a circular table across the floor."}
+{"sample_id": 173, "split": "validation", "de": "Eine Gruppe von Menschen in einem Boot auf einem großen Gewässer.", "en": "A group of people are in a boat on a large body of water."}
+{"sample_id": 174, "split": "validation", "de": "Ein Mann in einem gelben Hemd steht auf dem Gehweg und nimmt Messungen vor.", "en": "A man in a yellow shirt is standing in the sidewalk measuring."}
+{"sample_id": 175, "split": "validation", "de": "Eine Frau in einer blauen Bluse und Jeans wirft etwas in einen Müllcontainer.", "en": "A woman in a blue shirt and jeans is throwing something away in a dumpster."}
+{"sample_id": 176, "split": "validation", "de": "Eine Frau mit einer Domino-Maske und streng frisiertem Haar auf einer Party.", "en": "A woman in a domino mask and severe hair is at a party."}
+{"sample_id": 177, "split": "validation", "de": "Eine Person beim Parasailing auf einem Wellenkamm.", "en": "A person parasails on the crest of a wave."}
+{"sample_id": 178, "split": "validation", "de": "Männer in blauer Spielkleidung sitzen in einem Bus.", "en": "Men wearing blue uniforms sit on a bus."}
+{"sample_id": 179, "split": "validation", "de": "Ein Geländewagen versucht, aus einem Graben herauszukommen.", "en": "An ATV attempts to get out of a ditch."}
+{"sample_id": 180, "split": "validation", "de": "Ein Mann greift bei einem Footballspiel einen anderen Mann an.", "en": "A man tackles another man while playing football."}
+{"sample_id": 181, "split": "validation", "de": "Ein rot-weiß gekleideter Footballspieler spricht mit einem Trainer.", "en": "A football player in red and white is talking to a coach."}
+{"sample_id": 182, "split": "validation", "de": "Zwei Mädchen sitzen an einer Mauer und sehen bei einer Sportveranstaltung zu.", "en": "Two girls sit near a wall and watch a sporting event."}
+{"sample_id": 183, "split": "validation", "de": "Ein Mann, der zum Trainerstab von OU gehört, trägt während eines Footballspiels eine Sonnenbrille auf dem Kopf.", "en": "A man on the coaching staff for OU has sunglasses on his head during a football game."}
+{"sample_id": 184, "split": "validation", "de": "Dieses Footballteam trägt rote Trikots und rote Helme.", "en": "This football team wears red shirts and red helmets."}
+{"sample_id": 185, "split": "validation", "de": "Ein schwarz gekleideter Junge schlägt ein Rad am Strand.", "en": "A boy in black clothes is doing a cartwheel on the beach."}
+{"sample_id": 186, "split": "validation", "de": "Sie posieren für ein Bild.", "en": "They are posing for a picture."}
+{"sample_id": 187, "split": "validation", "de": "Ein Mann mit einem grünen Shirt küsst ein weinendes Kleinkind und sieht dabei den Läufern eines Straßenrennens zu.", "en": "A man in a green shirt is kissing a crying toddler whilst watching runners in a road race."}
+{"sample_id": 188, "split": "validation", "de": "Fünf Mitglieder einer Band spielen ein Lied.", "en": "Five members of a band are playing a song."}
+{"sample_id": 189, "split": "validation", "de": "Drei Frauen sitzen mit einem Baby auf einer Decke auf dem Boden, unterhalten sich und haben Spaß zusammen.", "en": "Three women are sitting on a blanket on the ground with a baby, and are talking and having a good time."}
+{"sample_id": 190, "split": "validation", "de": "Ein Mann und ein Junge sitzen an einem Altar und halten beide eine Glocke.", "en": "A man and a boy are sitting at an altar both are holding bells."}
+{"sample_id": 191, "split": "validation", "de": "Ein Mann mit Sonnenbrille hilft einem Kind mit Sonnenbrille eine Rutsche herunterzurutschen.", "en": "A man with sunglasses is helping a child with sunglasses slide down a slide."}
+{"sample_id": 192, "split": "validation", "de": "Ein Hund rennt durch das Gras auf die Kamera zu.", "en": "A dog runs through the grass towards the camera."}
+{"sample_id": 193, "split": "validation", "de": "Das Mädchen mit dem langen Pferdeschwanz ist bereit, den Ball einer anderen Spielerin auf dem Spielfeld zuzuwerfen.", "en": "The girl with the long ponytail prepared to throw the ball to another player on the field."}
+{"sample_id": 194, "split": "validation", "de": "Zwei Männer ringen auf einem gelb-blauen Boden.", "en": "Two man are wrestling on a yellow and blue floor."}
+{"sample_id": 195, "split": "validation", "de": "Ein Mädchen in einem rot-weißen T-Shirt und blauen Shorts macht sich bereit, einen Ball zu werfen.", "en": "A girl in a red and white shirt and blue shorts is getting ready to throw a ball."}
+{"sample_id": 196, "split": "validation", "de": "Ein sitzender Mann arbeitet mit seinen Händen.", "en": "A seated man is working with his hands."}
+{"sample_id": 197, "split": "validation", "de": "Ein brauner Hund rennt mit einem Stock im Maul über den Sand.", "en": "A brown dog runs on the sand carrying a stick."}
+{"sample_id": 198, "split": "validation", "de": "Eine Person rudert in ihrem Boot im Wasser.", "en": "A person rowing in their boat in the water."}
+{"sample_id": 199, "split": "validation", "de": "Ein Mann in einem rot-weiß gestreiften Hemd sitzt auf einem Hocker an einem Hotdog-Stand.", "en": "A man in a red and white striped shirts sits on a stool at a hotdog stand."}
+{"sample_id": 200, "split": "validation", "de": "Ein Mann fotografiert weiße und gelbe Tulpen.", "en": "A man takes pictures of white and yellow tulips."}
+{"sample_id": 201, "split": "validation", "de": "Zwei Männer mit Fesen sprechen miteinander auf einem Freiluftmarkt.", "en": "Two men in Fez's have a discussion in an outdoor market."}
+{"sample_id": 202, "split": "validation", "de": "Mann und Junge spielen bei Sonnenuntergang mit einem Hund am Strand.", "en": "Man and boy play with dog at sunset on a beach."}
+{"sample_id": 203, "split": "validation", "de": "Ein Heißluftballon landet mit dem Schatten eines Mannes im Hintergrund.", "en": "A hot air balloon touching down with a man's shadow in the background."}
+{"sample_id": 204, "split": "validation", "de": "Dieser Mann trägt eine weiße Kappe oder Mütze.", "en": "This man is wearing a white cap or hat."}
+{"sample_id": 205, "split": "validation", "de": "Eine Frau lässt sich ein Tattoo im Gesicht machen, das aus schwarzen Linien und Glitter besteht.", "en": "A female getting a face tattoo of black lines and glitter."}
+{"sample_id": 206, "split": "validation", "de": "Ein kleines Kind mit Jeanshut spielt in einem Reifen.", "en": "A toddler in a denim hats plays in a tire."}
+{"sample_id": 207, "split": "validation", "de": "Eine Menschenmenge steht auf der Straße vor einer Reihe weißer Zelte.", "en": "A crowd of people stand in street in front of a series of white tents."}
+{"sample_id": 208, "split": "validation", "de": "Eine Menschenmasse geht durch den Park.", "en": "A mass of people walk through the park."}
+{"sample_id": 209, "split": "validation", "de": "Eine dunkelhaarige Frau mit einer blauen Bluse und Sonnenbrille hält ein Spruchband, während ein junges Mädchen mit geflochtenem Haar auf das Spruchband schreibt.", "en": "A dark-haired woman wearing a blue blouse and sunglasses holds a banner while a young girl with braided hair writes on the banner."}
+{"sample_id": 210, "split": "validation", "de": "Viele asiatische Kinder bilden einen Zug unter einem Vietnam-Schild.", "en": "Many asian children made a train under a viet nam sign."}
+{"sample_id": 211, "split": "validation", "de": "Ein Cowboy versucht bei einem Rodeo, ein Pferd zu bändigen, während das Pferd nach hinten ausschlägt", "en": "A cowboy wrangling a horse in a rodeo as the horse does a back kick"}
+{"sample_id": 212, "split": "validation", "de": "Eine Braut und ein Bräutigam bei ihrem Hochzeitskuss", "en": "A bride and a groom at their wedding kissing"}
+{"sample_id": 213, "split": "validation", "de": "Zwei Mitarbeiter des Notfallschutzes legen Klötze unter einen Zug.", "en": "Two emergency response workers are putting blocks underneath a train."}
+{"sample_id": 214, "split": "validation", "de": "Mann arbeitet an den Schienen in einem Bahnhof.", "en": "Man working on the railroad in a railroad station."}
+{"sample_id": 215, "split": "validation", "de": "Ein paar Bauarbeiter, in Schubkarren wird Beton gemischt, sie bauen oder reparieren eine Wand und die Wand ist noch nass.", "en": "Some construction workers, there is concrete being mixed in wheelbarrows, they are building or repairing a wall, the wall is wet still."}
+{"sample_id": 216, "split": "validation", "de": "Eine Band spielt auf dem Gehweg.", "en": "A band playing on a sidewalk."}
+{"sample_id": 217, "split": "validation", "de": "Männer in orangen Anzügen beobachten, wie eine Maschine in der Nähe von etwas gräbt, das wie U-Bahn-Schienen aussieht.", "en": "Men in orange suits watching a machine dig near what looks to be subway tracks."}
+{"sample_id": 218, "split": "validation", "de": "Junge Erwachsene in Freizeitkleidung gehen auf einem Feld umher.", "en": "Young adults dressed casually walk around in a field."}
+{"sample_id": 219, "split": "validation", "de": "Der große braune Hund rennt durch seichtes Wasser.", "en": "The large brown dog is running through shallow water."}
+{"sample_id": 220, "split": "validation", "de": "Ein Mann und eine Frau überqueren eine leere Straße.", "en": "A man and woman walk across an empty street."}
+{"sample_id": 221, "split": "validation", "de": "Ein warm eingepackter Mann arbeitet bei kalter Witterung oben in einem Korb an einer Stromleitung.", "en": "A man bundled up in the cold weather up in a bucket working on a power line."}
+{"sample_id": 222, "split": "validation", "de": "Zwei Kinder mit gelben Jacken spielen im Schlamm.", "en": "Two children in yellow jackets are playing in mud."}
+{"sample_id": 223, "split": "validation", "de": "Mehrere Menschen drehen einen Looping in einem auf dem Kopf stehenden Achterbahnwagen.", "en": "There are multiple people going over a loop on an inverted roller coaster."}
+{"sample_id": 224, "split": "validation", "de": "Eine Frau und ein kleiner Junge teilen sich einen Stuhl.", "en": "A woman and little boy share a chair."}
+{"sample_id": 225, "split": "validation", "de": "Eine Gruppe von Menschen steht in einer lockeren Reihe auf einem Steinboden.", "en": "A group of people stand in a loose line on a brick ground."}
+{"sample_id": 226, "split": "validation", "de": "Ein kleines Mädchen schwimmt in einem Pool.", "en": "A young girl is swimming in a pool."}
+{"sample_id": 227, "split": "validation", "de": "Ein Junge in einem orangen T-Shirt lächelt, während ihn ein Junge in einem blauen T-Shirt ansieht.", "en": "A boy with an orange shirt smiles, while a boy in a blue shirt looks on."}
+{"sample_id": 228, "split": "validation", "de": "Ein kleines Mädchen steht draußen in einer Pfütze.", "en": "A little girl stands in a puddle outside."}
+{"sample_id": 229, "split": "validation", "de": "Ein kleines blondes Mädchen hält ein Sandwich.", "en": "A small blond girl is holding a sandwich."}
+{"sample_id": 230, "split": "validation", "de": "Vier Menschen versuchen in einem Park, ein Fahrrad zu reparieren", "en": "4 people trying to fix a bike on a park"}
+{"sample_id": 231, "split": "validation", "de": "Ein sehr nasser brauner Hund taucht aus dem Wasser auf.", "en": "A very wet brown dog is emerging from the water."}
+{"sample_id": 232, "split": "validation", "de": "Ein Hund rennt mit einem Ball im Maul über ein Feld.", "en": "A dog running across a field with a ball in its mouth."}
+{"sample_id": 233, "split": "validation", "de": "Eine Gruppe von Menschen wartet hinter einer Absperrung und blickt nach rechts.", "en": "A group of people wait behind a barricade and look toward the right."}
+{"sample_id": 234, "split": "validation", "de": "Ein Kind in einem roten Sweatshirt hängt kopfüber an einem Baum.", "en": "A child wearing a red sweatshirt is hanging upside down from a tree."}
+{"sample_id": 235, "split": "validation", "de": "Der Betreiber eines Jahrmarktspiels nimmt Geld von zwei bereitwilligen Kandidaten entgegen.", "en": "A carnival game operator takes the money of two willing contestants."}
+{"sample_id": 236, "split": "validation", "de": "Ein Junge in einer Gruppe von sitzenden Kindern lächelt für die Kamera.", "en": "A boy smiles for the camera in a group of sitting children."}
+{"sample_id": 237, "split": "validation", "de": "Zwei Kinder mit nacktem Oberkörper sitzen am Rand eines Springbrunnens.", "en": "Two children without shirts on sit at the edge of a fountain."}
+{"sample_id": 238, "split": "validation", "de": "Ein Mann zieht seinen Pullover an, während zu seinen Füßen ein Kajak liegt.", "en": "A man pulls on his sweater as a kayak lays at his feet."}
+{"sample_id": 239, "split": "validation", "de": "Ein alter Mann läuft mit einem Ordner in der Hand herum", "en": "An old man walking with a folder in his hand"}
+{"sample_id": 240, "split": "validation", "de": "Eine desinteressierte junge Frau und ein älterer Mann stehen an einer Bar.", "en": "A disinterested young woman and an older man stand by a bar."}
+{"sample_id": 241, "split": "validation", "de": "Ein kleiner blonder Junge hüpft von Bett zu Bett.", "en": "A young blond boy is jumping from bed to bed."}
+{"sample_id": 242, "split": "validation", "de": "Ein kleines Kind schwingt einen roten Baseballschläger nach hinten.", "en": "A small child swings back a red baseball bat."}
+{"sample_id": 243, "split": "validation", "de": "Der Mann telefoniert vor einem Sportgeschäft mit seinem Handy.", "en": "The man is talking on his cellphone in front of a sports store."}
+{"sample_id": 244, "split": "validation", "de": "Hier sind zwei Mütter, die einem kleinen Kind zuhören.", "en": "Here are 2 moms listening to a toddler."}
+{"sample_id": 245, "split": "validation", "de": "Eine Frau in einem blauen T-Shirt spielt ein Instrument.", "en": "A woman in a blue shirt is playing an instrument."}
+{"sample_id": 246, "split": "validation", "de": "Das ist eine belebte Kreuzung in einer Großstadt bei Nacht.", "en": "This is a crowded intersection in a big city at night."}
+{"sample_id": 247, "split": "validation", "de": "Ein Mann sitzt im klaren, seichten Wasser an einer großen Felswand.", "en": "A man sitting in clear shallow water beside a large rock face."}
+{"sample_id": 248, "split": "validation", "de": "Zwei Wanderer machen eine Pause, um ein Foto zu aufzunehmen.", "en": "A couple of hikers taking a break to take a picture."}
+{"sample_id": 249, "split": "validation", "de": "Vier wie Gruftis aussehende Menschen gehen eine Straße mit Bäumen im Hintergrund entlang", "en": "Four goth looking people walking down a street with trees in the background"}
+{"sample_id": 250, "split": "validation", "de": "Vier Menschen sind in einem Vergnügungspark in einem Fahrgeschäft festgeschnallt", "en": "4 people are strapped to an amusement park ride"}
+{"sample_id": 251, "split": "validation", "de": "Ein Junge macht ein Kunststück mit dem Skateboard von einer Metallplanke herunter.", "en": "A boy does a skateboard trick off a metal plank."}
+{"sample_id": 252, "split": "validation", "de": "Ein Mann an einem Strand baut eine Sandburg.", "en": "A man on a beach building a sand castle."}
+{"sample_id": 253, "split": "validation", "de": "Der große braune Hund jagt dem kleinen braunen Hund hinterher.", "en": "The large brown dog is chasing after the little brown dog."}
+{"sample_id": 254, "split": "validation", "de": "Weiß gekleidete Männer heben ihre Hände nach oben.", "en": "Men in white outfits are holding up their hands."}
+{"sample_id": 255, "split": "validation", "de": "Eine Frau wirft einem Hund eine Frisbeescheibe zu, während ihr ein Baseballspieler in Spielkleidung hinterherläuft.", "en": "A woman thows a Frisbee to a dog as a baseball player in uniform runs behind her."}
+{"sample_id": 256, "split": "validation", "de": "Ein schwarzer Hund steht im Gras und hält einen weißen Plastikgegenstand in seinem Maul.", "en": "A black dog standing in some grass holding a white plastic item in its mouth."}
+{"sample_id": 257, "split": "validation", "de": "Ein Boot mit Menschen und ihrem Hab und Gut befindet sich im Wasser.", "en": "A boat with people and their belongings is in the water."}
+{"sample_id": 258, "split": "validation", "de": "Eine Gruppe von Radfahrern legt sich bei einem Straßenrennen in die Kurve.", "en": "A pack of bicycle road racers lean through a curve."}
+{"sample_id": 259, "split": "validation", "de": "Drei Menschen sitzen im Freien an einem Tisch, an dem Kunstwerke lehnen.", "en": "Three people are sitting outside at a table with artwork leaning against it."}
+{"sample_id": 260, "split": "validation", "de": "Eine weiße Frau und ein schwarzer Mann gehen eine Straße entlang.", "en": "A white woman and black man walking down the street."}
+{"sample_id": 261, "split": "validation", "de": "Ein Mann in einem weißen T-Shirt malt mitten auf einer mit Steinen gepflasterten Straße.", "en": "A man in a white t-shirt painting in the middle of a stone paved road."}
+{"sample_id": 262, "split": "validation", "de": "Ein braun-schwarz-weißer Hund bellt an einem Baum hinauf.", "en": "A brown, black, and white dog barking up a tree."}
+{"sample_id": 263, "split": "validation", "de": "Ein Mann mit blau-rot geschminktem Gesicht posiert mit einer Frau für ein Foto.", "en": "A man in blue and red face paint poses for a picture with a woman."}
+{"sample_id": 264, "split": "validation", "de": "Zwei Jungen spielen ein Murmelspiel.", "en": "Two boys playing a game with marbles."}
+{"sample_id": 265, "split": "validation", "de": "Zwei Männer warten auf dem Rücksitz eines Autos, während der Fahrer auf dem Fahrersitz Platz nimmt.", "en": "Two men waiting in the backseat of a car while the driver gets in to the driver's seat."}
+{"sample_id": 266, "split": "validation", "de": "Ein Junge sitzt auf einer Schaukel.", "en": "A boy rides a swing."}
+{"sample_id": 267, "split": "validation", "de": "Ein schwarzer Mann sieht einem anderen schwarzen Mann beim Baden im Wasserfall zu.", "en": "A black man is watching another black man playing in the waterfall."}
+{"sample_id": 268, "split": "validation", "de": "Person mit einem roten Rucksack geht wandern.", "en": "Person with a red backpackers going for a hike."}
+{"sample_id": 269, "split": "validation", "de": "Das Sortiment an Bananen, Orangen, Melonen usw. eines asiatischen Obst- und Gemüsehändlers auf seinem kleinen Boot.", "en": "An Asian fruit and vegetable vendor's selection of bananas, oranges, melons and more in his small boat."}
+{"sample_id": 270, "split": "validation", "de": "Eine große Menschenmenge sieht mit großen Gebäuden im Hintergrund bei etwas zu.", "en": "A large crowd stand watching with a large buildings in the background."}
+{"sample_id": 271, "split": "validation", "de": "Drei Frauen mit dunklen Umhängetüchern und Hüten unterhalten sich auf einer Backsteinstraße, während ein Hund neben ihnen sitzt.", "en": "Three women in dark shawls and hats talk on a brick street while a dog sits next to them."}
+{"sample_id": 272, "split": "validation", "de": "Ein Mann im weißen Hemd macht Schaschlik.", "en": "A man in a white shirt is making shish kabob."}
+{"sample_id": 273, "split": "validation", "de": "Eine Person mit neonpinkfarbenem Haar und gelbem T-Shirt blickt über einen Strand.", "en": "A person with neon pink hair and yellow shirt is looking out across a beach."}
+{"sample_id": 274, "split": "validation", "de": "Mann beobachtet eine Frau, die auf dem Gehweg raucht.", "en": "Man looking at a woman that is smoking on the sidewalk."}
+{"sample_id": 275, "split": "validation", "de": "Ein Mann in einem schwarzen T-Shirt und braunen Cargohosen hält eine Schaufel über seinem Kopf.", "en": "A male in a black shirt and brown cargo pants holding a shovel above his head."}
+{"sample_id": 276, "split": "validation", "de": "Ein Mann leckt das Gesicht einer Frau mit Brille ab.", "en": "A man licking the face of a woman wearing glasses."}
+{"sample_id": 277, "split": "validation", "de": "Ein Kind geht vor einem anderen.", "en": "One child is walking ahead of the other."}
+{"sample_id": 278, "split": "validation", "de": "Dem jungen Mädchen werden von dem kleinen Jungen hinter ihr Hasenohren gemacht.", "en": "The young girl is given rabbit ears by the young boy behind her."}
+{"sample_id": 279, "split": "validation", "de": "Ein kleines Baby, das in pinkfarbenen Fleece gekleidet ist, liegt lächelnd inmitten von Herbstblättern.", "en": "A young baby, dressed in a pink fleece outfit, smiles while laying in autumn leaves."}
+{"sample_id": 280, "split": "validation", "de": "Die Nahaufnahme einer Frau mit kurzem rotem Haar.", "en": "A closeup of a woman with short red-hair."}
+{"sample_id": 281, "split": "validation", "de": "Ein Fußballspieler in einem grünen Trikot läuft vom Spielfeld.", "en": "A soccer team player in a green shirt is running off the field."}
+{"sample_id": 282, "split": "validation", "de": "Ein Mädchen führt seinen Hund über eine Hürde.", "en": "A girl leads her dog over a hurdle."}
+{"sample_id": 283, "split": "validation", "de": "Mehrere Kinder heben die Hände, während sie auf einem bunten Teppich in einem Klassenzimmer sitzen.", "en": "Several children are raising their hands while sitting on a colorful rug in a classroom."}
+{"sample_id": 284, "split": "validation", "de": "Seeleute stehen oben an einer Laufplanke, die auf ein großes Schiff führt.", "en": "Sailors stand at the top of a gangplank to a large boat."}
+{"sample_id": 285, "split": "validation", "de": "Ein mittelgroßer weißer Hund springt hoch, um eine kleine Frisbeescheibe aus Stoff zu fangen.", "en": "A medium sized white dog is jumping up to catch a small cloth Frisbee."}
+{"sample_id": 286, "split": "validation", "de": "Ein Mann in einem grauen T-Shirt ruht sich aus.", "en": "A man in a gray t-shirt rests."}
+{"sample_id": 287, "split": "validation", "de": "Ein schwarzer Hund springt durch das Wasser und trägt dabei einen Stock in seinem Maul.", "en": "A black dog is jumping through some water, while holding a stick in his mouth."}
+{"sample_id": 288, "split": "validation", "de": "Zwei schwarze Hunde rennen auf beiden Seiten eines befestigten Weges", "en": "Two black dogs running down either side of a paved pathway"}
+{"sample_id": 289, "split": "validation", "de": "Vier Menschen in Freizeitkleidung stehen im Freien und halten Mülltüten.", "en": "Four people in casual clothing are standing outside holding garbage bags."}
+{"sample_id": 290, "split": "validation", "de": "Menschen und Kamele rasten in der Wüste.", "en": "People and camels taking a break in the desert."}
+{"sample_id": 291, "split": "validation", "de": "Vier Hunde spielen im Kreis und ein schwarzer Hund läuft weg.", "en": "Four dogs are playing in a circle and one black dog is walking away."}
+{"sample_id": 292, "split": "validation", "de": "Ein Mann in einer Armeeuniform spricht in ein Mikrofon.", "en": "A man in an army uniform speaks into a microphone."}
+{"sample_id": 293, "split": "validation", "de": "Eine Gruppe von Asiaten betrachtet und fotografiert ein neues Fahrzeug bei einer Automesse.", "en": "A group of Asian people at an auto show stare and take picture of a new vehicle."}
+{"sample_id": 294, "split": "validation", "de": "Ein Schwimmer schwimmt in einem Swimmingpool.", "en": "An swimmer swimming in a swimming pool."}
+{"sample_id": 295, "split": "validation", "de": "Frau in einem weißen T-Shirt und Hosen entspannt sich auf einem Sofa in einem Haus.", "en": "Woman with a white shirt and banks lounging on a couch inside of a house."}
+{"sample_id": 296, "split": "validation", "de": "Ein Mann macht Handzeichen neben zwei jungen Mädchen.", "en": "One man is making hand signals next to two young girls."}
+{"sample_id": 297, "split": "validation", "de": "Mädchen in weißem T-Shirt macht Seifenblasen in dunklem Zimmer.", "en": "Girl in white shirt blowing bubbles in dark room."}
+{"sample_id": 298, "split": "validation", "de": "Jungen und Mädchen aus einem östlichen Land lächeln auf einem Feld.", "en": "Boys and girls from an Eastern nation smiling in a field."}
+{"sample_id": 299, "split": "validation", "de": "Ein Kind in einem orangen Shirt springt von Heuballen herunter, während andere Kinder zusehen.", "en": "A child in an orange shirt jumps off bales of hay while other children watch."}
+{"sample_id": 300, "split": "validation", "de": "Junge macht Kunststücke auf einem Skateboard", "en": "Boy doing tricks on a skateboard"}
+{"sample_id": 301, "split": "validation", "de": "Ein Mann greift nach oben, um an den Kabeln über einem Schreibtisch zu arbeiten.", "en": "A man reaches up to work with cables above a desk."}
+{"sample_id": 302, "split": "validation", "de": "Ein kleines Kind sitzt an einem Tisch und isst einen Snack.", "en": "A toddler is sitting at a table eating a snack."}
+{"sample_id": 303, "split": "validation", "de": "Vier Kinder mit Rucksäcken drehen sich in Richtung der Kamera und lächeln, während sie eine Landstraße entlanggehen.", "en": "Four children carrying backpacks turn to face the camera and smile as they walk down a country road."}
+{"sample_id": 304, "split": "validation", "de": "Ein Mann mit Rastalocken verstopft sein Ohr, um ein Telefongespräch hören zu können.", "en": "A man with dreadlocks is plugging his ear to hear a phone call."}
+{"sample_id": 305, "split": "validation", "de": "In einer Industrieumgebung werden große, weiche Scheiben von einem Mann auf einer Spindel gestapelt, während ein anderer Mann zusieht.", "en": "Soft large discs are being stacked on a spindle in an industrial environment by one man as another looks on."}
+{"sample_id": 306, "split": "validation", "de": "Ein Hund auf einem grasbewachsenen Feld blickt nach oben.", "en": "A dog in a grassy field, looking up."}
+{"sample_id": 307, "split": "validation", "de": "Eine Frau und ein kleines Kind haben Spaß bei einem Brettspiel.", "en": "A woman and a young child has fun while playing a board game."}
+{"sample_id": 308, "split": "validation", "de": "Vier Kinder sitzen auf einem Vorsprung und unterhalten sich.", "en": "4 kids sit on a ledge and converse."}
+{"sample_id": 309, "split": "validation", "de": "Der kleine braune Hund befindet sich inmitten der Topfpflanzen und heruntergefallenen Blätter.", "en": "The small brown dog is amidst the potted plants and fallen leaves."}
+{"sample_id": 310, "split": "validation", "de": "Zwei Männer streichen ein Gebäude an, während ein dritter Mann am Handy daran vorbeigeht.", "en": "Two men are painting a building while a third is walking past on his cellphone."}
+{"sample_id": 311, "split": "validation", "de": "Einige Männer blicken auf einen Computerbildschirm in einem Büro.", "en": "Some men are looking at a computer screen in an office."}
+{"sample_id": 312, "split": "validation", "de": "Zwei Frauen betrachten ein Foto auf einer Kamera.", "en": "Two woman examine a photograph on a camera."}
+{"sample_id": 313, "split": "validation", "de": "Eine blonde Frau mit braunem Cowboyhut macht eine obszöne Geste in Richtung der Kamera.", "en": "A blond women in a brown cowboy hat makes an obscene gesture toward the camera."}
+{"sample_id": 314, "split": "validation", "de": "Der weiß-braune Hund rennt durch das Gras.", "en": "The white and brown dog runs across the grass."}
+{"sample_id": 315, "split": "validation", "de": "Ein Teenager mit Notizen auf seinem Tisch liest ein Buch im Klassenzimmer und sieht dabei gelangweilt aus.", "en": "A teenager reading a book in class with notes on her desk looking bored."}
+{"sample_id": 316, "split": "validation", "de": "Zwei kleine Mädchen gehen durch die Blätter.", "en": "Two small girls walk along the leaves."}
+{"sample_id": 317, "split": "validation", "de": "Eine Braut rückt die Blume am Jackett ihres Bräutigams zurecht und hält dabei ihren eigenen Blumenstrauß.", "en": "A bride adjust her husbands flower on his coat as she holds her own bouquet of flowers."}
+{"sample_id": 318, "split": "validation", "de": "Die Frau bringt eine orange Rose als Anstecksträußchen am Jackettkragen des Mannes an.", "en": "The woman is placing an orange rose as a boutonniere on the man's suit jacket collar."}
+{"sample_id": 319, "split": "validation", "de": "Zwei Frauen gehen mit ihren Kinderwagen eine mit Blättern bedeckte Straße entlang.", "en": "Two women with their baby strollers walking along a leaves covered street."}
+{"sample_id": 320, "split": "validation", "de": "Vier Frauen haben sich mit lustigen Kostümen verkleidet.", "en": "Four women dressed up in funny costumes."}
+{"sample_id": 321, "split": "validation", "de": "Diese alte Asiatin ruht sich aus und fächelt sich an einem scheinbar heißen Tag in der Stadt Luft zu.", "en": "This old Asian woman rests and fans herself on an apparently hot day in the city."}
+{"sample_id": 322, "split": "validation", "de": "Mädchen in schwarzen Bikinis spielen Beachvolleyball.", "en": "Girls in black bikinis playing beach volleyball."}
+{"sample_id": 323, "split": "validation", "de": "Ein Mann mit Brille und ein kleines Mädchen mit einer Schwimmweste schwimmen in einem Pool.", "en": "A man with glasses and a little girl with a life jacket swimming in a pool."}
+{"sample_id": 324, "split": "validation", "de": "Drei Kinder in braunen Shirts und Jeans hüpfen im Freien mit Blättern auf dem Boden.", "en": "Three kids wearing brown shirts and jeans jumping outdoors with leaves on the ground."}
+{"sample_id": 325, "split": "validation", "de": "Eine Frau konzentriert sich auf ihr Curling-Spiel.", "en": "A woman is focusing on her game of curling."}
+{"sample_id": 326, "split": "validation", "de": "Eine Person trägt viele Taschen.", "en": "A person is carrying many bags."}
+{"sample_id": 327, "split": "validation", "de": "Ein Kind bei einer blauen Bühne mit einer bunten Figur darauf.", "en": "A child near a blue stage with a colorful creature on it."}
+{"sample_id": 328, "split": "validation", "de": "Ein Junge steht auf alberne Weise bei einem geselligen Anlass herum.", "en": "A boy stands goofily in the middle of a social gathering."}
+{"sample_id": 329, "split": "validation", "de": "Dieses Kind befindet sich in einem Klassenraum und vielleicht ist die Schule für heute aus", "en": "This Child is in a ClassRoom, finished for the day, maybe"}
+{"sample_id": 330, "split": "validation", "de": "Ein Mann beim Wakeboarden im Wasser.", "en": "A man wakeboards in the water."}
+{"sample_id": 331, "split": "validation", "de": "Kinder starren aus dem Fenster eines blauen Gebäudes mit roten Fensterläden.", "en": "Children are staring out the window of a blue building with red shutters."}
+{"sample_id": 332, "split": "validation", "de": "Ein schwarz gekleideter Mann mit graumeliertem Haar, Bart und Brille sitzt im Gras.", "en": "A salt-and-pepper-haired man with beard and glasses wearing black sits on the grass."}
+{"sample_id": 333, "split": "validation", "de": "Eine Frau und ihre zwei Kinder sind am Strand und die Frau springt hoch in die Luft.", "en": "A woman and her two kids are on the beach and the woman is leaping high into the air."}
+{"sample_id": 334, "split": "validation", "de": "Einige Männer gehen auf einer öffentlichen Straße in der Stadt.", "en": "A couple of men walking on a public city street."}
+{"sample_id": 335, "split": "validation", "de": "Ein Typ macht ein Fahrradkunststück in einem Park.", "en": "A guy is doing a bike trick in a park."}
+{"sample_id": 336, "split": "validation", "de": "Ein Mann in einer leuchtend bunten Skijacke steht mit anderen auf einer Straße in Europa.", "en": "A man in a brightly-colored ski jacket stands with others on a European street."}
+{"sample_id": 337, "split": "validation", "de": "Eine Frau mit einem gelben T-Shirt und Sonnenbrille geht einen Gehweg entlang.", "en": "A woman in a yellow t-shirt and sunglasses walks down a sidewalk."}
+{"sample_id": 338, "split": "validation", "de": "Zwei Frauen blicken auf viele Häuser hinab.", "en": "Two women look out at many houses below."}
+{"sample_id": 339, "split": "validation", "de": "Zwei große Hunde tollen auf einem grasbewachsenen Feld.", "en": "Two large dogs frolic in a grassy field."}
+{"sample_id": 340, "split": "validation", "de": "Die Menschen sind dick in mehrere Schichten gekleidet und machen gemeinsame Bewegungen.", "en": "The people are dressed in heavy layered clothing, and are motioning together."}
+{"sample_id": 341, "split": "validation", "de": "Eine Gruppe von Menschen isst in einem Restaurant.", "en": "A group of people eating at a restaurant."}
+{"sample_id": 342, "split": "validation", "de": "Eine Frau in einem schwarzen T-Shirt scheint eine Rolltreppe hochzugehen.", "en": "A woman wearing a black t-shirt appears to being going up a escalator."}
+{"sample_id": 343, "split": "validation", "de": "Ein Raum voll mit sitzenden und stehenden Erwachsenen und Kindern, in dem acht pinkfarbene und schwarze Luftballons von der Decke hängen.", "en": "A room full of sitting and standing adults and children, and eight pink and black balloons hanging from the ceiling."}
+{"sample_id": 344, "split": "validation", "de": "Ein Mann und eine Frau posieren zusammen auf einer kopfsteingepflasterten Straße.", "en": "A man and woman pose together on a cobblestone street."}
+{"sample_id": 345, "split": "validation", "de": "Zwei Hunde rennen und spielen im Schnee", "en": "Two dogs are running and playing in the snow"}
+{"sample_id": 346, "split": "validation", "de": "Ein kleiner Hund springt auf einer Straße.", "en": "A small dog jumping on a street."}
+{"sample_id": 347, "split": "validation", "de": "Ein Mann in einem schwarzen T-Shirt spielt einen siebensaitigen Bass auf einer Bühne.", "en": "A man wearing a black t-shirt is playing seven string bass a stage."}
+{"sample_id": 348, "split": "validation", "de": "Ein Junge und ein alter Mann mit einem Stock unterhalten sich.", "en": "A boy and an old man with a cane are talking."}
+{"sample_id": 349, "split": "validation", "de": "Ein Mädchen mit einem weißen Trikot, schwarzen Shorts und einem Stirnband spielt Volleyball.", "en": "A girl wearing a white shirt, black shorts, and a headband is playing volleyball."}
+{"sample_id": 350, "split": "validation", "de": "Zwei Männer stehen auf der mit Graffiti bedeckten Straße.", "en": "Two men are standing on the street covered in graffiti."}
+{"sample_id": 351, "split": "validation", "de": "Ein Junge in einem T-Shirt und Shorts hält einen Schneeball und blickt in Richtung eines schneebedeckten Berges.", "en": "A boy in a t-shirt and shorts is holding a snowball and facing a snowy mountain."}
+{"sample_id": 352, "split": "validation", "de": "Eine Person beim Drachenfliegen auf dem Meer.", "en": "A person is hang gliding in the ocean."}
+{"sample_id": 353, "split": "validation", "de": "Zwei Husaren sitzen in extravaganter Galakleidung auf Pferden, wobei jeder einen Säbel in der rechten Hand und die Zügel des Pferdes in der linken Hand hält.", "en": "Two hussars sit perched on horses, dressed in extravagant ceremonial wear, each holding a sabre in their right hand, reigns to the horse in their left."}
+{"sample_id": 354, "split": "validation", "de": "Ein Hund rennt über eine tiefe Schneedecke.", "en": "A dog running through deep snow pack."}
+{"sample_id": 355, "split": "validation", "de": "Eine mittelgroße Gruppe von Menschen posiert vor der Kamera.", "en": "A medium sized group of people pose in front of the camera."}
+{"sample_id": 356, "split": "validation", "de": "Ein großer brauner und ein weiß gefleckter Hund liegen auf einer Jacke auf der Straße.", "en": "Big brown and white spotted dog laying on a jacket on the street."}
+{"sample_id": 357, "split": "validation", "de": "Zwei weibliche Teenager halten eine Karte, auf der es um Punkte geht, und lächeln.", "en": "Two teenage girls hold a card referring to periods as they smile."}
+{"sample_id": 358, "split": "validation", "de": "Eine Mutter und ihr Sohn lächeln, während sie den Hügel herunterrutschen.", "en": "A mother and son smiling as they sled downhill."}
+{"sample_id": 359, "split": "validation", "de": "Ein Mann in einem schwarzen T-Shirt kocht in einer unaufgeräumten Küche aus einem Kochbuch.", "en": "A man in a black shirt is cooking out of a cookbook in a cluttered kitchen."}
+{"sample_id": 360, "split": "validation", "de": "Eine Frau in Weiß spielt auf einer schwarzen Gitarre.", "en": "A woman in white plays a black guitar."}
+{"sample_id": 361, "split": "validation", "de": "Ein Snowboarder springt neben dem Skilift in die Luft.", "en": "A snowboarder is jumping in the air next to the ski lift."}
+{"sample_id": 362, "split": "validation", "de": "Mehrere Menschen stehen in einem Raum und essen.", "en": "Several people are standing in a room eating."}
+{"sample_id": 363, "split": "validation", "de": "Ein Mann mit einem Hut spielt am U-Bahn-Ausgang für Geld auf einem ungewöhnlichen Instrument.", "en": "A man in a hat plays an unusual instrument for cash next to the metro exit."}
+{"sample_id": 364, "split": "validation", "de": "Ein Typ grindet eine Fensterbank in der Nähe einer alten Windmühle entlang", "en": "A guy grinds a windowsill near an old windmill"}
+{"sample_id": 365, "split": "validation", "de": "Eine Frau in einem weißen T-Shirt und schwarzen Hosen tanzt Hula-Hoop, während ihr eine große Gruppe von Menschen zusieht.", "en": "A woman in a white shirt and black pants hula hoops as a large group of people look on."}
+{"sample_id": 366, "split": "validation", "de": "Ein älterer Mann interviewt einen anderen in einem Rennanzug.", "en": "One older man interviews another in a racing suit."}
+{"sample_id": 367, "split": "validation", "de": "Zwei Männer in roten Gewändern führen eine Kampfsportübung durch.", "en": "Two men in red robes performing martial arts."}
+{"sample_id": 368, "split": "validation", "de": "Ein kleines Kind fährt auf einem Motorrad durch den Schlamm.", "en": "A young child rides a motorbike through the mud."}
+{"sample_id": 369, "split": "validation", "de": "Ein Kind mit Mütze und Jacke rennt im Freien über eine Steinoberfläche.", "en": "A child wearing a hat and jacket is outside running on a stone surface."}
+{"sample_id": 370, "split": "validation", "de": "Ein Kind sitzt in einer Menschenmenge auf den Schultern seines Vaters.", "en": "A child sitting on her dad's shoulders in a crowd."}
+{"sample_id": 371, "split": "validation", "de": "Zwei alte Männer mit Hüten dösen draußen in der Sonne.", "en": "Two old men in hats doze in the sun outside."}
+{"sample_id": 372, "split": "validation", "de": "Zwei Jungen in einem Zelt lächeln für die Kamera.", "en": "Two boys in a tent smile for the camera."}
+{"sample_id": 373, "split": "validation", "de": "Eine warm gekleidete Frau in Schwarz kniet mit einem kleinen hellbraunen Hund bei einer Zuschauermenge.", "en": "A warmly dressed woman in black kneels with a small tan dog near a crowd of onlookers."}
+{"sample_id": 374, "split": "validation", "de": "Zwei Männer bauen irgendwelche elektronischen Geräte auf", "en": "Two men are setting up some electronic equpitment"}
+{"sample_id": 375, "split": "validation", "de": "Eine Frau, die eine Einkaufstasche von Trader Joe's trägt, ist im Zug eingeschlafen.", "en": "A woman carrying a Trader Joe's grocery bag has fallen asleep on the train."}
+{"sample_id": 376, "split": "validation", "de": "Ein Radfahrer vollführt ein Kunststück in der Luft.", "en": "A bicyclist is doing a trick in midair."}
+{"sample_id": 377, "split": "validation", "de": "Ein junger Mann in einem grünen Sweatshirt liest eine Zeitung am Strand.", "en": "A young man in a green sweatshirt reads a newspaper on the beach."}
+{"sample_id": 378, "split": "validation", "de": "Ein Mann in einer grünen Jacke lächelt.", "en": "A man in a green jacket is smiling."}
+{"sample_id": 379, "split": "validation", "de": "Ein Mann klettert mit angelegtem Auffanggurt eine steile Felswand hinauf", "en": "A man is climbing a steep rock wall with a safety harness on"}
+{"sample_id": 380, "split": "validation", "de": "Ein junger Mann fährt auf einem selbstgebauten Fahrrad über die Straße.", "en": "A young man rides a self built bicycle across the street."}
+{"sample_id": 381, "split": "validation", "de": "Zwei braune Hunde ringen miteinander auf dem grasbewachsenen Hügel.", "en": "Two brown dogs wrestle on the grassy hill."}
+{"sample_id": 382, "split": "validation", "de": "Person in einem langen roten Mantel geht vor einem Gebäude.", "en": "Person in a long red coat walking in front of a building."}
+{"sample_id": 383, "split": "validation", "de": "Da sitzt eine ausländische Frau mit sehr viel buntem Stoff.", "en": "A foreign woman is sitting with a lot of colorful fabric."}
+{"sample_id": 384, "split": "validation", "de": "Zwei Jungen innerhalb eines Zaunes springen in die Luft und halten dabei einen Basketball.", "en": "Two boys inside a fence jump in the air while holding a basketball."}
+{"sample_id": 385, "split": "validation", "de": "Ein Mann mit Brille am Mikrofon blickt auf irgendein Schriftstück hinunter.", "en": "A man wearing glasses at the microphone is looking down at some paper in his hand."}
+{"sample_id": 386, "split": "validation", "de": "Ein Kind mit einem grünen Shirt hält einen roten Ball an seinen Mund.", "en": "A child with a green shirt is holding a red ball against its mouth."}
+{"sample_id": 387, "split": "validation", "de": "Ein Mann mit einer Tätowierung am Arm kocht etwas in einer Bratpfanne.", "en": "A man with a tattoo on his arm cooking something in a frying pan."}
+{"sample_id": 388, "split": "validation", "de": "Eine vierköpfige Band hat einen Auftritt.", "en": "A band of four playing a gig."}
+{"sample_id": 389, "split": "validation", "de": "Eine Gruppe junger asiatischer Männer läuft bei einem Marathon.", "en": "A group of young Asian men walking in a marathon."}
+{"sample_id": 390, "split": "validation", "de": "Ein Mann zieht Gegenstände auf einem Wagen.", "en": "A man pulling items on a cart."}
+{"sample_id": 391, "split": "validation", "de": "Drei große Hunde genießen das Tollen im Schnee.", "en": "Three large dogs enjoy a romp in the snow."}
+{"sample_id": 392, "split": "validation", "de": "Ein Vogel fliegt über das Wasser.", "en": "A bird flies across the water."}
+{"sample_id": 393, "split": "validation", "de": "Eine Gruppe von Eltern sitzt bei einer Versammlung im Freien.", "en": "A group of parents are sitting at an outdoor assembly."}
+{"sample_id": 394, "split": "validation", "de": "Ein gelbes Auto saust über ein schneebedecktes Feld.", "en": "A yellow car speeds along a snowy field."}
+{"sample_id": 395, "split": "validation", "de": "Eine Gruppe von Kindern saß herum und spielte auf ihren Instrumenten.", "en": "A group of kids sat around and played their instruments."}
+{"sample_id": 396, "split": "validation", "de": "Gruppe von Erwachsenen sitzt um einen Tisch und hört sich eine Präsentation an", "en": "Group of adults sitting around table listening to presentation"}
+{"sample_id": 397, "split": "validation", "de": "Eine Frau in einem grünen Shirt liest vor ihrer Klasse etwas von einem Projektor ab.", "en": "A woman dressed in a green shirt reads off of a projector to her class."}
+{"sample_id": 398, "split": "validation", "de": "Junge Menschen sind mit einem Spiel beschäftigt.", "en": "Young people are engaged in a game."}
+{"sample_id": 399, "split": "validation", "de": "Ballspieler in blau-weißer Spielkleidung befinden sich auf dem Spielfeld und spielen Baseball.", "en": "Ballplayers in blue and white uniforms are on the field playing baseball."}
+{"sample_id": 400, "split": "validation", "de": "Eine Frau und zwei Jungen blicken auf einen Informationsstand.", "en": "A woman and two boys looking at an information station."}
+{"sample_id": 401, "split": "validation", "de": "Eine Gruppe von Menschen läuft bei einem Wohltätigkeitsmarathon.", "en": "A group of people running a charity marathon."}
+{"sample_id": 402, "split": "validation", "de": "Zwei Frauen stehen mit Skistöcken im Tiefschnee.", "en": "Two women are standing with ski poles in deep snow."}
+{"sample_id": 403, "split": "validation", "de": "Menschen stehen zusammen vor einer Tierstatue und sind alle für kühles Wetter gekleidet.", "en": "People are all standing together in front of a statue of an animal, and they are all wearing cool-weather clothing."}
+{"sample_id": 404, "split": "validation", "de": "Ein junger Skifahrer blickt in die Kamera.", "en": "A young skier looks at the camera."}
+{"sample_id": 405, "split": "validation", "de": "Zwei kleine Mädchen in rosafarbenen Schlafanzügen sitzen auf dem Boden vor großen Fenstern und spielen Vater-Mutter-Kind.", "en": "Two young girls dressed in pink pajamas sit on the floor in front of large windows playing house."}
+{"sample_id": 406, "split": "validation", "de": "Eine Frau und ein Kind reiten auf Kamelen am Meer.", "en": "A woman and child riding camels near the ocean."}
+{"sample_id": 407, "split": "validation", "de": "Ein Mann in einer überfüllten Bar lächelt mit einer Hand an seiner Stirn.", "en": "A man is smiling with one hand on his forehead at a crowded bar."}
+{"sample_id": 408, "split": "validation", "de": "Die Straße ist voller Menschen, die Jacken tragen.", "en": "The street is crowded with many people with coats on."}
+{"sample_id": 409, "split": "validation", "de": "Zwei Männer in einem fremden Land lächeln, wobei einer von ihnen steht und einer mit übereinandergeschlagenen Beinen sitzt.", "en": "Two men in a foreign country smiling, one standing and one sitting with his legs crossed."}
+{"sample_id": 410, "split": "validation", "de": "Ein kleiner brauner Hund rennt durch das Gras.", "en": "A little brown dog is running on the grass."}
+{"sample_id": 411, "split": "validation", "de": "Eine nächtliche Straßenansicht mit einem Restaurant.", "en": "A nighttime street scene of a restaurant."}
+{"sample_id": 412, "split": "validation", "de": "Ein Snowboarder vollführt ein Kunststück.", "en": "A snowboarder is doing a trick."}
+{"sample_id": 413, "split": "validation", "de": "Asiatin in Postbotenuniform schiebt einen großen Paketstapel.", "en": "Asian woman in postal delivery uniform is pushing a large pile of packages."}
+{"sample_id": 414, "split": "validation", "de": "Eine Frau in einem blauen Hemd fährt auf einem Fahrrad.", "en": "A woman in a blue shirt is riding a bicycle."}
+{"sample_id": 415, "split": "validation", "de": "Eine Frau in weißer Tenniskleidung springt hoch, um den Ball zu schlagen.", "en": "A woman in a white tennis outfit is jumping up to hit the ball."}
+{"sample_id": 416, "split": "validation", "de": "Eine junge Frau spielt ein Saiteninstrument im Haus.", "en": "A young woman practices a string instrument indoors."}
+{"sample_id": 417, "split": "validation", "de": "Eine Braut und ein Bräutigam machen Fotos, während in der Nähe zwei Männer stehen.", "en": "A bride and groom are taking pictures while two men stand nearby."}
+{"sample_id": 418, "split": "validation", "de": "Eine Frau hält einen weiß-schwarzen Hund.", "en": "A woman holding a white and black dog."}
+{"sample_id": 419, "split": "validation", "de": "Ein Junge in einem roten T-Shirt versucht, Gitarre zu spielen.", "en": "A boy in a red shirt trying to play a guitar."}
+{"sample_id": 420, "split": "validation", "de": "Eine junge Sekretärin überprüft, ob sie neue E-Mails von Kunden erhalten hat.", "en": "A young clerk looking for new emails from clients."}
+{"sample_id": 421, "split": "validation", "de": "Drei ältere Frauen in einem weihnachtlich geschmückten Wohnzimmer, im Zentrum der Aufmerksamkeit steht ein VAIO-Notebook.", "en": "Three older women in a living room, decorated for Christmas, a \"VAIO\" notebook is the center of attention."}
+{"sample_id": 422, "split": "validation", "de": "Ein flauschiger weißer Hund springt hoch und fängt ein Spielzeug.", "en": "A white fluffy dog is jumping and catching a toy."}
+{"sample_id": 423, "split": "validation", "de": "Ein bunt gekleideter Matador reitet auf einem Stier", "en": "A matador in a colorful outfit is riding a bull"}
+{"sample_id": 424, "split": "validation", "de": "Kinder baden im Wasser aus großen Fässern.", "en": "Children bathe in water from large drums."}
+{"sample_id": 425, "split": "validation", "de": "Ein hellbraun-weißer Hund springt mit einem gelben Ball im Maul hoch.", "en": "A tan and white dog jumps up with a yellow ball in its mouth."}
+{"sample_id": 426, "split": "validation", "de": "Eine Gruppe von Menschen in blauen T-Shirts bei einer Sportveranstaltung.", "en": "A group of people in blue shirts at a sporting event."}
+{"sample_id": 427, "split": "validation", "de": "Der Tennisspieler trägt ein gelb-blaues T-Shirt und ein blaues Stirnband.", "en": "The tennis player is wearing a yellow and blue shirt and a blue headband."}
+{"sample_id": 428, "split": "validation", "de": "Zwei kleine Mädchen in blauen Kleidern lachen.", "en": "Two little girls in blue dresses laugh."}
+{"sample_id": 429, "split": "validation", "de": "Ein kleines Mädchen in einem rosafarbenen Ballettröckchen übt einen Tüchertanz.", "en": "A little girl in a pink tutu practices dancing with scarves."}
+{"sample_id": 430, "split": "validation", "de": "Zwei Menschen rennen auf dem Gipfel eines Berges.", "en": "Two people are running at the top of a mountain."}
+{"sample_id": 431, "split": "validation", "de": "Eine Gruppe bunt gekleideter und geschminkter Frauen tanzt im balinesischen Stil.", "en": "A group of women dances Bali style in colorful outfits and makeup."}
+{"sample_id": 432, "split": "validation", "de": "Ein Radfahrer vollführt einen Sprung in einem Wald.", "en": "A biker doing a jump in a forest."}
+{"sample_id": 433, "split": "validation", "de": "Mehrere Menschen gehen in einem fremden Land an einem weißen Zaun entlang.", "en": "Several people are walking beside a white fence in a foreign country."}
+{"sample_id": 434, "split": "validation", "de": "Frau steht auf einer Ziegelmauer und fotografiert", "en": "Woman standing on a brick wall and taking a picture"}
+{"sample_id": 435, "split": "validation", "de": "Eine Frau in weißen Shorts, gelbem Oberteil und weißen Sandalen scheint einen Stock zu werfen.", "en": "A woman who is wearing white shorts, yellow top and white sandals appears to be throwing a stick."}
+{"sample_id": 436, "split": "validation", "de": "Eine Person fährt auf ihrem Geländemotorrad.", "en": "A person is riding his dirt bike."}
+{"sample_id": 437, "split": "validation", "de": "Ein kleines Mädchen asiatischer Abstammung sitzt in einem schwarzen Eimer und isst mit einem breiten Lächeln im Gesicht ein Marshmallow.", "en": "A little girl of Asian descent, is sitting in a black bucket eating a marshmallow, with a big smile on her face."}
+{"sample_id": 438, "split": "validation", "de": "Zwei Terrier spielen zu Hause auf dem Holzboden.", "en": "Two terriers play on the wood floor of their home."}
+{"sample_id": 439, "split": "validation", "de": "Ein kleiner Junge mit einem Schnuller und einem roten T-Shirt spielt mit einem Gartenschlauch.", "en": "A toddler boy with a pacifier and a red shirt plays with a garden hose."}
+{"sample_id": 440, "split": "validation", "de": "Ein männlicher Teenager vollführt Kunststücke auf einem Fahrrad.", "en": "A teenage boy on a bicycle does tricks."}
+{"sample_id": 441, "split": "validation", "de": "Ein alter Mann in einer schwarzen Jacke blickt auf den Tisch", "en": "An old man wearing a black jacket is looking on the table"}
+{"sample_id": 442, "split": "validation", "de": "Der Mann im blauen Shirt ist mit dem Mann in Rot unterwegs.", "en": "The man in the blue shirt is walking with the man in red."}
+{"sample_id": 443, "split": "validation", "de": "Eine Frau mit einem in Stoff gewickelten Bein hängt von einem Baum herunter.", "en": "A woman hanging from a tree, her leg wrapped in cloth."}
+{"sample_id": 444, "split": "validation", "de": "Ein kleines barfüßiges Mädchen mit einem Helm geht über einen mit Moos bedeckten umgefallenen Baum.", "en": "A young barefoot girl wearing a helmet walks down a mossy covered fallen down tree."}
+{"sample_id": 445, "split": "validation", "de": "Ein schwarzer Hund springt über ein mehrfarbiges Hindernis.", "en": "A black dog is jumping over a multicolored barrier."}
+{"sample_id": 446, "split": "validation", "de": "Ein Junge in Blau spielt Fußball und ist im Begriff, den Ball zu schießen.", "en": "A boy in a blue, playing soccer, about to kick the ball."}
+{"sample_id": 447, "split": "validation", "de": "Die Mitglieder einer Radsport-Mannschaft machen sich für ein Rennen bereit.", "en": "A crew of cycling member getting ready for a race."}
+{"sample_id": 448, "split": "validation", "de": "Ein Typ rennt vor einem schwarzen Bullen davon.", "en": "A guy is running away from a black bull."}
+{"sample_id": 449, "split": "validation", "de": "Ein Junge mit einem Irokesenschnitt jagt Gänse in einem Park.", "en": "A boy with a Mohawk chasing geese in a park."}
+{"sample_id": 450, "split": "validation", "de": "Kleiner braun-weißer Hund rennt auf dem Gehweg.", "en": "Little brown and white dog running on the sidewalk."}
+{"sample_id": 451, "split": "validation", "de": "Zwei Kinder stecken ihre Gesichter in das Bild eines Ritters und einer königlichen Dame.", "en": "Two children are putting their faces into a knight and royal woman's picture."}
+{"sample_id": 452, "split": "validation", "de": "Der Schatten zweier Männer, die etwas verzurren.", "en": "The shadow of two men on rigging."}
+{"sample_id": 453, "split": "validation", "de": "Ein schwarzer Pudel spielt mit einem anderen Hund auf einem ausgedörrten Feld.", "en": "A black poodle plays with another dog in a dry field."}
+{"sample_id": 454, "split": "validation", "de": "Mehrere Menschen genießen eine Zigarette bei einem Aschenbecher.", "en": "Several people are enjoying a cigarette near an ashtray."}
+{"sample_id": 455, "split": "validation", "de": "Ein weißer Hund mit braunen Flecken springt vom Ufer aus in das Wasser.", "en": "A white dog with brown marks jumps from the bank into the water."}
+{"sample_id": 456, "split": "validation", "de": "Ein Fotograf nimmt ein Bild von einem Hinweis auf ein paar Türen auf.", "en": "A photographer taking a photo of a message on a set of doors."}
+{"sample_id": 457, "split": "validation", "de": "Ein kleines Mädchen in einem karierten Kleid spielt in der Nähe eines Maschendrahtzauns mit ihrem großen blauen Ball.", "en": "A little girl in a checkered dress plays with her big blue ball near a mesh fence."}
+{"sample_id": 458, "split": "validation", "de": "Ein Mann boxt", "en": "A man practices boxing"}
+{"sample_id": 459, "split": "validation", "de": "Eine Gruppe junger Menschen posiert in der Luft an einem Sandstrand.", "en": "A group of young people posing in the air on a sandy beach."}
+{"sample_id": 460, "split": "validation", "de": "Die Frau hält eine Geige.", "en": "The woman is holding a violin."}
+{"sample_id": 461, "split": "validation", "de": "Reisende beim Wandern an einem sehr kalten Tag.", "en": "Travelers on a very cold day hiking."}
+{"sample_id": 462, "split": "validation", "de": "Ein Mann in einem grauen T-Shirt vollführt ein Kunststück mit einem Skateboard auf einer Treppe.", "en": "A man wearing a gray shirt is doing a skateboard trick on stairs."}
+{"sample_id": 463, "split": "validation", "de": "Drei Männer gehen zu Fuß bei einem Zelt mit einem Werbeschild daran.", "en": "Three men walking next to a tent with a billboard sign on it."}
+{"sample_id": 464, "split": "validation", "de": "Ein junges Mädchen steht auf einem grasbewachsenen Feld.", "en": "A young girl standing in a grassy field."}
+{"sample_id": 465, "split": "validation", "de": "Ein Junge in grün-gelber Kleidung lernt boxen.", "en": "A boy in green and yellow dress is learning boxing."}
+{"sample_id": 466, "split": "validation", "de": "Ein Mann und eine Frau spielen ein Spiel im Freien.", "en": "A man and woman playing a game outside."}
+{"sample_id": 467, "split": "validation", "de": "Ein kleines Mädchen in einem Kleid und Sandalen rennt durch das Gras.", "en": "A young girl wearing a dress and sandals runs in the grass."}
+{"sample_id": 468, "split": "validation", "de": "Eine Frau mit lilafarbenen Haaren und ein Mann in militärischem Ornat.", "en": "A woman with purple hair and a man in military regalia."}
+{"sample_id": 469, "split": "validation", "de": "Menschen tanzen und klatschen in die Hände.", "en": "People are dancing and clapping there hands."}
+{"sample_id": 470, "split": "validation", "de": "Ein Mann starrt ein vorbeigehendes Paar an, während er den Häuserblock entlanggeht.", "en": "A man stare at a passing couple while walking down the block."}
+{"sample_id": 471, "split": "validation", "de": "Mann in weißem T-Shirt und gestreiften Shorts spielt Orgel und wird dabei von einem Mann in einem gelben T-Shirt beobachtet", "en": "Man in white shirt and striped shorts playing organ being observed by man wearing yellow shirt"}
+{"sample_id": 472, "split": "validation", "de": "Eine große Gruppe von Menschen sieht einem Künstler auf einer Bühne zu.", "en": "A large group of people watching a performer on a stage."}
+{"sample_id": 473, "split": "validation", "de": "Das Auto hinterlässt beim Umrunden der Aschenbahn eine Staubwolke.", "en": "The car leaves a dust trail as it goes around the dirt track."}
+{"sample_id": 474, "split": "validation", "de": "Eine Gruppe von Menschen hört einem Mann im Freien beim Sprechen zu.", "en": "A group of people listening to a man talking outside."}
+{"sample_id": 475, "split": "validation", "de": "Ein glatzköpfiger Mann mit Bart in einem hellbraun gestreiften Hemd lehnt seinen Kopf an den Arm eines anderen Mannes.", "en": "A bearded bald man in a tan striped shirt rests his head on another man's arm."}
+{"sample_id": 476, "split": "validation", "de": "Ein Junge setzt zu einem Torschuss an", "en": "A boy prepares to kick a goal shot"}
+{"sample_id": 477, "split": "validation", "de": "Ein Fahrradfahrer fährt mit seinem Fahrrad an schneebedeckten Felsen entlang auf der Straße.", "en": "A bicycler rides his bike on the road next to rocks with snow."}
+{"sample_id": 478, "split": "validation", "de": "Ein langhaariger Mann schwenkt sein nasses Haar im Meer.", "en": "A long-haired mail is swinging his wet hair around in the ocean."}
+{"sample_id": 479, "split": "validation", "de": "Ein Junge und ein Mann, die als Rodeo-Clowns verkleidet sind, stehen im Sand", "en": "A boy and a man dressed as rodeo clowns standing in sand"}
+{"sample_id": 480, "split": "validation", "de": "Ein kleines Mädchen lächelt und streckt ihren Daumen nach oben, während sie vor einer Schildkröte posiert.", "en": "A young girl smiles and sticks her thumb up while posing in front of a turtle."}
+{"sample_id": 481, "split": "validation", "de": "Ein Mann in Blau fährt mit einem Fahrrad auf einer Piste.", "en": "A man in blue is riding a bicycle on a track."}
+{"sample_id": 482, "split": "validation", "de": "Eine einzelne Person fliegt mit dem Fallschirm durch einen friedvollen Sonnenuntergang.", "en": "A single person parachutes through a peaceful sunset."}
+{"sample_id": 483, "split": "validation", "de": "Eine Kellnerin steht hinter einer Theke voll mit Kuchen.", "en": "A waitress stands behind a counter full of cakes."}
+{"sample_id": 484, "split": "validation", "de": "Zwei Radfahrer überqueren die Straße an einem sehr windigen Tag in Kalifornien.", "en": "Two cyclists cross the street on a very breezy California day."}
+{"sample_id": 485, "split": "validation", "de": "Eine Gruppe von Musikern macht Musikaufnahmen.", "en": "A group of musicians are recording music."}
+{"sample_id": 486, "split": "validation", "de": "Zwei Menschen spielen Wasservolleyball in einem Pool.", "en": "Two people play water volleyball in a pool."}
+{"sample_id": 487, "split": "validation", "de": "Da ist ein Café an einer Straßenecke mit einer ovalen Malerei am Eck des Gebäudes.", "en": "There is a cafe on a street corner with an oval painting on the corner of its building."}
+{"sample_id": 488, "split": "validation", "de": "Ein Junge hebt einen anderen Jungen auf seinen Rücken.", "en": "One boy hoists another boy up on his back."}
+{"sample_id": 489, "split": "validation", "de": "Eine Frau fotografiert mit einer großen Kamera, während sie auf der Straße steht.", "en": "A woman using a large camera while standing in the street."}
+{"sample_id": 490, "split": "validation", "de": "Ein Mädchen trägt einen großen blau-weißen Hut.", "en": "A girl is wearing a large blue and red hat."}
+{"sample_id": 491, "split": "validation", "de": "Eine Frau trägt Gesichtsschminke auf, während ein Junge mit Irokesenschnitt einen Spiegel hält.", "en": "A woman applies face paint while a boy with a Mohawk holds a mirror."}
+{"sample_id": 492, "split": "validation", "de": "Multikulturelle Gruppe von Erwachsenen bei einer Zusammenkunft, ein Mann mit einer Tätowierung wirft etwas.", "en": "Multicultural group of adults at a gathering, one man with tattoos is throwing something."}
+{"sample_id": 493, "split": "validation", "de": "Ein Mann in einem blauen Hemd fährt mit brennenden Stöcken in der Hand auf einem Einrad.", "en": "A man in a blue shirt rides a unicycle with flaming batons in hand."}
+{"sample_id": 494, "split": "validation", "de": "Ein kleines Kind spielt unter einem Rasensprenger.", "en": "A young child is playing in a water sprinkler."}
+{"sample_id": 495, "split": "validation", "de": "Vier Kinder spielen auf der Veranda vor ihrem Haus, während ihr Vater zusieht.", "en": "Four children are playing on their front porch while their father looks on."}
+{"sample_id": 496, "split": "validation", "de": "Ein Mann hält ein Kleinkind und lehnt dabei an einem Gebäude.", "en": "A man holds an infant while leaning against a building."}
+{"sample_id": 497, "split": "validation", "de": "Frau mit zwei Medaillen um den Hals hält sieben Finger nach oben.", "en": "Woman with two medals around her neck, holding up seven fingers."}
+{"sample_id": 498, "split": "validation", "de": "Die Männer kämpfen während des Spiels.", "en": "The men fight during the game."}
+{"sample_id": 499, "split": "validation", "de": "Zwei Mädchen essen Kuchen und eines hat blaue Glasur auf seinem Gesicht.", "en": "Two girls are eating cake and one has blue icing on her face."}
+{"sample_id": 500, "split": "validation", "de": "Eine Frau zieht einem kleinen Mädchen einen Helm an.", "en": "A woman is putting a helmet on a small girl."}
+{"sample_id": 501, "split": "validation", "de": "Eine im Freien versammelte Menschenmenge sieht jemandem zu, der sich in ihrer Mitte befindet.", "en": "A crowd is outside watching someone in the center of them."}
+{"sample_id": 502, "split": "validation", "de": "Ein Junge in einem Park spielt mit zwei orangen Bällen.", "en": "A boy in a park playing with two orange balls."}
+{"sample_id": 503, "split": "validation", "de": "Ein kleines blondes Mädchen steht auf einem Kissen auf einem Bett und lächelt mit geschlossenen Augen.", "en": "A young blond girl standing on a pillow on a bed smiling with her eyes closed."}
+{"sample_id": 504, "split": "validation", "de": "Ein Mann singt in ein Mikrofon und hält dabei eine Gitarre.", "en": "A man sings into a microphone while holding a guitar."}
+{"sample_id": 505, "split": "validation", "de": "Mann mit Mardi-Gras-Perlen um den Hals trägt Stange mit Banner", "en": "Man with Mardi Gras Beads around his neck holding pole with banner"}
+{"sample_id": 506, "split": "validation", "de": "Ein Mann in Grün und eine Frau in Schwarz machen Dehnübungen.", "en": "A man in green and a woman in black stretching."}
+{"sample_id": 507, "split": "validation", "de": "Ein Mann nimmt ein Foto von einem anderen Mann und seinen beiden Hunden auf ein paar grasbewachsenen Hügeln auf", "en": "A man is taking a photo of another man and his two dogs on some grassy hills"}
+{"sample_id": 508, "split": "validation", "de": "Ein Mann macht irgendeine Art öffentlicher Darbietung mit Feuer.", "en": "A man doing some type of public show involving fire."}
+{"sample_id": 509, "split": "validation", "de": "Ein großer schwarzer Hund rennt an einem Zaun entlang durch das Gras.", "en": "A large black dog runs along a fence in the grass."}
+{"sample_id": 510, "split": "validation", "de": "Ein Motocrossfahrer wird bei einem Sprung auf einer Rennstrecke leicht durch die Luft getragen.", "en": "A motocross rider is slightly airborne on a competition circuit jump."}
+{"sample_id": 511, "split": "validation", "de": "Da ist eine Frau, die mit einem Fahrrad die Straße entlangfährt und dabei nur auf dem Hinterrad fährt.", "en": "There is a woman riding a bike down the road, and she popped a wheelie."}
+{"sample_id": 512, "split": "validation", "de": "Der schwarze Hund springt über dem Wasser in Richtung einer Frisbeescheibe, die in der Nähe eines Boots treibt.", "en": "The black dog jumps above the water towards a Frisbee floating near a boat."}
+{"sample_id": 513, "split": "validation", "de": "Ein Mann mit schwarzer Jacke und schwarzer Mütze spielt auf einer Trompete.", "en": "One man in a black jacket and black hat is playing a trumpet."}
+{"sample_id": 514, "split": "validation", "de": "Ein grün gekleideter Mann fährt Snowboard auf einer Bank.", "en": "A man dressed in green snowboarding on a bench."}
+{"sample_id": 515, "split": "validation", "de": "Ein Inder sitzt vor einem Restaurant an einem Tisch.", "en": "An indian man sits outside of a restaurant at a table."}
+{"sample_id": 516, "split": "validation", "de": "Drei Männer in Anzügen legen ihre Hände übereinander.", "en": "Three men in suits putting their hands together."}
+{"sample_id": 517, "split": "validation", "de": "Kleiner Hund in einem Kostüm steht auf den Hinterbeinen, um an herunterhängende Blumen heranzukommen.", "en": "Small dog in costume stands on hind legs to reach dangling flowers."}
+{"sample_id": 518, "split": "validation", "de": "Mann gleitet auf einem Fahrrad den Handlauf einer Treppe hinunter.", "en": "Man sliding down stair handrails on a bike."}
+{"sample_id": 519, "split": "validation", "de": "Ein Mann mit einem Eimer und ein Mädchen mit einem Hut am Strand.", "en": "A man with a bucket and a girl in a hat on the beach."}
+{"sample_id": 520, "split": "validation", "de": "Menschen gehen vor einer Imbissbar auf einem Gehweg in einer Großstadt.", "en": "People walk on a metropolitan sidewalk in front of a bar and grill."}
+{"sample_id": 521, "split": "validation", "de": "Ein großer Hund springt in einem Springbrunnen herum, während ein Mann mit einem schwarzen T-Shirt und einer Weste danebensteht.", "en": "A large dog is jumping in a fountain while a man in a black T-shirt and vest stands nearby."}
+{"sample_id": 522, "split": "validation", "de": "Ein Mann mit orangen Hosen hält ein Seil auf einem Boot.", "en": "A man on a boat wearing orange pants holding a rope."}
+{"sample_id": 523, "split": "validation", "de": "Zwei Männer sind an einem hellen, sonnigen Tag unterwegs, um ein paar Fische im See zu fangen.", "en": "Two men are out on a bright, sunny day attempting to catch some fish on the lake."}
+{"sample_id": 524, "split": "validation", "de": "Ein Mann steht auf einem Gerüst und streicht eine Wand korallenfarbig.", "en": "A man stands on scaffolding painting a wall in a coral color."}
+{"sample_id": 525, "split": "validation", "de": "Ein Verkäufer sitzt inmitten seines Brillensortiments auf einem Straßenmarkt in einem asiatischen Land.", "en": "A vendor sits in the middle of a display of glasses at a street market in an Asian country."}
+{"sample_id": 526, "split": "validation", "de": "Zwei Menschen mit weißen Oberteilen gehen den Gehweg entlang und telefonieren dabei.", "en": "Two people with white shirts walking up the sidewalk talking on their phones."}
+{"sample_id": 527, "split": "validation", "de": "Das kleine Mädchen mit dem grünen Halsband rennt weg vom Netz.", "en": "The little girl with the green necklace is running away from the net."}
+{"sample_id": 528, "split": "validation", "de": "Ein Künstler malt im Freien.", "en": "An artist is painting outside."}
+{"sample_id": 529, "split": "validation", "de": "Zwei asiatische Kinder, ein Junge und ein Mädchen, stehen neben einem Baum.", "en": "Two Asian children, a boy and a girl, are standing on the floor next to a tree."}
+{"sample_id": 530, "split": "validation", "de": "Menschen in einer Schlange machen sich bereit, um in einen Bus zu steigen.", "en": "People in line getting ready to board a bus."}
+{"sample_id": 531, "split": "validation", "de": "Zwei Teams, eines davon in Pink und eines in Weiß, spielen Lacrosse auf einem Sportplatz.", "en": "Two teams, one in pink and one in white, play lacrosse on a field."}
+{"sample_id": 532, "split": "validation", "de": "Eine Frau mit gelbem Helm benutzt eine Seilrutsche.", "en": "A woman wearing a yellow helmet is using a zipline."}
+{"sample_id": 533, "split": "validation", "de": "Ein schwarzer Hund schwimmt mit einem Tennisball im Maul im Wasser", "en": "A black dog swimming in the water with a tennis ball in his mouth"}
+{"sample_id": 534, "split": "validation", "de": "Drei Männer fahren in einem dunkelblauen Auto.", "en": "Three men ride in a dark blue car."}
+{"sample_id": 535, "split": "validation", "de": "Mit einer Badewanne auf dem Dach und befestigten Fahnen ist das Auto bereit für den Start der Rallye.", "en": "With a tub resting on its outer roof, flags attached, the car is ready to take off for the rally."}
+{"sample_id": 536, "split": "validation", "de": "Ein Mann in einem blauen Hemd bläst auf einer Trompete.", "en": "A man in a blue shirt blowing a trumpet."}
+{"sample_id": 537, "split": "validation", "de": "Ein Metallarbeiter in einer Gegend der mittleren Unterschicht oder Unterschicht bedient mit der rechten Hand ein Schweißwerkzeug, während er in der linken Hand die Maske hält.", "en": "A male metal worker using a welding tool in his right hand, while holding the mask in his left hand, in a mid-lower or lower class neighborhood."}
+{"sample_id": 538, "split": "validation", "de": "Viele Menschen stehen an einem Brunnen unter einem blau-weißen Schirm.", "en": "Many people standing by a fountain underneath a blue and white umbrella."}
+{"sample_id": 539, "split": "validation", "de": "Eine Frau näht, um in ihrem Land ihren Lebensunterhalt zu verdienen.", "en": "Woman is sewing in order to make a living in her country."}
+{"sample_id": 540, "split": "validation", "de": "Straßenverkäufer rückt Waren auf dem Tisch zurecht.", "en": "Street vendor straightening merchandise on the table."}
+{"sample_id": 541, "split": "validation", "de": "Drei Männer stehen in der Nähe einiger Motorräder um einen Wagen.", "en": "Three men stand around a cart near some motorcycles."}
+{"sample_id": 542, "split": "validation", "de": "Ein Kassierer steht an einem Schalter.", "en": "A bank teller standing at a counter."}
+{"sample_id": 543, "split": "validation", "de": "Ein Mann in einem roten Kapuzenpullover und einer weißen Schürze steht vor einem Wandgemälde.", "en": "A man in a red hoodie with a white apron stands in front of a mural."}
+{"sample_id": 544, "split": "validation", "de": "Ein Mann blickt auf einen seiner vier Flachbildschirm-Computer.", "en": "A man is looking at one of his four flat screen computers."}
+{"sample_id": 545, "split": "validation", "de": "Zwei Menschen fahren mit dem Fahrrad auf einer unbefestigten Straße", "en": "Two people are riding their bicycles on a dirt road"}
+{"sample_id": 546, "split": "validation", "de": "Ein kleines asiatisches Mädchen mit schmutzigem Gesicht trägt ein Kissen.", "en": "A young dirty faced asian girl carrying a pillow."}
+{"sample_id": 547, "split": "validation", "de": "Ein Kind am Ufer eines Sees zeigt auf etwas am Himmel.", "en": "A child that is on the bank of a lake pointing something out in the sky."}
+{"sample_id": 548, "split": "validation", "de": "Zwei ältere Jungen spielen Gitarre.", "en": "A pair of older boys play guitars."}
+{"sample_id": 549, "split": "validation", "de": "Ein Mann in einem weißen T-Shirt und Khakihosen kauert auf einem umgestürzten Baumstamm.", "en": "A man in a white shirt and khaki pants crouches on a fallen tree trunk."}
+{"sample_id": 550, "split": "validation", "de": "Zwei Jungen bereiten ein kleines Segelboot vor, während ihnen zwei Mädchen vom Strand aus dabei zusehen.", "en": "Two boys prepare a small sailboat as two girls watch them from the beach."}
+{"sample_id": 551, "split": "validation", "de": "Ein Mann in mittelalterlicher Kleidung steht auf einem Hügel und hält dabei eine Axt.", "en": "An old man dressed in med-evil clothing holds an axe while standing on a hill."}
+{"sample_id": 552, "split": "validation", "de": "Drei Menschen knien oder stehen in der Nähe des Wassers am Strand.", "en": "Three people are on the beach kneeling or standing near the water."}
+{"sample_id": 553, "split": "validation", "de": "Ein Mann in einem gelben Oberteil, der vor einer kleinen Baracke steht, ist von oben durch ein Drahtgeflecht zu sehen.", "en": "A man in a yellow top stand in front of a small shack, as viewed from above through wire mesh."}
+{"sample_id": 554, "split": "validation", "de": "Ein Kind ist zögernd im Begriff, in einen Pilz zu beißen.", "en": "A child is reluctantly about to bite into a mushroom."}
+{"sample_id": 555, "split": "validation", "de": "Zwei Frauen in pinkfarbenen T-Shirts und Bluejeans unterhalten sich vor einem Bekleidungsgeschäft.", "en": "Two women wearing pink T-shirts and blue jeans converse outside clothing store."}
+{"sample_id": 556, "split": "validation", "de": "Ein berittener Polizist auf einem gescheckten Pferd beaufsichtigt eine Menschenmenge.", "en": "A mounted policeman on a dappled horse surveys a crowd."}
+{"sample_id": 557, "split": "validation", "de": "Ein großer schwarzer Hund buddelt im Tiefschnee.", "en": "A large black dog is digging in the deep snow."}
+{"sample_id": 558, "split": "validation", "de": "Ein Mann fotografiert einen See mit Bergen im Hintergrund.", "en": "A man takes a photograph of a lake with mountains in the background."}
+{"sample_id": 559, "split": "validation", "de": "Eine brünette Frau mit einer eierschalenblauen Schürze melkt ein braunes Tier.", "en": "A brunette woman in a robin's egg blue apron is milking a brown animal."}
+{"sample_id": 560, "split": "validation", "de": "Menschen protestieren in einer organisierten Straßenkundgebung gegen die Altersdiskriminierung.", "en": "People protesting age discrimination in an organized street rally."}
+{"sample_id": 561, "split": "validation", "de": "Zwei junge Mädchen spielen Basketball, wobei die eine in Weiß einen Korbleger versucht und die andere in Rot verteidigt.", "en": "Two young girls playing basketball, one in white attempting a layup while the other in red defends."}
+{"sample_id": 562, "split": "validation", "de": "Eine Dame in einem Bikini schlägt ein Rad im Sand.", "en": "A lady in a bikini doing a cartwheel in the sand."}
+{"sample_id": 563, "split": "validation", "de": "Ein Mann mit einem braunen Hemd, einer grauen Weste und einer schwarzen Mütze spielt E-Bass.", "en": "A man with a brown shirt, gray vest and black cap plays an electric bass."}
+{"sample_id": 564, "split": "validation", "de": "Eine Frau mit blondem Haar trinkt aus einem Glas.", "en": "A woman with blond-hair is drinking out of a glass."}
+{"sample_id": 565, "split": "validation", "de": "Ein kleiner Junge liegt auf einem Krankenhausbett und lässt ein Bein seitlich herunterhängen.", "en": "A young boy laying on a hospital bed with his leg over the side."}
+{"sample_id": 566, "split": "validation", "de": "Zwei Männer mittleren Alters unterhalten sich miteinander in einem Raum mit Musikausrüstung.", "en": "Two middle-aged men in a room with music equipment speak with each other."}
+{"sample_id": 567, "split": "validation", "de": "Das Maul eines Hundes öffnet sich und entblößt dessen scharfe Zähne.", "en": "A dog's mouth opens to expose its sharp teeth."}
+{"sample_id": 568, "split": "validation", "de": "Ein älterer indischer Mann und eine Frau in ihrem Haus.", "en": "An elderly indian man and woman in their home."}
+{"sample_id": 569, "split": "validation", "de": "Ein Mann liegt auf einer Schneewehe, die sich hoch um die Vordertür seines Hauses aufgetürmt hat.", "en": "A man lays down on a snowbank that has piled up high around the front door of his house."}
+{"sample_id": 570, "split": "validation", "de": "Ein kleines Mädchen streckt die Hand aus, um ein Reh zu streicheln.", "en": "Young girl reaches out to pet a deer."}
+{"sample_id": 571, "split": "validation", "de": "Eine Frau mit schwarzem Haar, schwarzem Oberteil und einem roten Rock droht jemandem mit der Faust.", "en": "A woman with black hair, wearing a black top and a red skirt is shaking her fist at somebody."}
+{"sample_id": 572, "split": "validation", "de": "Ein Mann wird in einem Rollstuhl durch eine Bibliothek geschoben.", "en": "A man being pushed in a wheelchair through a library."}
+{"sample_id": 573, "split": "validation", "de": "Zwei Hunde liegen mit offenem Maul im Schnee.", "en": "Two dogs are laying in the snow with their mouths open."}
+{"sample_id": 574, "split": "validation", "de": "Eine Frau mit freundlichem Gesicht reinigt den Boden ihres Wohnzimmers.", "en": "A kindly faced woman cleans the floor of her living room."}
+{"sample_id": 575, "split": "validation", "de": "Zwei Eishockeyspieler sind bereit für das Spiel, während der Schiri neben ihnen im Begriff ist, den Puck zu werfen.", "en": "Two hockey players ready to start the game with the ref by them about to drop the puck."}
+{"sample_id": 576, "split": "validation", "de": "Läufer passieren einen Streckenposten in der Stadt.", "en": "Runners pass a check point in the city."}
+{"sample_id": 577, "split": "validation", "de": "Gruppe von Menschen tanzt im Kostüm in einem Club oder bei einer Party.", "en": "Group of people dancing at a club or party in a costume."}
+{"sample_id": 578, "split": "validation", "de": "Zwei Kinder machen sich für einen Ritt auf einem Elefanten bereit.", "en": "Two children are preparing to go on an elephant ride."}
+{"sample_id": 579, "split": "validation", "de": "Ein junger Erwachsener mit Jeans und Tarn-T-Shirt spielt auf einer schwarzen E-Gitarre.", "en": "A young adult wearing jeans and a camouflage t-shirt playing a black electric guitar."}
+{"sample_id": 580, "split": "validation", "de": "Eine Person in einem gelben Zeichentrickkostüm in einem öffentlichen Bereich.", "en": "A person dressed in a yellow animated costume in a public area."}
+{"sample_id": 581, "split": "validation", "de": "Schwimmer in einem See werden von einem Jungen beobachtet, der auf einer Mauer sitzt.", "en": "Swimmers in a lake being watched by a boy sitting on a wall."}
+{"sample_id": 582, "split": "validation", "de": "Eine Menschenmenge bei einem Stadtfest mit Rauch und Feuerwerk", "en": "A crowd of people at a city festival with smoke and fireworks"}
+{"sample_id": 583, "split": "validation", "de": "Hund an Leine buddelt in ländlicher Gegend im Schnee.", "en": "Dog on leash burrows into snow in rural area."}
+{"sample_id": 584, "split": "validation", "de": "Eine Gruppe kampiert in einer einsamen Gegend.", "en": "A group camps in a desolate area."}
+{"sample_id": 585, "split": "validation", "de": "Ein Kassierer mit einem schwarzen Goodies-Pullover zählt Wechselgeld.", "en": "A cashier with a black goodies sweatshirt is counting change."}
+{"sample_id": 586, "split": "validation", "de": "Einem Jungen werden von einem anderen Jungen die Haare abrasiert.", "en": "A boy getting his hair buzzed off by another boy."}
+{"sample_id": 587, "split": "validation", "de": "Das ist das Bild eines Teenagers, der seinem Bruder die Haare schneidet.", "en": "Here is a picture of a teenager trimming his brother's head hair."}
+{"sample_id": 588, "split": "validation", "de": "Von Touristen aufgenommene Bilder bei einem Gebäude in China.", "en": "Tourist taken pictures at a building in China."}
+{"sample_id": 589, "split": "validation", "de": "Das Bild zeigt Tonwaren und Autos auf einem Parkplatz und einen blau gekleideten Mann, der an der Vorderseite seines Autos lehnt.", "en": "Pottery and cars are shown in a parking lot with a man in a blue outfit is leaning against the front of his car."}
+{"sample_id": 590, "split": "validation", "de": "Zwei Männer hinter einer kreisförmigen Bar in einem Raum voll mit Menschen.", "en": "Two men behind a circular bar in a room filled with people."}
+{"sample_id": 591, "split": "validation", "de": "Männer und Frauen warten darauf, dass ein Zug hält.", "en": "Men and women are waiting for a train to stop."}
+{"sample_id": 592, "split": "validation", "de": "Kinder einer Schulklasse sprechen miteinander und lernen.", "en": "Kids conversing and learning in class."}
+{"sample_id": 593, "split": "validation", "de": "Ein Mann singt in ein Mikrofon, während seine Band spielt.", "en": "A man is singing into a microphone while his band plays."}
+{"sample_id": 594, "split": "validation", "de": "Ein Sänger singt zusammen mit dem Publikum bei einem Auftritt.", "en": "A singer performing along with the crowd."}
+{"sample_id": 595, "split": "validation", "de": "Eine ältere Frau mit einer blauen Mütze sitzt auf dem Gehweg und hackt etwas Gelbes auf einem Brett neben sich.", "en": "An elderly woman wearing a blue hat is sitting on the sidewalk chopping something yellow on a board beside her."}
+{"sample_id": 596, "split": "validation", "de": "Ein Bauarbeiter in einem schwarzen T-Shirt und Jeans stellt seine Leiter auf.", "en": "A construction worker wearing a black shirt and jeans, sets up his ladder."}
+{"sample_id": 597, "split": "validation", "de": "Eine Kellnerin in einem weißen T-Shirt bedient die Gäste in einem Restaurant.", "en": "A waitress in a white t-shirt serving guests at a restaurant."}
+{"sample_id": 598, "split": "validation", "de": "Blonder Mann in einer schwarzen Fleecejacke formt eine Skulptur.", "en": "Blond-haired man wearing a black fleece jacket sculpting."}
+{"sample_id": 599, "split": "validation", "de": "Ein Mädchen bei einem Gymnastikwettkampf vollführt eine kühne Übung und beeindruckt dadurch das Publikum.", "en": "A girl competing in gymnastics performs a gutsy routine as she impresses the audience."}
+{"sample_id": 600, "split": "validation", "de": "Ein Künstler arbeitet an einer Eisskulptur", "en": "An artist working on an ice sculpture"}
+{"sample_id": 601, "split": "validation", "de": "Ein Mann in einer blauen Jacke wird auf seinem Schlitten von zwei Hunden gezogen.", "en": "A man in a blue coat is propelled on his sled by two dogs."}
+{"sample_id": 602, "split": "validation", "de": "Das ist eine Art Band oder Orchester beim Üben.", "en": "This is some sort of band or symphony practicing."}
+{"sample_id": 603, "split": "validation", "de": "Zwei einander zugewandte Menschen spielen ein Spiel.", "en": "Two people playing a game facing each other."}
+{"sample_id": 604, "split": "validation", "de": "Mehrere Mädchen spielen mit Mehl.", "en": "Several girls are playing with flour."}
+{"sample_id": 605, "split": "validation", "de": "Ein junges Mädchen spielt ein Musikinstrument und singt in ein Mikrofon.", "en": "A young girl is playing a musical instrument and singing into a microphone."}
+{"sample_id": 606, "split": "validation", "de": "Ein Mann spielt Mike Tyson's Punch-Out auf seinem Computer.", "en": "A man playing Mike Tyson's Punchout on his computer."}
+{"sample_id": 607, "split": "validation", "de": "Ein Mann, der aussieht, als ob er geschlagen worden wäre, liegt vor irgendwelchem Gerümpel auf dem Boden.", "en": "A man that looks like he has been hit is lying on the ground in front of some junk."}
+{"sample_id": 608, "split": "validation", "de": "Szene eines Mannes beim Schneeschippen, Bürger, die in einer kalten, winterlichen Umgebung herumlaufen", "en": "Scene of a person shoveling snow citizens walking around in a cold winter environment"}
+{"sample_id": 609, "split": "validation", "de": "Eine Gruppe von Menschen in Schottenröcken, schwarzen Westen und Hemden mit weißem Kragen trommelt.", "en": "A group of people in plaid skirts, black vests and white-collared shirts are playing drums."}
+{"sample_id": 610, "split": "validation", "de": "Eine Eiskunstläuferin in einer roten Jacke übt ihre Schritte.", "en": "A female figure skater in a red jacket is practicing her moves."}
+{"sample_id": 611, "split": "validation", "de": "Eine Gruppe von Menschen läuft bei einem Marathon im Winter.", "en": "A group of people running a marathon in the winter."}
+{"sample_id": 612, "split": "validation", "de": "Eine Frau und ein Junge auf einer Bühne lachen mit einem Zelt im Hintergrund.", "en": "A woman and a boy on stage laughing with a tent in the background."}
+{"sample_id": 613, "split": "validation", "de": "Ein schwarzer Mann in einer Kochjacke telefoniert, während zwei andere Männer mit Schürzen lachen.", "en": "A black man in a chef's coat is on the phone while two other men in aprons laugh."}
+{"sample_id": 614, "split": "validation", "de": "Ein kleines Mädchen geht an einem kleinen Bach entlang", "en": "A young girl walking along side a small creek"}
+{"sample_id": 615, "split": "validation", "de": "Ein braunhaariger Mann in einem braunen Blazer spricht vor Publikum bei einer Comedy-Show.", "en": "A brunet male in a brown blazer talking to an audience at a comedian show."}
+{"sample_id": 616, "split": "validation", "de": "Zwei Kinder tanzen bei einer Tanzaufführung.", "en": "Two kids dancing at a dance recital."}
+{"sample_id": 617, "split": "validation", "de": "Das ist das Bild einer Frau mit ihrem Mann und ihrem Kind, die einen Spaziergang beim Parkplatz machen.", "en": "Here is a picture of a woman and her husband and child taking a stroll by the parking lot."}
+{"sample_id": 618, "split": "validation", "de": "Lynyrd Skynyrd tritt bei einem Konzert auf.", "en": "Lynyrd Skynyrd is performing at a concert."}
+{"sample_id": 619, "split": "validation", "de": "Ein Mann und eine Frau sitzen auf einer Bank und sehen zu, wie ein Boot vorüberfährt.", "en": "A man and woman sit on a bench, watching a boat go by."}
+{"sample_id": 620, "split": "validation", "de": "An einer Straße in der Stadt befinden sich viele Schilder auf Chinesisch.", "en": "A city street has many signs in Chinese."}
+{"sample_id": 621, "split": "validation", "de": "Mehrere Menschen unterhalten sich in einem Raum und verbringen Zeit miteinander.", "en": "Several people talking and spending time together in a room."}
+{"sample_id": 622, "split": "validation", "de": "Eine Gruppe von Musikern spielt Musik auf der Straße.", "en": "A group of musicians playing music in the street."}
+{"sample_id": 623, "split": "validation", "de": "Dieser Mann versucht scheinbar, in einer geschäftigen Stadt eine Art politisches Statement abzugeben.", "en": "This man seems to be trying to make some kind of political statement in a busy city."}
+{"sample_id": 624, "split": "validation", "de": "Zwei Kinder spielen auf einem Klettergerüst.", "en": "Two children playing on a jungle gym."}
+{"sample_id": 625, "split": "validation", "de": "Ein Mann sitzt auf den Stufen vor einer Haustür.", "en": "A man is sitting on door steps in front of a house."}
+{"sample_id": 626, "split": "validation", "de": "Telefonierender Mann in einem Geschäftsanzug geht eine belebte Straße entlang.", "en": "Man on phone in business suit walking down a busy street."}
+{"sample_id": 627, "split": "validation", "de": "Ein Mann mit einer weißen Schürze und Hut verkauft Fleisch an einer belebten Straße.", "en": "A man in a white apron and hat is selling meat on a busy street."}
+{"sample_id": 628, "split": "validation", "de": "Eine stehende Frau trägt ein einen grün-gelben Schal.", "en": "A woman is standing and wearing a green and yellow scarf."}
+{"sample_id": 629, "split": "validation", "de": "Eine ältere Asiatin trägt eine Baskenmütze, eine Sonnenbrille, einen gelben Schal und eine karierte Jacke.", "en": "An elderly Asian woman is wearing a beret, sunglasses, a yellow scarf, and a plaid jacket."}
+{"sample_id": 630, "split": "validation", "de": "Menschen sitzen zwischen ein paar Pfeilern, während eine andere Person vorbeigeht.", "en": "People are seated among some pillars while another person walks by."}
+{"sample_id": 631, "split": "validation", "de": "Ein Tierarzt und eine Tierärztin untersuchen einen sehr großen Tiger, der auf dem Boden liegt.", "en": "A man and woman veterinarian checking on a very large tiger laying on the ground."}
+{"sample_id": 632, "split": "validation", "de": "Zwei Menschen sehen sich Kleidung in einem Schaufenster an.", "en": "Two people looking at clothes in a shop window."}
+{"sample_id": 633, "split": "validation", "de": "Ein Mann mit einem Rucksack sitzt auf einer unbefestigten Straße und zeigt in Richtung Horizont.", "en": "A man with a backpack is sitting in a dirt road and pointing toward the horizon."}
+{"sample_id": 634, "split": "validation", "de": "Zwei Männer sitzen um einen glänzenden Grill.", "en": "Two men sit around a shiny grill."}
+{"sample_id": 635, "split": "validation", "de": "Eine Frau in einer gelben Jacke folgt zwei anderen Frauen.", "en": "A woman in a yellow jacket following two other women."}
+{"sample_id": 636, "split": "validation", "de": "Ein Mann in einem Mantel telefoniert auf der Straße.", "en": "A man in a coat talking on his phone on the street."}
+{"sample_id": 637, "split": "validation", "de": "Das Bild eines Jungen in einem grünen T-Shirt, der auf einem Fahrrad sitzt, spiegelt sich in einer Schaufensterscheibe.", "en": "A boy wearing a green shirt on a bicycle reflecting off a store window."}
+{"sample_id": 638, "split": "validation", "de": "Ein kleines Mädchen späht über eine blaue Mauer.", "en": "A little girl peering over a blue wall."}
+{"sample_id": 639, "split": "validation", "de": "Ein junger Mann holt sich an einem Donut-Stand etwas zu essen.", "en": "A young man is getting something to eat at a donut concession stand."}
+{"sample_id": 640, "split": "validation", "de": "Ein alter Mann sitzt mit einem Tablett auf dem Schoß da.", "en": "An old man sits with a tray in his lap."}
+{"sample_id": 641, "split": "validation", "de": "Ein Afroamerikaner mit einem braunen Hut, Anzug und Sonnenbrille steht an einer Ziegelwand.", "en": "An African American man in a tan hat, suit, and sunglasses is standing by a brick wall."}
+{"sample_id": 642, "split": "validation", "de": "Drei Männer unterhalten sich vor einer alten Treppe auf der Straße.", "en": "Three men are talking in front of old stairs on the street."}
+{"sample_id": 643, "split": "validation", "de": "Schwarze Menschen sind in einem Lebensmittelgeschäft, um Essen zu kaufen.", "en": "Black people are at the grocery store to get there food."}
+{"sample_id": 644, "split": "validation", "de": "Ein Mann und zwei Kinder überqueren eine Straße.", "en": "A man and two children crossing a street."}
+{"sample_id": 645, "split": "validation", "de": "Mann in einem Anzug, der eine Zigarre raucht und eine Zeitung liest, geht auf der Straße.", "en": "Man in a suit smoking a cigar and reading a paper walking on the street."}
+{"sample_id": 646, "split": "validation", "de": "Eine Gruppe von weiß gekleideten Menschen spielt Gitarre.", "en": "A group of people playing guitars in white."}
+{"sample_id": 647, "split": "validation", "de": "Ein Hund springt in die Luft, um eine orange Frisbeescheibe zu fangen.", "en": "A dog is jumping in the air to catch an orange Frisbee."}
+{"sample_id": 648, "split": "validation", "de": "Einige Menschen stehen auf einem U-Bahnsteig.", "en": "Several people standing on a subway platform."}
+{"sample_id": 649, "split": "validation", "de": "Die drei Kinder befinden sich in einem Käfig.", "en": "The three children are in a cage."}
+{"sample_id": 650, "split": "validation", "de": "Zwei Menschen stehen vor einem Gebäude.", "en": "Two people stand in front of a building."}
+{"sample_id": 651, "split": "validation", "de": "Eine ältere Frau verwendet einen rosafarbenen Regenschirm, um sich vor der Sonne zu schützen.", "en": "An elderly woman using a pink umbrella to shade herself from the sun."}
+{"sample_id": 652, "split": "validation", "de": "Ein Baseballspieler wirbelt Staub auf, während er vor einem Fänger über den Boden gleitet.", "en": "A baseball player kicks up dirt sliding in front of a catcher."}
+{"sample_id": 653, "split": "validation", "de": "Zwei Frauen in blauen Anzügen sitzen draußen auf dem Beton, während sich hinter ihnen Beton und längliche Glasfenster befinden.", "en": "Two women in blue suits are sitting on the cement outdoors with concrete and long shaped glass windows behind them."}
+{"sample_id": 654, "split": "validation", "de": "Zwei Männer rauchen außerhalb eines Parks.", "en": "Two men smoking outside of a park."}
+{"sample_id": 655, "split": "validation", "de": "Ein Mann in einem blauen Hemd hält ein Schild, auf dem steht: „Come on now ... what's gayer than tea.“", "en": "A man in a blue shirt is holding a sign that says \"Come on now ... what's gayer than tea.\""}
+{"sample_id": 656, "split": "validation", "de": "Eine Frau in einem grünen Shirt geht eine belebte Straße entlang.", "en": "A woman in a green shirt is walking down a crowded street."}
+{"sample_id": 657, "split": "validation", "de": "Zwei Frauen sitzen auf silbernen Stühlen in einem Bahnhof und warten auf einen Zug oder eine U-Bahn.", "en": "Two women sitting in silver chairs waiting for a train or subway in an indoor station."}
+{"sample_id": 658, "split": "validation", "de": "Eine Menschenmenge steht am Startpunkt eines Marathons herum.", "en": "A crowd loiters near the start of a marathon."}
+{"sample_id": 659, "split": "validation", "de": "Ein kleiner Junge trägt eine grün-weiß-rote Flagge und geht neben einer Frau.", "en": "A young boy carries a green, white, and red flag and walks next to a woman."}
+{"sample_id": 660, "split": "validation", "de": "Viele Menschen haben sich versammelt, um zwei Männern zuzusehen, die ein Instrument spielen und ein Schild halten.", "en": "Many people are gathered to watch two men who are an instrument and holding a sign."}
+{"sample_id": 661, "split": "validation", "de": "Ein Mann in einem schwarz-weiß gestreiften T-Shirt fotografiert eine Frau an einem Springbrunnen.", "en": "A man in a black and white striped shirt photographing a woman by a fountain."}
+{"sample_id": 662, "split": "validation", "de": "Zwei Menschen sitzen auf einer Bank aus Beton und plaudern beim Mittagessen.", "en": "Two people sitting on a cement bench chatting over lunch."}
+{"sample_id": 663, "split": "validation", "de": "Ein Militär hält eine Kamera und zeigt einem Kind den Film auf der Kamera.", "en": "A military man holding a camera, showing a child the film on the camera."}
+{"sample_id": 664, "split": "validation", "de": "Ein Mann schiebt Sessel auf einer belebten Straße.", "en": "A man is pushing chairs on a busy street."}
+{"sample_id": 665, "split": "validation", "de": "Ein Mann mit einem Mikrofon spricht draußen zu einer Gruppe von Menschen.", "en": "A man holding a microphone speaking to a group of people outside."}
+{"sample_id": 666, "split": "validation", "de": "Zwei Männer unterhalten sich bei einer mit Graffiti besprühten Wand.", "en": "Two men converse near a wall with graffiti on it."}
+{"sample_id": 667, "split": "validation", "de": "Ein Mädchen mit geschminktem Gesicht und einem orangen Pullover steht bei ihrer Truppe.", "en": "A girl with face paint and an orange sweater stands with her party."}
+{"sample_id": 668, "split": "validation", "de": "Eine Person steht neben einem Holzzaun in der Nähe von blühenden Bäumen.", "en": "A person is standing next to a wooden fence with flowering trees nearby."}
+{"sample_id": 669, "split": "validation", "de": "Eine fitte junge Frau übt Kickboxen mit einem roten Boxsack in einer Turnhalle.", "en": "A fit young woman is kickboxing with a red punching bag at a gym."}
+{"sample_id": 670, "split": "validation", "de": "Arbeitskraft an einem Limonadenstand bereitet Laden für den Tag vor.", "en": "Lemonade stander worker setting up shop for the day."}
+{"sample_id": 671, "split": "validation", "de": "Ein Mann sitzt an einem leuchtend bunten, grün-blauen Stand mit Werbung hinter ihm auf der Straße.", "en": "A man sits at brightly colored green and blue booth with ads behind him on the street."}
+{"sample_id": 672, "split": "validation", "de": "Ein Jugend-Footballspiel, bei dem drei Jugendliche um den Football kämpfen.", "en": "A youth football game wherein three youths are fighting for a football."}
+{"sample_id": 673, "split": "validation", "de": "Ein Mann trägt ein Kind auf seinen Schultern, während um ihn herum Menschen gehen.", "en": "A man holds a child on his shoulders as a people walk around him."}
+{"sample_id": 674, "split": "validation", "de": "Ein Mann mit einer Schürze steht vor Esswaren, die sich unter einer Speisekarte befinden.", "en": "A man in an apron standing in front of food beneath a menu."}
+{"sample_id": 675, "split": "validation", "de": "Straßenszene mit einer blonden Frau in goldfarbenem Mantel und Minirock vor einem Polizeimotorrad, das von hinten zu sehen ist.", "en": "Street scene of blond woman in gold coat and pink mini-skirt in front of a rear-facing police motorcycle."}
+{"sample_id": 676, "split": "validation", "de": "Mehrere weiß gekleidete Darsteller mit kastanienbraunen Kappen stehen einander in Reihen gegenüber.", "en": "Several performers dressed in white clothing and maroon hats are lined up facing each other."}
+{"sample_id": 677, "split": "validation", "de": "Eine weißblonde Dame mit einer blauen Tasche fährt auf einem Roller.", "en": "A white blond lady wearing a blue bag riding a scooter."}
+{"sample_id": 678, "split": "validation", "de": "Eine Frau sitzt auf einer öffentlichen Bank.", "en": "A woman sitting on a public bench."}
+{"sample_id": 679, "split": "validation", "de": "Eine Gruppe von Menschen sitzt draußen an einem Tisch, trinkt etwas und unterhält sich.", "en": "A group of people are sitting at a table outside having drinks and talking."}
+{"sample_id": 680, "split": "validation", "de": "Ein kleines asiatisches Mädchen rennt entlang einer gepflasterten Straße in den Fokus.", "en": "A small Asian girl runs into focus down a brick street."}
+{"sample_id": 681, "split": "validation", "de": "Eine Frau und vier Kinder überqueren eine belebte Straße.", "en": "A woman and four children are crossing a busy street."}
+{"sample_id": 682, "split": "validation", "de": "Frauen in ethnischer Kleidung singen zusammen.", "en": "Women in ethnic clothing sing together."}
+{"sample_id": 683, "split": "validation", "de": "Eine Frau spricht über eine Theke hinweg mit einem kleinen Mädchen.", "en": "A woman talks to a young girl over a counter."}
+{"sample_id": 684, "split": "validation", "de": "Eine Frau grillt lecker aussehendes Essen im Park.", "en": "A woman is barbecuing tasty looking food in the park."}
+{"sample_id": 685, "split": "validation", "de": "Polizist ringt mit einem Mann, der eine Hand in die Luft streckt, während andere Polizisten zusehen.", "en": "Cop wrestle one man with his hand sticking up in the air as other cops watch."}
+{"sample_id": 686, "split": "validation", "de": "Ein Mann in einem schwarzen T-Shirt singt in ein Mikrofon.", "en": "A man in a black shirt is singing into a microphone."}
+{"sample_id": 687, "split": "validation", "de": "Zwei junge Männer in Bluejeans und Turnschuhen überqueren eine städtische Straße.", "en": "Two young men in blue jeans and sneakers cross an urban street."}
+{"sample_id": 688, "split": "validation", "de": "Zwei Mädchen spielen mit ihrem Hund auf einem Baum.", "en": "Two girls playing on a tree with their dog."}
+{"sample_id": 689, "split": "validation", "de": "Eine junge Frau mit einer Tasche steht vor einem Gebäude und lächelt.", "en": "There is a young woman with a bag smiling in front of a building."}
+{"sample_id": 690, "split": "validation", "de": "Ein Mann und eine Frau gehen einen Uferweg entlang auf eine Hängebrücke zu.", "en": "A man and woman are walking down a waterside path toward a suspension bridge."}
+{"sample_id": 691, "split": "validation", "de": "Drei Frauen rennen barfuß durch den Sand zum Wasser.", "en": "Three women run barefoot on the sand towards the water."}
+{"sample_id": 692, "split": "validation", "de": "Ein Baby sitzt auf einem blauen Cabrio.", "en": "A baby sitting on a blue convertible."}
+{"sample_id": 693, "split": "validation", "de": "Zwei Männer blicken auf den Bildschirm eines Laptops, während einer schreibt und der andere auf den Bildschirm zeigt.", "en": "Two men are looking at the screen of a laptop while one types and one points at the screen."}
+{"sample_id": 694, "split": "validation", "de": "Eine farbenfrohe Parade, die von einem Mann angeführt wird, der eine rote Fahne trägt.", "en": "A colorful parade led by a man carrying a red flag."}
+{"sample_id": 695, "split": "validation", "de": "Ein Mann mit einer grauen Mütze, Trägershirt und schwarzen Shorts macht einen Handstand.", "en": "A man in a gray hat and tank top with black shorts doing a handstand."}
+{"sample_id": 696, "split": "validation", "de": "Die Frau hält den Jungen fest, während sie über die Straße blickt.", "en": "The women is holding the boy while looking across the street."}
+{"sample_id": 697, "split": "validation", "de": "Das Bild zeigt das Spiegelbild eines Mannes und einer Frau an irgendeiner Art von Terminal.", "en": "The image shows the reflection of a man and woman located at a terminal of some sort."}
+{"sample_id": 698, "split": "validation", "de": "Ein fröhlicher Mann hebt eine tropfnasse Frau hoch.", "en": "A man picks up a dripping wet woman happily."}
+{"sample_id": 699, "split": "validation", "de": "Der Mann mit dem weißen Gürtel und der Sonnenbrille hält die Hand des Mädchens.", "en": "The man in the white belt and sunglasses is holding the girl's hand."}
+{"sample_id": 700, "split": "validation", "de": "Ein Mann geht neben einer Straße den Gehweg entlang.", "en": "A man is walking down the sidewalk next to a street."}
+{"sample_id": 701, "split": "validation", "de": "Ein braunoliv gekleideter Mann hält sich mit seinen Händen über dem Boden.", "en": "A man wearing olive drab clothing is holding himself up off the ground with his hands."}
+{"sample_id": 702, "split": "validation", "de": "Fotografen machen eine Dokumentation an einem Veranstaltungsort.", "en": "Photographers at a site making a documentary."}
+{"sample_id": 703, "split": "validation", "de": "Mann und Frau in Schwarz stehen eng beieinander auf der Straße.", "en": "Man and woman in black stand close together on the street."}
+{"sample_id": 704, "split": "validation", "de": "Menschen nehmen an einem J.P. Morgan Corporate Challenge teil.", "en": "People attending a J.P. Morgan Corporate Challenge."}
+{"sample_id": 705, "split": "validation", "de": "Das Mädchen und der Junge küssen sich, während sie auf einer Holzbank sitzen.", "en": "The girl and boy are kissing whilst sitting on a wooden bench."}
+{"sample_id": 706, "split": "validation", "de": "Ein Mann mit Schwimmbrille steigt über die Leiter aus einem Pool.", "en": "A man wearing goggles exits a pool by the ladder."}
+{"sample_id": 707, "split": "validation", "de": "Da ist eine grün und rot gekleidete junge Frau, deren Wange mit einer mexikanischen Flagge geschminkt ist.", "en": "There is a young woman dressed in green and red with a Mexican flag face-painted on her cheek."}
+{"sample_id": 708, "split": "validation", "de": "Ein behelmter Radfahrer fliegt über eine Rampe im Wald.", "en": "A helmeted biker flying off a ramp in the woods."}
+{"sample_id": 709, "split": "validation", "de": "Zwei ganz in Weiß gekleidete Frauen mit hohen Absätzen gehen auf der Straße.", "en": "Two women dressed in all white and wearing high heels are walking on the street."}
+{"sample_id": 710, "split": "validation", "de": "Ein indischer Mann geht auf dem Weg zum Gebet an einem Tempel vorbei.", "en": "An indian man walks past a temple on his way to pray."}
+{"sample_id": 711, "split": "validation", "de": "Ein gut gebauter Schwarzer steht in der U-Bahn und hört dabei etwas über Kopfhörer.", "en": "A well built black man stands in the subway, listening to headphones."}
+{"sample_id": 712, "split": "validation", "de": "Zwei Männer sitzen im Freien und unterhalten sich neben einem Schild für kostenlose Beratung.", "en": "Two men sitting outside having a conversation by a Free Advice sign."}
+{"sample_id": 713, "split": "validation", "de": "Eine Frau mit einem roten Kleid und rotem Haar steht vor einem leuchtend bunten Haus.", "en": "A woman in a red dress with red-hair standing before a bright, multicolored home."}
+{"sample_id": 714, "split": "validation", "de": "Eine Frau in knapper Sportkleidung fährt Rollschuh.", "en": "A woman is rollerblading in a skimpy uniform."}
+{"sample_id": 715, "split": "validation", "de": "Eine Frau mit schwarzem Kleid und flauschigen Ohrenschützern geht die Straße entlang.", "en": "A woman in a black dress and fluffy earmuffs walking down the street."}
+{"sample_id": 716, "split": "validation", "de": "Da sind viele Menschen in einem Gebäude und ein paar Menschen kochen etwas zu essen.", "en": "There are many people in a building with some people cooking food."}
+{"sample_id": 717, "split": "validation", "de": "Menschen probieren das Essen einer lokalen Bäckerei bei einem lokalen Potluck.", "en": "People trying out foods from a local bakery at a local potluck."}
+{"sample_id": 718, "split": "validation", "de": "Blick in eine Straße, die von großen, sauberen Gebäuden gesäumt wird.", "en": "A view of a street lined with large, clean buildings."}
+{"sample_id": 719, "split": "validation", "de": "Ein Mädchen mit blauen Rastalocken sitzt am Straßenrand.", "en": "A girl with blue dreadlocks is sitting on the side of the road."}
+{"sample_id": 720, "split": "validation", "de": "Ein Mann in einem Denver Broncos-Trikot macht ein Parkplatzpicknick mit seinen Freunden.", "en": "A man in a Denver Broncos jersey is tailgating with his friends."}
+{"sample_id": 721, "split": "validation", "de": "Eine Frau wird auf einem Jahrmarkt von einem Clown unterhalten.", "en": "A woman being entertained by a clown at a local fair."}
+{"sample_id": 722, "split": "validation", "de": "Ein Mann in einem langen blauen Cape geht in ein altes Steingebäude.", "en": "A man in a long blue cape walks into an old stone building."}
+{"sample_id": 723, "split": "validation", "de": "Eine Dame in einer leuchtend pinkfarbenen Bluse zieht einen Wagen mit warmem Essen.", "en": "A lady in a bright pink shirt is pulling a hot food cart."}
+{"sample_id": 724, "split": "validation", "de": "Eine Person mit langem blauen Haar steht hinter einer großen Menschenmenge.", "en": "A person with long blue hair standing behind a large crowd of people."}
+{"sample_id": 725, "split": "validation", "de": "Eine Gruppe von Strandbesuchern hält sich an den Händen und bildet am Strand entlang eine Reihe mit Blick zum Wasser.", "en": "A group of beach-goers are holding hands forming a line facing the water, down the beach."}
+{"sample_id": 726, "split": "validation", "de": "Ein Mann in einem weißen T-Shirt spielt Geige auf der Straße.", "en": "A man in a white shirt plays the violin on the streets."}
+{"sample_id": 727, "split": "validation", "de": "Viele Menschen in Sommerkleidung gehen an einem sonnigen Tag auf einer unbefestigten Straße.", "en": "A lot of people walking on a dirt road, wearing summer clothes on a sunny day."}
+{"sample_id": 728, "split": "validation", "de": "Zwei Menschen in einfarbigen Ganzkörperanzügen aus Elasthan sitzen auf Stühlen in einem Publikum.", "en": "Two people in full body solid color spandex suits sit in chairs in an audience."}
+{"sample_id": 729, "split": "validation", "de": "Ein schwarzer Mann mit einer Kappe sitzt in einem Bus.", "en": "A black man, wearing a cap, is sitting in a bus."}
+{"sample_id": 730, "split": "validation", "de": "Ein Herr kommt aus einem Waschsalon.", "en": "A gentleman coming out of a laundromat."}
+{"sample_id": 731, "split": "validation", "de": "Ein Mann in Anzug und Krawatte spricht in einem schicken Gebäude auf dem Podium.", "en": "A man in a suit and tie in a fancy building is speaking at the podium."}
+{"sample_id": 732, "split": "validation", "de": "Der Mann ist auf dem Sofa eingeschlafen.", "en": "The man has fallen asleep on the couch."}
+{"sample_id": 733, "split": "validation", "de": "Fünf Männer, die alle weiße Anzüge tragen, stehen neben Lämmern in einem umzäunten Bereich", "en": "Five men all of whom are wearing white coats are standing next to lambs in an enclosed area"}
+{"sample_id": 734, "split": "validation", "de": "Zwei Wasserfahrzeuge, von denen eines rot und das andere weiß ist, wirbeln eine Menge Spritzwasser auf.", "en": "Two watercrafts, one red and one white, are making a big splash in the water."}
+{"sample_id": 735, "split": "validation", "de": "Eine Gruppe von vier Personen wird aus einem Auto fotografiert.", "en": "A group of four people are being photographed from a car."}
+{"sample_id": 736, "split": "validation", "de": "Menschen auf der Straße bei einem Straßenfest.", "en": "People on the street at a block party."}
+{"sample_id": 737, "split": "validation", "de": "Zwei Mädchen sind nass und hinter ihnen ist eine Frau, die einen geöffneten Regenschirm hält.", "en": "Two girls are wet and behind them is a woman holding an open umbrella."}
+{"sample_id": 738, "split": "validation", "de": "Eine Frau in Weiß hält einen Rosenstrauß.", "en": "A woman in white is holding a bouquet of roses."}
+{"sample_id": 739, "split": "validation", "de": "Eine junge Frau in „Straßenkleidung“ und Stiefeln führt eine Ballettübung an einem See aus.", "en": "A young woman in \"street clothes\" and boots by a lake performing a ballet move."}
+{"sample_id": 740, "split": "validation", "de": "Ein Mann und eine Frau gehen einen steinernen Treppenaufgang hinauf und blicken auf eine Videokamera.", "en": "A man and woman are walking up a stone staircase, looking at a video camera."}
+{"sample_id": 741, "split": "validation", "de": "Vier Männer in T-Shirts und Shorts blicken aus einem Fenster auf die Straße hinunter.", "en": "Four men dressed in t-shirts and shorts are looking out a window unto the street below."}
+{"sample_id": 742, "split": "validation", "de": "Mehrere Männer stehen auf einem Festwagen, der durch eine Straße voll mit Menschen fährt.", "en": "Several men standing on a parade float traveling through a street crowded with people."}
+{"sample_id": 743, "split": "validation", "de": "Ein ungepflegter, finster dreinblickender alter Mann mit weißem Haar sitzt vor einem Maschendrahtzaun.", "en": "An unkempt frowning old man with white hair is sitting in front of a chain-linked fence."}
+{"sample_id": 744, "split": "validation", "de": "Ein Mann mit freiem Oberkörper auf einem Skateboard vollführt ein Kunststück in einem Skatepark.", "en": "Shirtless male skateboarded doing trick at a skate park."}
+{"sample_id": 745, "split": "validation", "de": "Ein Mann mit Kopfhörern geht an einer Mauer mit rotem und lilafarbenem Graffiti vorbei.", "en": "A man wearing headphones walks past a wall with red and purple graffiti."}
+{"sample_id": 746, "split": "validation", "de": "Zwei Männer tragen Sombreros in New York City.", "en": "Two men wearing sombrero's in New York City."}
+{"sample_id": 747, "split": "validation", "de": "Eine Frau mit lilafarbenem Oberteil und weißem Rock sieht sich einen Marschumzug an.", "en": "A lady in a purple top and a white skirt is watching a marching parade."}
+{"sample_id": 748, "split": "validation", "de": "Eine Person fährt auf einem Motorrad einen Erdhügel hinunter.", "en": "A person rides a motorbike down a dirt hill."}
+{"sample_id": 749, "split": "validation", "de": "Eine Frau in Gelb mit einem Kinderwagen und ein Mann mit blauem Hemd und Rucksack gehen durch ein belebtes Stadtquartier.", "en": "A woman in yellow with a stroller, and a man in a blue shirt with a backpack are walking on a busy city block."}
+{"sample_id": 750, "split": "validation", "de": "Ein Mann überlegt in seinem Wohnzimmer, was er für eine Reise einpacken soll.", "en": "A man in his living room ponders packing for a trip."}
+{"sample_id": 751, "split": "validation", "de": "Eine afroamerikanische Frau sitzt an einem braunen Tisch und trägt ein lilafarbenes Kleid, pinkfarbene Schuhe und eine schwarze Sonnenbrille.", "en": "An African-American woman sits at a brown table, wearing a purple dress, pink shoes, and black sunglasses."}
+{"sample_id": 752, "split": "validation", "de": "Ein Mann lümmelt auf einem Gehweg in einer Stadt auf einem Stuhl und sieht den Frauen nach.", "en": "A man slouched in a chair on a city sidewalk girl watching."}
+{"sample_id": 753, "split": "validation", "de": "Zwei Männer, von denen der eine Obst verkauft und der andere das Obst prüft und sich mit dem Verkäufer unterhält.", "en": "Two men, one man selling fruit the other inspecting the fruit and conversing with the seller."}
+{"sample_id": 754, "split": "validation", "de": "Ein Mann und eine Frau umarmen sich auf einer Straße.", "en": "A man and a woman hug on a street."}
+{"sample_id": 755, "split": "validation", "de": "Viele weiß gekleidete Menschen in einem Stadion unterhalten sich miteinander.", "en": "Many people in a stadium dressed in white are conversing with each other."}
+{"sample_id": 756, "split": "validation", "de": "Viele Menschen haben sich versammelt, um etwas zu sehen, das nicht auf dem Foto ist.", "en": "Many people have gathered to look at something that is not in the photo."}
+{"sample_id": 757, "split": "validation", "de": "Ein Paar sitzt auf einer Bank und unterhält sich, während im Hintergrund eine Frau einen Hund spazieren führt.", "en": "A couple sits on a bench talking, while a woman walks a dog in the background."}
+{"sample_id": 758, "split": "validation", "de": "Zwei Frauen in gepunkteten Kleidern gehen einen Gehweg entlang.", "en": "Two women in spotted dresses walking down a sidewalk."}
+{"sample_id": 759, "split": "validation", "de": "Eine Gruppe von Mädchen spielt in einem Springbrunnen in der Sonne.", "en": "A group of girls are playing in a water fountain in the sun."}
+{"sample_id": 760, "split": "validation", "de": "Menschen verrichten Landschaftspflege- und Gartenarbeiten in den Bereichen um den Fußgängerweg.", "en": "People landscaping and gardening the areas around the walkway."}
+{"sample_id": 761, "split": "validation", "de": "Ein Mann mit beginnender Glatze und roter Sonnenbrille in einem grünen Hemd steht vor einem Gebäude.", "en": "A balding man in red sunglasses wearing a green shirt standing in front of a building."}
+{"sample_id": 762, "split": "validation", "de": "Ein barfüßiger Junge mit einem blau-weiß gestreiften Handtuch steht am Strand.", "en": "A barefoot boy with a blue and white striped towel is standing on the beach."}
+{"sample_id": 763, "split": "validation", "de": "Ein Paar und zwei Mädchen blicken über ein transparentes Geländer.", "en": "A couple and two girls are looking over a clear railing."}
+{"sample_id": 764, "split": "validation", "de": "Menschen in einem Laden wählen Produkte zum Kauf aus", "en": "People in a produce store picking produce to buy"}
+{"sample_id": 765, "split": "validation", "de": "Ein Tätowierer trägt Tätowiertinte auf die Haut auf.", "en": "A tattoo artist applying tattoo ink to the skin."}
+{"sample_id": 766, "split": "validation", "de": "Eine Frau steht neben zwei Menschen und zeigt in Richtung Himmel.", "en": "A woman standing next to two people is pointing to the sky."}
+{"sample_id": 767, "split": "validation", "de": "Ein Paar geht einen Gang in einem Laden entlang, der Kunst- und Geschichtsbücher verkauft.", "en": "A couple walks down an isles at a store selling art and history books."}
+{"sample_id": 768, "split": "validation", "de": "Ein Mann mit einem Namensschild sitzt in einem Stuhl.", "en": "A man with a name tag on is sitting in a chair."}
+{"sample_id": 769, "split": "validation", "de": "Ein Mann in der Ferne bei einem buddhistischen Tempel.", "en": "A man off in the distance by a Buddhist temple."}
+{"sample_id": 770, "split": "validation", "de": "Ein Mann balanciert einen Metallball auf seinem Arm.", "en": "A man is balancing a metal ball on his arm."}
+{"sample_id": 771, "split": "validation", "de": "Ein schwarzer Mann mit weißem T-Shirt und schwarzen Kappe sitzt auf dem Bordstein und schreibt Textnachrichten.", "en": "A negro male in a white t-shirt and a black hat sitting on the curb texting."}
+{"sample_id": 772, "split": "validation", "de": "Ein Junge in einem schwarzen T-Shirt trägt einen blauen Eimer und geht neben weiß gekleideten Männern.", "en": "A boy in a black shirt carries a blue bucket while walking with men dressed in white."}
+{"sample_id": 773, "split": "validation", "de": "Eine junge dunkelhaarige Frau mit roter Sonnenblende hält inmitten einer Menschenmenge einen geöffneten weißen Regenschirm", "en": "A young dark-haired woman with red sun visor holding an open white umbrella amidst a crowd of people"}
+{"sample_id": 774, "split": "validation", "de": "Ein Mann hält ein kleines Kind, das einen Rucksack trägt.", "en": "A man holding a small child who is wearing a backpack."}
+{"sample_id": 775, "split": "validation", "de": "Ein junger Mann stellt Billardkugeln auf einem Billardtisch mit lilafarbenem Filz auf.", "en": "A young man sets up pool balls, on a purple felt billiard."}
+{"sample_id": 776, "split": "validation", "de": "Mädchen sitzen mit den Händen im Schoß da", "en": "Girls sitting with their hands on their laps"}
+{"sample_id": 777, "split": "validation", "de": "Ein Mädchen in einem schwarzen Trägershirt mit Cargoshorts scheint zu tanzen und ist dabei von mehreren anderen Menschen umgeben.", "en": "A girl in a black tank with cargo shorts to what appears to be dancing with several people around."}
+{"sample_id": 778, "split": "validation", "de": "Ein Junge und ein Mädchen in schwarzen Overalls stehen einem Mädchen in einer pinkfarbenen Jacke gegenüber, während sich im Hintergrund Erwachsene befinden.", "en": "A boy and girl in black jumpsuits stand facing a girl in a pink jacket, with adults in the background."}
+{"sample_id": 779, "split": "validation", "de": "Ein Mann und eine Frau mit Kinderwagen gehen an einigen Menschen vorbei, die Waren in Zelten verkaufen.", "en": "A man and woman pushing strollers are walking by some people who are selling items in tents."}
+{"sample_id": 780, "split": "validation", "de": "Eine Frau in gestreiften Strumpfhosen wird von Schnüren gelenkt.", "en": "A woman in striped tights is being guided with strings."}
+{"sample_id": 781, "split": "validation", "de": "Ein Bauarbeiter in einer orangen Weste verlegt Kopfsteinpflaster.", "en": "A construction worker in an orange vest lays down cobblestones."}
+{"sample_id": 782, "split": "validation", "de": "Eine Asiatin sitzt vor einem Marktstand.", "en": "An asian woman sitting outside an outdoor market stall."}
+{"sample_id": 783, "split": "validation", "de": "Ein Mann liegt mehrere Tage in seinem Zimmer herum, ohne etwas zu essen.", "en": "A man lounges in his room without eating for days."}
+{"sample_id": 784, "split": "validation", "de": "Ein Anhänger fährt eine mit rotem Backstein gepflasterte Straße entlang.", "en": "A trailer drives down a red brick road."}
+{"sample_id": 785, "split": "validation", "de": "Eine junge Frau mit braunem Haar und Trägershirt nimmt mit einer Kamera ein Foto auf.", "en": "A young woman with brown hair and tank top is taking a picture with a camera."}
+{"sample_id": 786, "split": "validation", "de": "Eine Person liegt auf einer Bank vor einem Wasserspiel.", "en": "A person laying on a bench in front of a water feature."}
+{"sample_id": 787, "split": "validation", "de": "Ein lächelnder junger Mann geht in der Nähe des Strandes vorbei und trägt dabei eine Baseballkappe, ein blaues T-Shirt und Jeans.", "en": "A smiling young man walking on next to the beach wearing a baseball cap, blue t-shirt and jeans."}
+{"sample_id": 788, "split": "validation", "de": "Eine Gruppe von Menschen winkt einer Person auf einem Balkon.", "en": "A group of people waving to a person on a balcony."}
+{"sample_id": 789, "split": "validation", "de": "Ein uniformierter Mann von der Armee trainiert einen Deutschen Schäferhund mit einem Armschutz.", "en": "A uniformed man in the Army is training a German Shepherd using an arm guard."}
+{"sample_id": 790, "split": "validation", "de": "Ein Jugendlicher übt coole Moves auf einer Skateboardrampe.", "en": "A kid on skating ramp practicing cool moves."}
+{"sample_id": 791, "split": "validation", "de": "Einige Männer auf einem Boot oder Schiff scheinen etwas zu besprechen.", "en": "Some men appear to be discussing something on a boat or ship."}
+{"sample_id": 792, "split": "validation", "de": "Ein Mann mit Fliegermütze und Brille sitzt auf der Straße.", "en": "A man wearing an aviation cap and goggles sits in the road."}
+{"sample_id": 793, "split": "validation", "de": "Menschen überqueren eine baumgesäumte Straße vor einem Gebäude.", "en": "People are crossing a tree lined street in front of a building."}
+{"sample_id": 794, "split": "validation", "de": "Ein Mann in einem grauen Hemd legt seinen Kopf auf einen Tisch.", "en": "A man wearing a gray shirt resting his head on a table."}
+{"sample_id": 795, "split": "validation", "de": "Ein Mann mit weißem Hemd und dunklen Shorts arbeitet im Freien.", "en": "A man in white shirt and dark shorts is working outside."}
+{"sample_id": 796, "split": "validation", "de": "Eine Frau in schwarzen Hosen blickt auf ihr Handy.", "en": "A woman in black pants is looking at her cellphone."}
+{"sample_id": 797, "split": "validation", "de": "Eine junge Frau in einem pinkfarbenen Shirt versucht bei einem Rodeo, ein Kalb einzufangen.", "en": "A young woman in a pink shirt attempting to rope a calf at the rodeo."}
+{"sample_id": 798, "split": "validation", "de": "Eine Familie steht an einem bewölkten Tag im Freien.", "en": "A family is standing outdoors on a cloudy day."}
+{"sample_id": 799, "split": "validation", "de": "Ein sehr kleines Kind mit Farbe auf Körper und Gesicht sitzt in der Spüle und spielt mit der Küchenarmatur", "en": "A very young child is sitting in the sink with paint on his body and face and is playing with the kitchen faucet."}
+{"sample_id": 800, "split": "validation", "de": "Kinder werden in einem Glaskreisel herumgewirbelt.", "en": "Kids being spun around in a glass spinner."}
+{"sample_id": 801, "split": "validation", "de": "Ein Mann und eine Frau halten bei einer Demonstration Schilder hoch.", "en": "A man and a woman are holding up signs at a protest."}
+{"sample_id": 802, "split": "validation", "de": "Eine Frau arbeitet am Wochenende an ihrer Terrasse.", "en": "A woman working on her deck on the weekend."}
+{"sample_id": 803, "split": "validation", "de": "Ein älterer Mann in marineblauer Kleidung sitzt auf einer Bank an der Straße.", "en": "An elderly man, wearing navy blue, is sitting on a bench along the street."}
+{"sample_id": 804, "split": "validation", "de": "Eine Frau nimmt mit ihrer Kamera ein Foto auf.", "en": "A woman is taking a picture with her camera."}
+{"sample_id": 805, "split": "validation", "de": "Ein älterer Mann in Bluejeans und brauner Jacke lehnt an einem orangen Gebäude.", "en": "An older male in blue jeans and brown coat is resting against an orange building."}
+{"sample_id": 806, "split": "validation", "de": "Ein Mann, der eine Hand an den Kopf gelegt hat, sieht sich eine Werbung der Bank of America an.", "en": "A man, hand on head, regards a Bank of America advertisement."}
+{"sample_id": 807, "split": "validation", "de": "Zwei Frauen sitzen nachts auf einer Bank vor einem Geschäft", "en": "Two women sitting on a bench at night in front of a store"}
+{"sample_id": 808, "split": "validation", "de": "Ein Mann in einem weißen T-Shirt sitzt auf einer Kiste.", "en": "A man in a white shirt is sitting on a crate."}
+{"sample_id": 809, "split": "validation", "de": "Ein älterer Mann mit Tätowierungen und Biker-Insignien schlendert auf einer Straße in der Stadt herum.", "en": "An older man with tattoos and biker regalia lingers a moment on a city street."}
+{"sample_id": 810, "split": "validation", "de": "Ein Mann sitzt allein beim Fischen an der Küste.", "en": "A man sits alone fishing along the shoreline."}
+{"sample_id": 811, "split": "validation", "de": "Ein älterer Mann sitzt im Freien vor einem großen Banner mit der Aufschrift „Memoria Justicia Sin Olvido“ auf einer Bank.", "en": "An older man is sitting outside on a bench in front a large banner that says, \"Memoria Justicia Sin Olvido.\""}
+{"sample_id": 812, "split": "validation", "de": "Ein Mann in einer grauen Jacke transportiert Laub auf einem Fahrrad.", "en": "A man on a bike in a gray jacket carries foliage."}
+{"sample_id": 813, "split": "validation", "de": "Ein Junge mit Brille und einem leuchtend gelben T-Shirt steht auf einem Parkplatz.", "en": "A boy with glasses wearing a bright yellow shirt is standing in a parking lot."}
+{"sample_id": 814, "split": "validation", "de": "Zwei Männer gehen einen unbefestigten Weg entlang.", "en": "Two men walking down a dirt path."}
+{"sample_id": 815, "split": "validation", "de": "Eine Mutter mit einer blauen Baskenmütze und blauen Schuhen und ihren zwei Söhnen.", "en": "A mother in a blue beret and blue shoes with her two sons."}
+{"sample_id": 816, "split": "validation", "de": "Zwei Hunde spielen mit einem blau-grünen Ball.", "en": "Two dogs playing with a blue and green ball."}
+{"sample_id": 817, "split": "validation", "de": "Ein Mann mit einem leuchtend bunten Helm sitzt auf einem Motorrad.", "en": "A man wearing a bright, multi-color helmet is sitting on a motorcycle."}
+{"sample_id": 818, "split": "validation", "de": "Ein Mann kauert vor einer gelben Mauer.", "en": "A man crouches in front of a yellow wall."}
+{"sample_id": 819, "split": "validation", "de": "Sieht aus wie ein Bauernmarkt, ein paar Tische mit verschiedenen Warenauslagen.", "en": "Looks like a farmers market, a few tables with various items displayed."}
+{"sample_id": 820, "split": "validation", "de": "Ein blonder Junge mit einem blauen T-Shirt sitzt bei einer Frau mit Brille.", "en": "A blond boy in a blue shirt is sitting with a woman wearing glasses."}
+{"sample_id": 821, "split": "validation", "de": "Ein Mann in einem schnittigen weißen Hemd blickt der Frau in die Augen, während er sie am Rücken ihres schwarz-pinken Kleides hält.", "en": "A man in a sleek white shirt gazes into the woman's eyes while holding on to the back of her black and pink dress."}
+{"sample_id": 822, "split": "validation", "de": "Menschen spielen in der Dämmerung in einem Springbrunnen.", "en": "People play in a fountain at twilight."}
+{"sample_id": 823, "split": "validation", "de": "Vier Jungen posieren, während ein Junge sein Getränk absetzt.", "en": "Four boys posing while one boy sets his drink down."}
+{"sample_id": 824, "split": "validation", "de": "Auf einer belebten Straße trägt eine Dame Waren auf ihrem Kopf.", "en": "On a busy street a lady carries goods on her head."}
+{"sample_id": 825, "split": "validation", "de": "Ein Straßenkünstler in einem orangen Overall fährt auf einem großen Einrad, während eine Menschenmenge zusieht", "en": "A street performer in an orange jumpsuit rides a tall unicycle as a crowd watches"}
+{"sample_id": 826, "split": "validation", "de": "Eine Person sitzt vor einer Menschenmenge auf einem Stuhl.", "en": "A person sitting on chair in front of a crowd."}
+{"sample_id": 827, "split": "validation", "de": "Ein Mann wartet am Bahnsteig auf den Zug.", "en": "A male is waiting for the train to arrive at the platform."}
+{"sample_id": 828, "split": "validation", "de": "Drei weiße Männer in T-Shirts springen in die Luft.", "en": "Three white men in t-shirt jump into the air."}
+{"sample_id": 829, "split": "validation", "de": "Ein Sänger beim Stagediving in der Menschenmenge.", "en": "A singer doing a stage dive into the crowd."}
+{"sample_id": 830, "split": "validation", "de": "Die Teilnehmer eines Gerätetauchkurses machen ein Foto während des Unterrichts.", "en": "A scuba diving class taking a picture during class time."}
+{"sample_id": 831, "split": "validation", "de": "Eine Frau in einem gestreiften Shirt verschränkt die Arme, während sie in einem Lebensmittelgeschäft steht.", "en": "A woman in a striped shirt folds her arms while standing in a grocery store."}
+{"sample_id": 832, "split": "validation", "de": "Ein zertrümmertes Auto, das von vielen Feuerwehrmännern zerschnitten wird.", "en": "A smashed car with many firefighters cutting into the car."}
+{"sample_id": 833, "split": "validation", "de": "Mehrere Menschen warten an der Kasse in einem Geschäft mit einer nach Lagerhalle aussehenden Decke.", "en": "Several people wait to checkout inside a store with a warehouse looking ceiling."}
+{"sample_id": 834, "split": "validation", "de": "Zwei Mädchen spielen Volleyball, wobei das eine den Ball schlägt.", "en": "2 girls playing volleyball, one striking the ball."}
+{"sample_id": 835, "split": "validation", "de": "Ein älterer Mann schüttet etwas aus einer Tüte in das Wasser.", "en": "An older man is pouring something out of a bag into the water."}
+{"sample_id": 836, "split": "validation", "de": "Sechs Menschen in einer Turnhalle reparieren ein paar Fahrräder.", "en": "Six people are in a gymnasium working on repairing some bicycles."}
+{"sample_id": 837, "split": "validation", "de": "Zwei kleine asiatische Jungen streiten miteinander.", "en": "Two young Asian boys spar with each other."}
+{"sample_id": 838, "split": "validation", "de": "Eine Frau bereitet die Zutaten für einen Suppentopf vor.", "en": "A woman prepares ingredients for a bowl of soup."}
+{"sample_id": 839, "split": "validation", "de": "Zwei Männer in Shorts arbeiten an einem blauen Fahrrad.", "en": "Two men wearing shorts are working on a blue bike."}
+{"sample_id": 840, "split": "validation", "de": "Ein Mann und eine Frau machen ein Nickerchen auf einem behelfsmäßigen Boot.", "en": "A man and woman taking a nap on a makeshift rip."}
+{"sample_id": 841, "split": "validation", "de": "Da ist ein Mann, der in irgendeine Decke gewickelt ist und einen schneebedeckten Hügel herunterrutscht.", "en": "There is a man wrapped in a blanket of some sort sliding down a hill that is covered in snow."}
+{"sample_id": 842, "split": "validation", "de": "Ein Mann und eine Frau genießen ein Abendessen bei einer Feier.", "en": "A man and woman enjoying dinner at a party."}
+{"sample_id": 843, "split": "validation", "de": "Ein Soldat der Nationalgarde führt eine Gruppe anderer Nationalgardisten an, die die Nationalhymne singen.", "en": "A national guard soldier leading a group of other national guard soldiers singing the national anthem."}
+{"sample_id": 844, "split": "validation", "de": "Zwei Jugendliche gehen eine abschüssige Straße hinunter.", "en": "Two youths walk down an inclined street."}
+{"sample_id": 845, "split": "validation", "de": "Eine Frau in einem Restaurant trinkt mit einem Strohhalm aus einer Kokosnuss.", "en": "A woman in a restaurant is drinking out of a coconut, using a straw."}
+{"sample_id": 846, "split": "validation", "de": "Eine Frau in einer blauen Uniform steht da und blickt nach unten.", "en": "A woman wearing a blue uniform stands and looks down."}
+{"sample_id": 847, "split": "validation", "de": "Ein Mann in Shorts redet vor einer Spüle mit einem anderen Mann in Bluejeans.", "en": "One man in shorts is talking to another man in blue jeans in front of a sink."}
+{"sample_id": 848, "split": "validation", "de": "Ein Mann füttert ein Baby in einem Hochstuhl.", "en": "A man feeding a baby in a highchair."}
+{"sample_id": 849, "split": "validation", "de": "Ein junger, behelmter Fahrradfahrer in Blau wird bei der Fahrt über kleine Hügel in die Luft getragen.", "en": "A young helmeted biker in blue takes to the air while going over small hills."}
+{"sample_id": 850, "split": "validation", "de": "Ein kleines Baby mit einer rosafarbenen Mütze liegt nackt da und schläft.", "en": "A little baby in a pink hat lying naked and sleeping."}
+{"sample_id": 851, "split": "validation", "de": "Zwei Kinder liegen bäuchlings auf dem Boden unter einer Rohrleitung.", "en": "Two children on their stomachs lay on the ground under a pipe."}
+{"sample_id": 852, "split": "validation", "de": "Zwei Menschen unterhalten sich bei einer roten Telefonzelle, während in der Nähe Bauarbeiter eine Pause machen.", "en": "Two people are talking near a red phone booth while construction workers rest nearby."}
+{"sample_id": 853, "split": "validation", "de": "Eine Ureinwohnerin arbeitet an einer Handarbeit.", "en": "A native woman is working on a craft project."}
+{"sample_id": 854, "split": "validation", "de": "Kinder jagen bei einem Fußballspiel dem Ball hinterher.", "en": "Children chasing the ball in a soccer game."}
+{"sample_id": 855, "split": "validation", "de": "Zwei Kinder springen auf einem abgeschirmten blau-schwarzen Trampolin, das von Bäumen umgeben ist.", "en": "Two children jumping on a screened in blue and black trampoline while outside surrounded by trees."}
+{"sample_id": 856, "split": "validation", "de": "Zwei Hunde rennen über ein Feld und blicken dabei auf eine unsichtbare Frisbeescheibe.", "en": "Two dogs run in a field looking at an unseen Frisbee."}
+{"sample_id": 857, "split": "validation", "de": "Ein Schlagzeuger und ein Gitarrist treten in einem dunklen Bereich auf.", "en": "A drummer and guitar player play a show in a dark area."}
+{"sample_id": 858, "split": "validation", "de": "Drei Menschen wandern auf einem stark verschneiten Weg.", "en": "A trio of people are hiking throughout a heavily snowed path."}
+{"sample_id": 859, "split": "validation", "de": "Eine Gruppe von Menschen an einem kleinen Fluss inmitten einer Stadt.", "en": "A group of people are near a small river in the middle of a city."}
+{"sample_id": 860, "split": "validation", "de": "Eine Frau späht durch ein Fernrohr im Wald.", "en": "A woman peeks into a telescope in the woods."}
+{"sample_id": 861, "split": "validation", "de": "Ein kleines blondes Mädchen in einem gepunkteten T-Shirt badet ein Stofftier in einer Spüle.", "en": "A little blond girl with a polka dot shirt is giving a stuffed animal a \"bath\" in a sink."}
+{"sample_id": 862, "split": "validation", "de": "Ein zotteliger junger Mann mit einem Nasenring putzt sich die Zähne.", "en": "A shaggy young male with a nose ring brushes his teeth."}
+{"sample_id": 863, "split": "validation", "de": "Ein Skifahrer fliegt durch die Luft, während ihm andere Skifahrer, die mit dem Schlepplift fahren, dabei zusehen.", "en": "A snow skier flies through the air, while other skiers going up the tow rope look on."}
+{"sample_id": 864, "split": "validation", "de": "Drei Mädchen reiten auf Pferden, wobei sich das jüngste Mädchen im Fokus befindet.", "en": "Three girls are horseback riding with the focus on the youngest girl."}
+{"sample_id": 865, "split": "validation", "de": "Eine korpulente Frau trocknet ihr Haar mit einem Föhn und lächelt dabei glücklich", "en": "Heavyset woman blowing her hair with a hair dryer smiling all happy"}
+{"sample_id": 866, "split": "validation", "de": "Ein Koch arbeitet in einer Küche mit einem Messer.", "en": "A chef working in a kitchen using a knife."}
+{"sample_id": 867, "split": "validation", "de": "Ein Mann schiebt Blumen, während eine Frau eine Geste in seine Richtung macht.", "en": "A man moving flowers while a woman makes a gesture at him."}
+{"sample_id": 868, "split": "validation", "de": "Eine Frau singt in ein Mikrofon, während ein Mann im Hintergrund Schlagzeug spielt.", "en": "A woman singing into a microphone while a man plays drums in the background."}
+{"sample_id": 869, "split": "validation", "de": "Der Mann mit der Kappe gibt dem Jungen mit dem lilafarbenen Hut einen frisch gefangenen Fisch.", "en": "The man wearing the cap is handing a freshly caught fish to the boy in the purple hat."}
+{"sample_id": 870, "split": "validation", "de": "Ein Arbeiter klammert sich an einen Baum.", "en": "A worker clinging to a tree."}
+{"sample_id": 871, "split": "validation", "de": "Mehrere Menschen stehen um einen Behälter, in dem ein Mann einen braunen Gegenstand bearbeitet.", "en": "Several people standing around a bowl, in which one man is manipulating a brown object."}
+{"sample_id": 872, "split": "validation", "de": "Ein Rollschuh fahrender Mönch mit einer schönen Sonnenbrille betet, bevor er ein paar coole Kunststücke macht.", "en": "A rollerblading monk with some nice sunglasses prays before doing some sick tricks."}
+{"sample_id": 873, "split": "validation", "de": "Eine Frau mit Sonnenbrille und einem blauen T-Shirt, die Muscheln verkauft, sieht einen älteren Mann mit einem schwarzen T-Shirt und einer Mütze an.", "en": "A woman wearing sunglasses and a blue shirt, selling sea shells, looks at an older man wearing a black shirt and a cap."}
+{"sample_id": 874, "split": "validation", "de": "Ein alter Mann wischt den Boden, während sich eine Dame von der Kamera entfernt.", "en": "An old man sweeps the floor as a lady walks away from the camera."}
+{"sample_id": 875, "split": "validation", "de": "Ein Mann mit Rastalocken spielt mit dem Haar einer Frau, die in einer kopfsteingepflasterten Straße auf einem Stuhl sitzt.", "en": "A man with dreadlocks is playing with the hair of a woman who is sitting on a chair on a cobblestone street."}
+{"sample_id": 876, "split": "validation", "de": "Ein Mann arbeitet auf einer Baustelle.", "en": "A man is working at a construction site."}
+{"sample_id": 877, "split": "validation", "de": "Ein Mann schlägt gerade einen rot-weiß-blauen Volleyball.", "en": "A man is in the middle of hitting a red, white and blue volleyball."}
+{"sample_id": 878, "split": "validation", "de": "Ein Mann steht in einem mobilen Essensstand und blickt über die halbhohe Tür.", "en": "A man stands in a mobile food stand, looking out the half-door."}
+{"sample_id": 879, "split": "validation", "de": "Ein Baseballspieler mit einem roten Helm und weißen Hosen wird vom Fänger mit dem Baseball berührt, während er zur Homebase läuft.", "en": "A baseball player with a red helmet and white pants is tagged by the catcher while running to home base."}
+{"sample_id": 880, "split": "validation", "de": "Ein Mann in einem orangen Gewand fegt im Freien.", "en": "A man in an orange robe sweeping outside."}
+{"sample_id": 881, "split": "validation", "de": "Mann in einem purpurfarbenen T-Shirt arbeitet in einem Biologielabor.", "en": "Man wearing an purple shirt working in a biology lab."}
+{"sample_id": 882, "split": "validation", "de": "Ein Mann führt zwei kleine Ponys in einem Park spazieren.", "en": "A man is leading two small ponies on a walk at a park."}
+{"sample_id": 883, "split": "validation", "de": "Zwei Frauen, eine aus Deutschland und eine aus China, treten bei einem Ringkampf auf einer Matte gegeneinander an.", "en": "2 females, 1 from germany and 1 from China, compete in a wrestling match on a mat."}
+{"sample_id": 884, "split": "validation", "de": "Ein Mann und eine Frau schlafen auf einer Bank.", "en": "A man and woman sleeping on a bench."}
+{"sample_id": 885, "split": "validation", "de": "Ein Mann und eine Frau sitzen vor Gepäck auf dem Boden.", "en": "A man and a woman are sitting on the floor in front of luggage."}
+{"sample_id": 886, "split": "validation", "de": "Ein Rikschabetreiber wartet auf seinen nächsten Kunden.", "en": "A rickshaw operator waiting for his next costumer."}
+{"sample_id": 887, "split": "validation", "de": "Zwei Mädchen sitzen an einem Tisch und arbeiten an kunsthandwerklichen Projekten.", "en": "Two girls are seated at a table and working on craft projects."}
+{"sample_id": 888, "split": "validation", "de": "Ein Mann rennt mithilfe von Schneeschuhen durch den Schnee.", "en": "A man runs through the snow with the aid of snowshoes."}
+{"sample_id": 889, "split": "validation", "de": "Ein Tänzer in einem roten Anzug springt in die Luft.", "en": "A dancer in a red suit is jumping in the air."}
+{"sample_id": 890, "split": "validation", "de": "Ein Mann sitzt in einem parkenden Entsorgungsfahrzeug.", "en": "A man is parked while inside of a sanitation truck."}
+{"sample_id": 891, "split": "validation", "de": "Ein bärtiger Mann in einer dicken Jacke sitzt mit einem Pappbecher in einer Ecke.", "en": "A bearded man in a heavy jacket sits in a corner with a paper cup."}
+{"sample_id": 892, "split": "validation", "de": "Mann auf einem Skateboard nutzt an einem sehr schönen Tag einen leeren Pool als Rampe.", "en": "Male on a skateboard, using an empty pool as a ramp on a very pretty day."}
+{"sample_id": 893, "split": "validation", "de": "Ein Mann mit einem großen Hut im Gebüsch.", "en": "A man with a large hat in the bushes."}
+{"sample_id": 894, "split": "validation", "de": "Die Nahaufnahme des Gesichts eines Kindes, das einen blauen, herzförmigen Lutscher isst.", "en": "A closeup of a child's face eating a blue, heart shaped lollipop."}
+{"sample_id": 895, "split": "validation", "de": "Ein Mann und eine Frau tauschen einen Fahrradschlauch aus.", "en": "A man and woman are working on replacing a bike tire tube."}
+{"sample_id": 896, "split": "validation", "de": "Ein kleiner Junge zeigt seine braun-grüne Perlenhalskette.", "en": "A young boy shows his brown and green bead necklace."}
+{"sample_id": 897, "split": "validation", "de": "Ein Mann in einem grauen T-Shirt betätigt den Blasebalg, um ein Feuer im Ziegelofen einer Holzhütte in Gang zu bringen.", "en": "A man in a gray T-shirt works the bellows to start a fire on a brick oven inside a wooden shed."}
+{"sample_id": 898, "split": "validation", "de": "Eine Frau steht vor Bäumen und lächelt.", "en": "A woman standing in front of trees and smiling."}
+{"sample_id": 899, "split": "validation", "de": "Jemand in einem asiatischen Kostüm sitzt da und hält dabei ein Schwert.", "en": "Someone in Asian costume is sitting down and holding a sword."}
+{"sample_id": 900, "split": "validation", "de": "Ein junger Footballspieler bringt sich für ein Fieldgoal in Stellung.", "en": "A young football player is setting up for a field goal."}
+{"sample_id": 901, "split": "validation", "de": "Ein Typ mit einem leuchtend grünen Kapuzenpullover überquert einen Fußgängerüberweg, während er zu einem Unfall zwischen ein paar Autos und einem Fahrrad blickt.", "en": "A guy in a bright green hoodie is crossing a crosswalk while looking at an accident between some cars and a bike."}
+{"sample_id": 902, "split": "validation", "de": "Ein junger Mann macht sich bereit, einen Fußball zu schießen.", "en": "A young man gets ready to kick a soccer ball."}
+{"sample_id": 903, "split": "validation", "de": "Eine Läuferin unternimmt ihren ersten Sprint in einem Wettkampf.", "en": "A competitive runner taking her first sprint in a competition."}
+{"sample_id": 904, "split": "validation", "de": "Zwei Männer, einer in Blau und der andere in Rot, treten in einem Boxkampf gegeneinander an.", "en": "Two men, one in blue and one in red, compete in a boxing match."}
+{"sample_id": 905, "split": "validation", "de": "Eine Gruppe von Freunden liegt ausgestreckt auf dem Boden und genießt die gemeinsame Zeit.", "en": "A group of friends lay sprawled out on the floor enjoying their time together."}
+{"sample_id": 906, "split": "validation", "de": "Ein stehender Mann hält ein Mikrofon vor einem Mann mit einer Gitarre.", "en": "A standing man holds a microphone in front of a man holding a guitar."}
+{"sample_id": 907, "split": "validation", "de": "Roller-Derby-Spielerin fährt mit anderen Rollschuh.", "en": "Roller derby girl skating with others."}
+{"sample_id": 908, "split": "validation", "de": "Eine Frau holt sich eine Tüte Eis bei einem Laden.", "en": "A woman getting a bag of ice at a store."}
+{"sample_id": 909, "split": "validation", "de": "Zwei Motorradfahrer brausen Kopf an Kopf um eine Kurve.", "en": "Two motorcyclists racing neck and neck around a corner."}
+{"sample_id": 910, "split": "validation", "de": "Ein Mann steht allein auf einem Gehweg und rückt seine Mütze zurecht.", "en": "One man standing alone on a sidewalk adjusting his hat."}
+{"sample_id": 911, "split": "validation", "de": "Ein Mann mit einer Behinderung, der keine Beine hat, geht neben einem anderen Mann, der zu einem Marathon angemeldet ist.", "en": "A man with a disability who doesn't have legs is walking with another man who is entered into a marathon."}
+{"sample_id": 912, "split": "validation", "de": "Mehrere Körper prallen bei einem Fußballspiel aufeinander.", "en": "Multiple bodies collide in a soccer match."}
+{"sample_id": 913, "split": "validation", "de": "Zwei Menschen, von denen der eine wie eine Nonne gekleidet ist und der andere ein Roger-Smith-T-Shirt trägt, rennen bei einem Wettlauf in einem bewaldeten Gebiet an Zuschauern vorbei.", "en": "Two people, one dressed as a nun and the other in a roger smith t-shirt, running in a foot race past onlookers in a wooded area."}
+{"sample_id": 914, "split": "validation", "de": "Drei Männer auf Pferden während eines Rennens.", "en": "Three men on horses during a race."}
+{"sample_id": 915, "split": "validation", "de": "Ein dunkelhäutiger Mann in weißen Shorts und einem ärmellosen schwarzen Shirt macht mit seinem Skateboard einen Flip auf einer Betonfläche, die von großen Gebäuden und Palmen umgeben ist.", "en": "A dark-skinned man in white shirts and a black sleeveless shirt flips his skateboard on a cement surface surrounded by tall buildings and palm trees."}
+{"sample_id": 916, "split": "validation", "de": "Ein Mann mit einem Kapuzenshirt sitzt an einem Springbrunnen und beobachtet die Menschen der Stadt.", "en": "One man, wearing a hooded sweatshirt, sitting at a fountain watching the people of the city."}
+{"sample_id": 917, "split": "validation", "de": "Schwimmer stehen auf den verschiedenen Stufen eines großen Sprungturms in einem Raum, dessen Wände mit Figuren aus der Mythologie bemalt sind.", "en": "Swimmers stand on various levels of a large diving board complex in a room with figures from mythology painted on the wall."}
+{"sample_id": 918, "split": "validation", "de": "Ein kleiner indischer Junge sitzt da und denkt über seine Zukunft nach.", "en": "A young indian boy sitting down thinking about his future."}
+{"sample_id": 919, "split": "validation", "de": "Ein Junge in einem Kapuzenpullover wirft einen Gegenstand in einen schmutzigen Swimmingpool.", "en": "A boy in a hoodie is throwing an object into a dirty swimming pool."}
+{"sample_id": 920, "split": "validation", "de": "Bunt kostümierte Männer bei einer Aufführung.", "en": "Colorful costumed men in a performance."}
+{"sample_id": 921, "split": "validation", "de": "Zwei Boxer sind bereit zum Kampf, während die Menschenmenge erwartungsvoll zusieht.", "en": "Two boxers are ready for their fight as the crowd watches with anticipation."}
+{"sample_id": 922, "split": "validation", "de": "Kinder treiben Sport auf einem Sportplatz.", "en": "Children are playing a sport on a field."}
+{"sample_id": 923, "split": "validation", "de": "Eine Künstlerin singt und spielt Gitarre vor einem Mikrofon.", "en": "A female performer sings and plays the guitar in front of a microphone."}
+{"sample_id": 924, "split": "validation", "de": "Jungen treten in einer Kampfsportart gegeneinander an.", "en": "Boy's are competing in martial arts."}
+{"sample_id": 925, "split": "validation", "de": "Eine Gruppe von Schwarzen in orangen T-Shirts tritt vor einem eingezäunten Park auf.", "en": "A group of black people performing in orange shirts in front of a fenced off park."}
+{"sample_id": 926, "split": "validation", "de": "Schulmädchen in Uniformen marschieren in einer Parade und spielen dabei flötenartige Instrumente.", "en": "Schoolgirls in uniforms march in a parade while playing flute-like instruments."}
+{"sample_id": 927, "split": "validation", "de": "Ein Mann füllt ein Huhn mit Zutaten aus einer blauen Schüssel.", "en": "A man stuffs a fowl from ingredients in a blue bowl."}
+{"sample_id": 928, "split": "validation", "de": "Der Junge springt mit einem Karatetritt aus dem Bett.", "en": "The boy leaps of his bed with a karate kick."}
+{"sample_id": 929, "split": "validation", "de": "Ein Baby in einer Wippe und ein stehender Junge, die von Spielzeug umgeben sind.", "en": "A baby in a bouncy seat and a standing boy surrounded by toys."}
+{"sample_id": 930, "split": "validation", "de": "Diese Menschen sind um den Tisch versammelt und spielen Jenga.", "en": "These are people gathered around the table playing Jenga."}
+{"sample_id": 931, "split": "validation", "de": "Ich sehe einen bärtigen Mann und eine ältere Dame, die sich eine Schüssel mit Essen teilen.", "en": "I see a bearded man and elderly lady sharing a bowl of food."}
+{"sample_id": 932, "split": "validation", "de": "Ein junger Mann fährt mit dem Skateboard auf einer Betonsteinmauer.", "en": "A young man is skateboarding on a cement block wall."}
+{"sample_id": 933, "split": "validation", "de": "Menschen fahren mit dem Boot auf einem See, während in der Ferne die Sonne durch die Wolken bricht.", "en": "People boating on a lake with the sun through the clouds in the distance."}
+{"sample_id": 934, "split": "validation", "de": "Zwei Männer in Kampfsportbekleidung üben einen Kampfsport aus.", "en": "Two men wearing martial arts clothing are practicing martial arts."}
+{"sample_id": 935, "split": "validation", "de": "Eine unerreichte Boy Group, jemand hätte ein Memo schicken sollen.", "en": "A boy band and no one even matches someone should have sent a memo."}
+{"sample_id": 936, "split": "validation", "de": "Eine Gruppe von Gokartfahrern braust um die Gokartbahn.", "en": "A group of go-cart riders are racing around a go-cart track."}
+{"sample_id": 937, "split": "validation", "de": "Eine Person in Winterkleidung posiert mit einem Schneemann und ist dabei von einer schneebedeckten Landschaft umgeben.", "en": "A person dressed in winter clothes poses with a snowman surrounded by snow covered landscape."}
+{"sample_id": 938, "split": "validation", "de": "Ein Mann hält eine Präsentation vor einer Menschenmenge.", "en": "A man is giving a presentation in front of a crowd."}
+{"sample_id": 939, "split": "validation", "de": "Ein Mann im mittleren Alter legt am Knie eines jüngeren Footballspielers, der auf einem Trainertisch sitzt, einen Tapeverband an.", "en": "A middle-aged man is taping up the knee of a younger football player who is sitting on a trainers table."}
+{"sample_id": 940, "split": "validation", "de": "Ein tätowierter Mann in einer Latzhose hält ein Mikrofon auf einer Bühne.", "en": "A tattooed man wearing overalls on a stage holding a microphone."}
+{"sample_id": 941, "split": "validation", "de": "Ein kleines Mädchen spielt mit einem Miniatur-Stromkreis, der aus drei Glühlampen und einer Batterie besteht.", "en": "A little girl plays with an miniature electric circuit consisting of three light bulbs and a battery."}
+{"sample_id": 942, "split": "validation", "de": "Mann mit blauem Helm fädelt sich auf einem Fahrrad in den Verkehr ein.", "en": "Man wearing blue helmet merges into traffic on a bicycle."}
+{"sample_id": 943, "split": "validation", "de": "Mehrere junge Erwachsene starren konzentriert auf ihre Computermonitore, während sie gegeneinander spielen.", "en": "A bunch of young adults stare in concentration at their computer monitors as they competitively game."}
+{"sample_id": 944, "split": "validation", "de": "Ein kleiner Junge in Grün übt das Jonglieren auf einem Parkplatz.", "en": "A young boy in green practices juggling in a parking lot."}
+{"sample_id": 945, "split": "validation", "de": "Ein kleines Mädchen in einem gepunkteten Kleid blickt nach hinten zu einer Frau in einem schwarzen Kleid.", "en": "A little girl in a dotted dress looks back towards a woman in a black dress."}
+{"sample_id": 946, "split": "validation", "de": "Ein Mann stellt in der Nähe des Wassers den Motor eines Boots ein.", "en": "A man adjusts the engine of a boat near the water."}
+{"sample_id": 947, "split": "validation", "de": "Da wird abends ein Tennismatch in diesem Stadion ausgetragen.", "en": "There is a tennis match being played at night in this stadium."}
+{"sample_id": 948, "split": "validation", "de": "Ein Kind kommt mit dem Snowboard zum Stehen", "en": "A child snowboarder coming to a stop"}
+{"sample_id": 949, "split": "validation", "de": "Während eines Fußballspiels versuchen zwei Männer, den Ball vor ihrem jeweiligen Gegner zu erreichen.", "en": "A soccer game is played as two men attempt to reach the ball before their respected opponent."}
+{"sample_id": 950, "split": "validation", "de": "Junge Frauen und Kinder in einem Dorf, wobei eine einzelne Frau in die Kamera blickt.", "en": "Young women and children in a village, with a single woman focused on the camera."}
+{"sample_id": 951, "split": "validation", "de": "Kleines Kind in einem grünem Shirt putzt sich unter Mamas Aufsicht mit einer gelben Zahnbürste die Zähne.", "en": "Toddler in a green shirt is brushing his teeth with a yellow toothbrush, while being supervised by mom."}
+{"sample_id": 952, "split": "validation", "de": "Ein Mann in einem Rollstuhl und einem roten Jogginganzug trägt eine Fackel.", "en": "A man in a wheelchair and wearing a red jogging suit is carrying a torch."}
+{"sample_id": 953, "split": "validation", "de": "Ein Sohn und seine Eltern nehmen ein Gruppenfoto in einer Kirche auf.", "en": "A son and his parents are taking a group picture in a church."}
+{"sample_id": 954, "split": "validation", "de": "Drei Männer treten bei einem Hürdenlauf gegeneinander an.", "en": "Three men competing in a hurdle race."}
+{"sample_id": 955, "split": "validation", "de": "Zwei Männer beobachten einen anderen, während dieser am nassen Zement letzte Hand anlegt.", "en": "Two men are observing another as he puts the finishing touches on wet cement."}
+{"sample_id": 956, "split": "validation", "de": "Ein Soldat blickt durch ein Fernglas in die Berglandschaft.", "en": "A soldier is looking at binoculars into the mountainous landscape."}
+{"sample_id": 957, "split": "validation", "de": "Eine Gruppe von kleinen Jungen macht einen Wettlauf an einem verschneiten Tag.", "en": "A group of young boys race on a snowy day."}
+{"sample_id": 958, "split": "validation", "de": "Ein Mann übt Seilspringen, während ihm eine Menschenmenge dabei zusieht.", "en": "A man jumps rope while a crowd of people watch him."}
+{"sample_id": 959, "split": "validation", "de": "Ein kleiner Junge und ein Mädchen lachen miteinander, während das Mädchen ein Handzeichen macht.", "en": "A young boy and girl are laughing together as the girl holds up a hand sign."}
+{"sample_id": 960, "split": "validation", "de": "Zwei Männer aus gegnerischen Teams rennen in Richtung eines Fußballs.", "en": "Two men on opposing teams race toward a soccer ball."}
+{"sample_id": 961, "split": "validation", "de": "Ein Fahrradfahrer in einem gelben Shirt vollführt ein unglaubliches Kunststück in der Luft.", "en": "A biker wearing a yellow shirt pulls of an incredible trick in the air."}
+{"sample_id": 962, "split": "validation", "de": "Zwei Kickboxerinnen, von denen eine einen lilafarbenen Sport-BH trägt, kämpfen in einer Arena.", "en": "Two female kickboxers, one with a purple sports bra, battle it out in an arena."}
+{"sample_id": 963, "split": "validation", "de": "Zwei Männer auf schnellen Motorrädern sausen auf einer Rennstrecke um eine Kurve.", "en": "Two men on fast motorcycle speeding around a corner on a racetrack."}
+{"sample_id": 964, "split": "validation", "de": "Zwei Männer decken den Mann mit dem Basketball während eines Spiels in der Dämmerung ab.", "en": "Two men guard the man with the basketball during a game at dusk."}
+{"sample_id": 965, "split": "validation", "de": "Ein Mann mit Reitstiefeln und einem Helm reitet auf einem weißen Pferd und das Pferd springt über ein Hindernis.", "en": "A man wearing riding boots and a helmet is riding a white horse, and the horse is jumping a hurdle."}
+{"sample_id": 966, "split": "validation", "de": "Eine Gruppe von Männern in Kostümen spielt Musik.", "en": "A group of men in costume play music."}
+{"sample_id": 967, "split": "validation", "de": "Ein Mann und mehrere Frauen sehen Milchkästen voll mit Schallplatten oder Bildern durch, die zum Verkauf stehen.", "en": "Man and women look through milk crates full of records or pictures on sale."}
+{"sample_id": 968, "split": "validation", "de": "Ein Rennkatamaran wird im Wasser auf einen Rumpf gehoben.", "en": "A racing catamaran is lifted onto one hull in the water."}
+{"sample_id": 969, "split": "validation", "de": "Eine Gruppe von Marinesoldaten geht mit amerikanischen Flaggen und anderen Militärflaggen die Straße entlang.", "en": "A group of marines walking down the road with american flags and other military flags."}
+{"sample_id": 970, "split": "validation", "de": "Ein Mann hält der Kamera ein Trinkglas entgegen.", "en": "A man holding a drinking glass at the camera."}
+{"sample_id": 971, "split": "validation", "de": "Ein Mann auf einer Bühne spielt Gitarre mit Leuchten im Hintergrund.", "en": "One man on stage, playing a guitar with lights in the background."}
+{"sample_id": 972, "split": "validation", "de": "Vier kleine Kinder spielen mit leeren Behältern.", "en": "Four young kids playing with empty canisters."}
+{"sample_id": 973, "split": "validation", "de": "Eine Gruppe von Arbeitern hört den Anweisungen eines Kollegen zu.", "en": "A group of workers are listening to instruction from a colleague."}
+{"sample_id": 974, "split": "validation", "de": "Ein Shriner fährt bei einer Parade auf einem großen grünen Traktor die Straße entlang.", "en": "A shriner rides a large green tractor down the road during a parade."}
+{"sample_id": 975, "split": "validation", "de": "Drei Hunde spielen im Wasser.", "en": "Three dogs are playing in the water."}
+{"sample_id": 976, "split": "validation", "de": "Ein Mann schlägt die Trommel und ein kleiner Junge schlägt seine eigene, kleine Trommel.", "en": "A man plays a drum and a little boy hits his own, little drum."}
+{"sample_id": 977, "split": "validation", "de": "Eine Gruppe von Mädchen spielt ein Spiel zu Pferd.", "en": "A group of girls playing a game on horseback."}
+{"sample_id": 978, "split": "validation", "de": "Ein Mann sieht zu, wie eine Frau an einem Schießstand lächelnd eine Pistole abfeuert.", "en": "A man watching as a woman fires a gun with a smile at a firing range."}
+{"sample_id": 979, "split": "validation", "de": "Der führende Radfahrer strampelt um sein Leben, als konkurrierende Länder von hinten aufschließen.", "en": "The bike leader pedals for his life as competing countries gain his tail."}
+{"sample_id": 980, "split": "validation", "de": "Ein Team von Fußballspielern steht zusammengedrängt und hat eine ernsthafte Diskussion.", "en": "A team of soccer players is huddled and having a serious discussion."}
+{"sample_id": 981, "split": "validation", "de": "Eine Gruppe von Menschen in lilafarbenen T-Shirts und hellbraunen Hosen geht gemeinsam in dieselbe Richtung.", "en": "A group of people in purple shirts and tan pants all walking in the same direction."}
+{"sample_id": 982, "split": "validation", "de": "Ein Mann in einem bunten Hemd spielt auf einer Trompete.", "en": "A man in a bright shirt is playing trumpet."}
+{"sample_id": 983, "split": "validation", "de": "Der Typ mit den Jeansshorts macht im Skatepark ein paar Kunststücke auf seinem Fahrrad.", "en": "The guy with the jean shorts is at the skate park doing tricks on his bike."}
+{"sample_id": 984, "split": "validation", "de": "Mutter und Tochter in Alice-im-Wunderland-Kostümen posieren für ein Foto.", "en": "Mother and daughter wearing Alice in wonderland customs are posing for a picture."}
+{"sample_id": 985, "split": "validation", "de": "Ein kleiner Junge verwendet einen Bohrer, um ein Loch in ein Holzstück zu machen.", "en": "A little boy using a drill to make a hole in a piece of wood."}
+{"sample_id": 986, "split": "validation", "de": "Zwei Fahrradfahrer fahren auf einer unbefestigten Straße um die Wette.", "en": "Two bicyclists are racing each other on a dirt track."}
+{"sample_id": 987, "split": "validation", "de": "Dem Mädchen wird eine Frisbeescheibe zugeworfen, während das andere Mädchen darum zu bitten scheint.", "en": "A frisbee is being thrown to the girl while the other girl appears to be asking for it."}
+{"sample_id": 988, "split": "validation", "de": "Ein Kieferorthopäde arbeitet an einem Patienten, während ein Mann die Lampe hält.", "en": "An orthodontist working on a patient, while a man holds the light."}
+{"sample_id": 989, "split": "validation", "de": "Zwei Menschen essen Hamburger auf Gartenstühlen, während ein dritter eine Dose Limonade trinkt.", "en": "Two people eat hamburgers on lawn chairs while a third drinks a can of soda."}
+{"sample_id": 990, "split": "validation", "de": "Zwei Fahrradfahrer fahren an Menschen vorbei die Straße entlang und unterhalten sich dabei.", "en": "Two bicyclists ride down the street past people while talking."}
+{"sample_id": 991, "split": "validation", "de": "Auf einer Bowlingbahn hält ein Mann in einem schwarzen T-Shirt eine Bowlingkugel und blickt die Bahn hinunter.", "en": "At a bowling alley, a man in a black shirt is holding a bowling ball and looking down the lane."}
+{"sample_id": 992, "split": "validation", "de": "Zwei schwarz gekleidete Männer mit einer grünen und einer roten Fliege treten vor einer Menschenmenge auf.", "en": "Two men in black clothes with blue and red bowties are performing in front of a crowd."}
+{"sample_id": 993, "split": "validation", "de": "Zwei Männer, von denen der eine schwarz und der andere weiß ist, stehen im Freien, spielen Gitarre und singen in ein Mikrofon.", "en": "Two men, one black and one white, play their guitars and sing into microphones as they stand outdoors."}
+{"sample_id": 994, "split": "validation", "de": "Ein Kickboxer landet einen Knietreffer im Gesicht seines Gegners.", "en": "A kickboxer lands a flying knee into the face of his opponent."}
+{"sample_id": 995, "split": "validation", "de": "Drei Menschen laufen auf einer roten Bahn um die Wette.", "en": "Three people are running a race around a red track."}
+{"sample_id": 996, "split": "validation", "de": "Footballspieler haben Schwierigkeiten, bei ihren Spielzügen durch die stabile Linie zu dringen.", "en": "Football players struggle to get plays through a tough line."}
+{"sample_id": 997, "split": "validation", "de": "Mehrere Männer beten, während sie am Ende eines Tisches mit Essen stehen.", "en": "Several men are praying while standing at the end of a table of food."}
+{"sample_id": 998, "split": "validation", "de": "Zwei indische Kinder in formeller Tracht führen fröhlich einen rituellen Tanz auf.", "en": "Two Indian children in formal costume happily performing a ritual dance."}
+{"sample_id": 999, "split": "validation", "de": "Drei Kinder stehen nahe beieinander an einem hohen blauen Holzpfahl.", "en": "Three children standing near each other and next to a tall blue wooden post."}
+{"sample_id": 1000, "split": "validation", "de": "Eine Gruppe von Menschen läuft.", "en": "A group of people are running."}
+{"sample_id": 1001, "split": "validation", "de": "Zwei Frauen gehen den Strand entlang und tragen dabei Bretter und Flossen.", "en": "Two women are walking down the beach carrying boards and flippers."}
+{"sample_id": 1002, "split": "validation", "de": "Ein Junge sitzt auf einem Felsen und blickt in das Tal unter ihm.", "en": "A boy is sitting on a rock, looking at the valley below."}
+{"sample_id": 1003, "split": "validation", "de": "Eine Frau steht auf einem Bein auf einer hohen Klippe und blickt über einen Fluss.", "en": "A woman standing on a high cliff on one leg looking over a river."}
+{"sample_id": 1004, "split": "validation", "de": "Eine brünette Frau steht auf dem Gehweg und blickt die Straße hinunter.", "en": "A brunette woman is standing on the sidewalk looking down the road."}
+{"sample_id": 1005, "split": "validation", "de": "Eine Gruppe von drei Freunden unterhält sich in einem Haus.", "en": "A group of three friends are conversing inside of a home."}
+{"sample_id": 1006, "split": "validation", "de": "Zwei Chinesen stehen an einer Wandtafel.", "en": "Two chinese people are standing by a chalkboard."}
+{"sample_id": 1007, "split": "validation", "de": "Eine Person in Bluejeans und rotem Pullover biegt um die Ecke einer Ziegelmauer.", "en": "A person wearing blue jeans and a red sweater us turning the corner of a brick wall."}
+{"sample_id": 1008, "split": "validation", "de": "Bauern betreiben tagsüber ihre Landwirtschaft.", "en": "Farmers are performing their agriculture during the day."}
+{"sample_id": 1009, "split": "validation", "de": "Bei einer Art Jahrmarkt stellt ein Mann Zuckerwatte her.", "en": "At some sort of carnival, a man is making cotton candy."}
+{"sample_id": 1010, "split": "validation", "de": "Eine Gruppe von Polizisten steht vor einem Bus.", "en": "A bunch of police officers are standing outside a bus."}
+{"sample_id": 1011, "split": "validation", "de": "Eine ältere weißhaarige Frau sieht in ihre Kasse und blickt durch ihre Brillengläser hindurch.", "en": "A elderly white-haired woman is looking inside her register and looking through her glasses."}
+{"sample_id": 1012, "split": "validation", "de": "Zwei Männer stehen an Telefonzellen im Freien.", "en": "Two men are standing at telephone booths outside."}
+{"sample_id": 1013, "split": "validation", "de": "Zwei Frauen in Rot und ein Mann, der aus einer transportablen Toilette kommt.", "en": "Two women wearing red and a man coming out of a port-a-potty."}
