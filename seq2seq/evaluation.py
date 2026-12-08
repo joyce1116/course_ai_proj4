@@ -6,66 +6,101 @@ import time
 import torch
 from torch.utils.data import DataLoader
 
-from .data import DynamicCollator, TranslationDataset, load_raw_splits, restore_preprocessing, write_json
+from .data import DynamicCollator, TranslationDataset, load_raw_splits, restore_preprocessing, write_csv, write_json
 from .inference import generate_predictions
 from .metrics import BERTSCORE_MODEL, bleu, rouge_l, rouge_l_f1
 from .models import build_model
 from .runtime import (PREDICTION_FIELDS, load_checkpoint, make_logger, new_directory,
-                      seed_everything, select_device, synchronize, write_csv)
+                      seed_everything, select_device, synchronize)
 
 
-def evaluate(args):
-    evaluation_started = time.perf_counter()
+def load_selected_model(args):
     checkpoint = load_checkpoint(args.checkpoint)
     if checkpoint.get("kind", "best") != "best":
-        raise ValueError("Final evaluation requires best.pt.")
+        raise ValueError("Evaluation requires a validation-selected checkpoint.")
     selected = checkpoint.get("best", checkpoint)
     if checkpoint["epoch"] != selected.get("epoch"):
         raise ValueError("Checkpoint must be the validation-selected best model.")
     config = checkpoint["config"]
+    device = select_device(args.gpus)
+    seed_everything(config["seed"], config["deterministic"])
+    tokenizers, source_vocab, target_vocab = restore_preprocessing(checkpoint)
+    model = build_model(config, source_vocab, target_vocab)
+    model.load_state_dict(checkpoint["model_state"])
+    model.to(device=device, dtype=torch.float32).eval()
+    return checkpoint, model, device, tokenizers, source_vocab, target_vocab
+
+
+def load_split(args, split, tokenizers, source_vocab, target_vocab):
+    raw, _ = load_raw_splits(args.data_source, args.data_dir, args.cache_dir, args.dataset_revision, splits=(split,))
+    return TranslationDataset(raw[split], tokenizers, source_vocab, target_vocab)
+
+
+def _lexical_metrics(predictions):
+    values, timings = {}, {}
+    for name, metric in (("bleu1", lambda rows: bleu(rows, 1)), ("bleu2", lambda rows: bleu(rows, 2)),
+                         ("bleu4", lambda rows: bleu(rows, 4)), ("rouge_l", rouge_l)):
+        started = time.perf_counter()
+        values[name] = metric(predictions)
+        timings[name + "_time_sec"] = time.perf_counter() - started
+    return values, timings
+
+
+def evaluate(args):
+    evaluation_started = time.perf_counter()
+    checkpoint_path = args.checkpoint.expanduser().resolve()
+    original_stat = checkpoint_path.stat()
+    checkpoint, model, device, tokenizers, source_vocab, target_vocab = load_selected_model(args)
+    selected = checkpoint.get("best", checkpoint)
+    config = checkpoint["config"]
+    split = getattr(args, "split", "test")
     max_new_tokens = args.max_new_tokens if args.max_new_tokens is not None else config["max_new_tokens"]
     batch_size = args.batch_size if args.batch_size is not None else config["eval_batch_size"]
     if max_new_tokens <= 0 or batch_size <= 0:
         raise ValueError("batch_size and max_new_tokens must be positive.")
-    device = select_device(args.gpus)
-    seed_everything(config["seed"], config["deterministic"])
-    tokenizers, source_vocab, target_vocab = restore_preprocessing(checkpoint)
-    raw, _ = load_raw_splits(args.data_source, args.data_dir, args.cache_dir, args.dataset_revision, splits=("test",))
-    dataset = TranslationDataset(raw["test"], tokenizers, source_vocab, target_vocab)
+    if split == "validation" and (max_new_tokens != config["max_new_tokens"] or batch_size != config["eval_batch_size"]):
+        raise ValueError("Supplementary validation must use the checkpoint's generation settings.")
+    dataset = load_split(args, split, tokenizers, source_vocab, target_vocab)
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, drop_last=False,
                         collate_fn=DynamicCollator(source_vocab.pad, target_vocab.pad),
                         num_workers=0, pin_memory=device.type == "cuda",
                         generator=torch.Generator().manual_seed(config["seed"] + 2))
-    out = new_directory(args.output_root)
-    logger = make_logger(out)
-    logger.info("Output: %s", out)
-    model = build_model(config, source_vocab, target_vocab)
-    model.load_state_dict(checkpoint["model_state"])
-    model.to(device=device, dtype=torch.float32).eval()
     synchronize(device)
     started = time.perf_counter()
     predictions = generate_predictions(model, loader, device, target_vocab, tokenizers, max_new_tokens)
     synchronize(device)
+    generation_time = time.perf_counter() - started
+    scores, elapsed = _lexical_metrics(predictions)
+    if split == "validation":
+        summary = checkpoint_path.parent / "search_summary.csv"
+        if checkpoint_path.name == "best_overall.pt" and summary.is_file():
+            from .search import supplement_summary
+
+            current_stat = checkpoint_path.stat()
+            if (current_stat.st_mtime_ns, current_stat.st_size) != (original_stat.st_mtime_ns, original_stat.st_size):
+                raise RuntimeError("The selected checkpoint changed during validation. Run again after search has stopped.")
+            supplement_summary(summary, checkpoint, scores)
+            print(f"Updated {summary} (group {checkpoint['group_id']}, epoch {checkpoint['epoch']})")
+        print("Validation | BLEU1={bleu1:.2f} BLEU2={bleu2:.2f} BLEU4={bleu4:.2f} ROUGE-L={rouge_l:.4f}".format(**scores))
+        return scores
+
+    out = new_directory(args.output_root)
+    logger = make_logger(out)
+    logger.info("Output: %s", out)
     results = {
         "samples": len(predictions), "checkpoint_epoch": checkpoint["epoch"],
         "checkpoint_val_bleu4": selected["val_bleu4"], "checkpoint_val_loss": selected["val_loss"],
         "batch_size": batch_size, "max_new_tokens": max_new_tokens,
-        "test_generation_time_sec": time.perf_counter() - started,
+        "test_generation_time_sec": generation_time,
         "empty_predictions": sum(not p["prediction_tokens"] for p in predictions),
         "length_limited_predictions": sum(p["hit_length_limit"] for p in predictions),
         "mean_generated_length": sum(p["generated_length"] for p in predictions) / len(predictions),
         "data_statistics": dataset.statistics(source_vocab, target_vocab),
+        **scores, **elapsed,
     }
     del model, loader, checkpoint, selected
     if device.type == "cuda":
         torch.cuda.empty_cache()
-    for order in (1, 2, 4):
-        started = time.perf_counter()
-        results[f"bleu{order}"] = bleu(predictions, order)
-        results[f"bleu{order}_time_sec"] = time.perf_counter() - started
-    started = time.perf_counter()
-    results["rouge_l"] = rouge_l(predictions)
-    results["rouge_l_time_sec"] = time.perf_counter() - started
     for row in predictions:
         row["rouge_l_f1"] = rouge_l_f1(row["reference_tokens"], row["prediction_tokens"])
     fields = [*PREDICTION_FIELDS, "rouge_l_f1"]

@@ -1,6 +1,5 @@
 """Device selection, numeric records and best-model IO."""
 
-import csv
 import logging
 import os
 import random
@@ -12,15 +11,6 @@ import numpy as np
 import torch
 
 
-HISTORY_FIELDS = [
-    "epoch", "learning_rate", "train_loss", "val_loss", "val_bleu4",
-    "train_time_sec", "val_loss_time_sec", "val_generation_bleu_time_sec",
-    "cumulative_train_time_sec", "train_target_tokens", "train_tokens_per_sec",
-    "train_peak_memory_allocated_mib", "train_peak_memory_reserved_mib",
-    "grad_norm_before_clip_mean", "grad_norm_before_clip_max",
-    "best_epoch", "best_val_bleu4", "best_val_loss", "epochs_without_improvement",
-    "val_mean_generated_length", "val_empty_predictions", "val_length_limited_predictions",
-]
 PREDICTION_FIELDS = [
     "sample_id", "source", "reference", "prediction", "generated_length", "generated_steps",
     "ended_with_eos", "hit_length_limit", "reached_max_new_tokens",
@@ -108,20 +98,3 @@ def load_checkpoint(path):
     if not all(key in checkpoint for key in ("model_state", "config", "epoch")):
         raise ValueError("Invalid model checkpoint.")
     return checkpoint
-
-
-def write_csv(path, rows, fieldnames=None):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    rows = list(rows)
-    names = fieldnames or (list(rows[0]) if rows else [])
-    temporary = path.with_name(path.name + ".tmp")
-    try:
-        with temporary.open("w", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=names)
-            writer.writeheader()
-            writer.writerows({key: row.get(key, "") for key in names} for row in rows)
-        os.replace(temporary, path)
-    finally:
-        if temporary.exists():
-            temporary.unlink()

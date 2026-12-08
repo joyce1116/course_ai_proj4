@@ -1,6 +1,7 @@
-"""Plots are regenerated exclusively from a persisted history.csv."""
+"""Plot loss, BLEU and gradients from a per-epoch CSV."""
 
 import csv
+import json
 from pathlib import Path
 
 
@@ -17,6 +18,8 @@ def plot_history(csv_path, output_dir=None):
         rows = list(csv.DictReader(f))
     if not rows:
         raise ValueError(f"No epoch records in {csv_path}")
+    if not {"epoch", "train_loss", "val_loss", "val_bleu4"} <= set(rows[0]):
+        raise ValueError("Plotting requires an epoch CSV produced with --record-diagnostics or an existing RNN history.")
     epochs = [int(r["epoch"]) for r in rows]
     specs = [
         ("loss", "Cross entropy per effective target token", [("train_loss", "Train"), ("val_loss", "Validation")]),
@@ -24,6 +27,18 @@ def plot_history(csv_path, output_dir=None):
         ("gradient_norm", "Gradient norm before clipping", [("grad_norm_before_clip_mean", "Mean"),
                                                            ("grad_norm_before_clip_max", "Maximum")]),
     ]
+    if "grad_stats" in rows[0]:
+        gradients = [json.loads(r["grad_stats"]) for r in rows]
+        layer_curves = [("grad_norm_before_clip_mean", "Mean"), ("grad_norm_before_clip_max", "Maximum")]
+        for row, stats in zip(rows, gradients):
+            row.update(grad_norm_before_clip_mean=stats["global_mean"], grad_norm_before_clip_max=stats["global_max"])
+        for side in ("encoder", "decoder"):
+            for index in range(len(gradients[0][side + "_layers"])):
+                key = f"{side}_{index}"
+                layer_curves.append((key, f"{side.title()} {index + 1}"))
+                for row, stats in zip(rows, gradients):
+                    row[key] = stats[side + "_layers"][index]
+        specs[-1] = ("gradient_norm", "Gradient norm before clipping", layer_curves)
     for stem, ylabel, series in specs:
         fig, ax = plt.subplots(figsize=(7.2, 4.5))
         for key, label in series:

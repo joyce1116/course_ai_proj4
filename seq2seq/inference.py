@@ -2,7 +2,9 @@
 
 import torch
 from torch.nn import functional as F
+from torch.utils.data import DataLoader, Subset
 
+from .data import DynamicCollator
 from .metrics import TextProcessor
 
 
@@ -52,3 +54,23 @@ def generate_predictions(model, loader, device, target_vocab, tokenizers, max_ne
     if len(predictions) != len(loader.dataset):
         raise RuntimeError("Generation must retain every sample, including empty predictions.")
     return predictions
+
+
+FIXED_SAMPLE_IDS = tuple(range(8))
+
+
+@torch.inference_mode()
+def sample_trace(model, dataset, source_vocab, target_vocab, device, max_new_tokens):
+    loader = DataLoader(Subset(dataset, FIXED_SAMPLE_IDS), batch_size=8, shuffle=False,
+                        collate_fn=DynamicCollator(source_vocab.pad, target_vocab.pad),
+                        generator=torch.Generator().manual_seed(42))
+    model.eval()
+    traces = []
+    for batch in loader:
+        output = model.generate(batch["source"].to(device), batch["source_lengths"], target_vocab.bos,
+                                target_vocab.eos, target_vocab.pad, max_new_tokens, return_probabilities=True)
+        for row, ids, probs, steps in zip(batch["rows"], output.token_ids.cpu().tolist(),
+                                         output.probabilities.cpu().tolist(), output.steps.cpu().tolist()):
+            traces.append({"sample_id": row["sample_id"], "tokens": [target_vocab.itos[i] for i in ids[:steps]],
+                           "probabilities": probs[:steps]})
+    return traces

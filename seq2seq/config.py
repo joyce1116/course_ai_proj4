@@ -19,6 +19,7 @@ DEFAULTS = {
     "adam_eps": 1e-8, "weight_decay": 0.0, "teacher_forcing_ratio": 1.0,
     "max_grad_norm": 1.0, "patience": 8, "max_new_tokens": 100,
     "num_workers": 0, "fixed_sample_count": 8, "deterministic": True,
+    "nhead": 4, "dim_feedforward": 256, "activation": "relu", "norm_first": False, "bias": True,
 }
 
 HYPERPARAMETER_KEYS = (
@@ -26,6 +27,7 @@ HYPERPARAMETER_KEYS = (
     "batch_size", "eval_batch_size", "epochs", "learning_rate", "adam_beta1", "adam_beta2",
     "adam_eps", "weight_decay", "teacher_forcing_ratio", "max_grad_norm", "patience",
     "max_new_tokens", "num_workers", "fixed_sample_count", "deterministic",
+    "nhead", "dim_feedforward", "activation", "norm_first", "bias",
 )
 
 
@@ -50,9 +52,10 @@ def configure_environment(args):
         os.environ["TRANSFORMERS_OFFLINE"] = "1"
 
 
-def parse_train_args(argv=None):
+def parse_train_args(argv=None, *, search=False):
     pre = argparse.ArgumentParser(add_help=False)
     pre.add_argument("--config", type=Path)
+    pre.add_argument("--model", choices=["rnn", "transformer"])
     known, _ = pre.parse_known_args(argv)
     defaults = dict(DEFAULTS)
     if known.config:
@@ -61,23 +64,51 @@ def parse_train_args(argv=None):
         if unknown:
             raise ValueError(f"Unknown config keys: {sorted(unknown)}")
         defaults.update(extra)
-    parser = argparse.ArgumentParser(description="Train LSTM Seq2Seq; never evaluates test.", parents=[pre])
+    if known.model:
+        defaults["model"] = known.model
+    if defaults["model"] == "transformer":
+        if not known.config or "learning_rate" not in extra:
+            defaults["learning_rate"] = 5e-4
+        if not known.config or "output_root" not in extra:
+            defaults["output_root"] = "outputs/transformer"
+    description = "Run one grid-search group using validation." if search else "Train an RNN or Transformer Seq2Seq."
+    parser = argparse.ArgumentParser(description=description, parents=[pre])
     for key, value in DEFAULTS.items():
+        if key == "model":
+            continue
         flag = "--" + key.replace("_", "-")
         if isinstance(value, bool):
             parser.add_argument(flag, action=argparse.BooleanOptionalAction)
         else:
             parser.add_argument(flag, type=type(value))
     parser.set_defaults(**defaults)
-    parser.add_argument("--plot", action="store_true", help="Draw loss, BLEU and gradient curves after training.")
+    if search:
+        parser.add_argument("--group-id", type=int, required=True)
+        parser.add_argument("--search-dir", type=Path)
+        parser.add_argument("--compact-search", action="store_true")
+    else:
+        parser.add_argument("--group-id", type=int, default=1)
+        parser.add_argument("--record-diagnostics", action="store_true")
+        parser.add_argument("--plot", action="store_true", help="Draw loss, BLEU and gradient curves after training.")
     args = parser.parse_args(argv)
     validate_config(vars(args))
+    if args.group_id < 1:
+        parser.error("--group-id must be positive.")
+    if search and args.search_dir is None:
+        args.search_dir = Path("outputs") / f"{args.model}_search"
     return args
 
 
 def validate_config(c):
-    if c["model"] != "rnn":
-        raise ValueError("Only rnn is implemented in this delivery.")
+    if c["model"] not in ("rnn", "transformer"):
+        raise ValueError("model must be rnn or transformer.")
+    if c["model"] == "transformer":
+        if c["teacher_forcing_ratio"] != 1.0:
+            raise ValueError("Transformer requires teacher_forcing_ratio=1.0.")
+        if any(type(c[key]) is not int or c[key] <= 0 for key in ("embedding_dim", "nhead", "dim_feedforward")):
+            raise ValueError("Invalid Transformer attention/FFN dimensions.")
+        if c["embedding_dim"] % c["nhead"] or c["activation"] not in ("relu", "gelu"):
+            raise ValueError("Transformer requires embedding_dim divisible by nhead and activation relu or gelu.")
     if c["data_source"] not in ("local", "hf"):
         raise ValueError("data_source must be local or hf.")
     for key in ("min_freq", "embedding_dim", "hidden_size", "num_layers", "batch_size",
@@ -99,8 +130,8 @@ def validate_config(c):
         raise ValueError("Invalid Adam settings.")
 
 
-def evaluation_parser():
-    p = argparse.ArgumentParser(description="Evaluate one selected checkpoint on the full test split.")
+def checkpoint_parser(description):
+    p = argparse.ArgumentParser(description=description)
     p.add_argument("--checkpoint", type=Path, required=True)
     p.add_argument("--data-source", choices=["local", "hf"], default="local")
     p.add_argument("--data-dir", default="data/multi30k")
@@ -108,6 +139,12 @@ def evaluation_parser():
     p.add_argument("--cache-dir", default=".cache/huggingface")
     p.add_argument("--offline", action="store_true")
     p.add_argument("--gpus", default="0")
+    return p
+
+
+def evaluation_parser():
+    p = checkpoint_parser("Evaluate a selected checkpoint on the full validation or test split.")
+    p.add_argument("--split", choices=["validation", "test"], default="test")
     p.add_argument("--batch-size", type=int, default=None, help="Default: checkpoint eval_batch_size.")
     p.add_argument("--max-new-tokens", type=int, default=None, help="Default: checkpoint setting.")
     p.add_argument("--output-root", default="evaluations")

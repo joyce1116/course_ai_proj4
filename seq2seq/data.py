@@ -39,6 +39,20 @@ def write_jsonl(path, rows):
             f.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
 
 
+def write_csv(path, rows, fields):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    try:
+        with temporary.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(rows)
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def _read_local_file(path):
     suffix = path.suffix.lower()
     if suffix == ".jsonl":

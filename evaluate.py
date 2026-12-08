@@ -1,4 +1,4 @@
-"""Independent final test evaluation; BERTScore is never imported by training."""
+"""Validation supplementation and final test evaluation."""
 
 from seq2seq.config import configure_environment, evaluation_parser
 
