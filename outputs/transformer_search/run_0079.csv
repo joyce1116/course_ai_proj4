@@ -1,0 +1,2 @@
+group_id,learning_rate,dropout,batch_size,weight_decay,best_epoch,best_val_bleu4,best_val_loss,run_status,error_message
+79,0.001,0.1,128,1e-05,30,29.713184083154392,2.269158394515019,early_stopped,
