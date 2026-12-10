@@ -85,7 +85,9 @@ def parse_train_args(argv=None, *, search=False):
     if search:
         parser.add_argument("--group-id", type=int, required=True)
         parser.add_argument("--search-dir", type=Path)
-        parser.add_argument("--compact-search", action="store_true")
+        record_mode = parser.add_mutually_exclusive_group()
+        record_mode.add_argument("--compact-search", action="store_true")
+        record_mode.add_argument("--record-epochs", action="store_true", help="Save all epoch statistics in each trial CSV.")
     else:
         parser.add_argument("--group-id", type=int, default=1)
         parser.add_argument("--record-diagnostics", action="store_true")

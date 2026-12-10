@@ -19,14 +19,14 @@ SUPPLEMENT_FIELDS = ["val_bleu1", "val_bleu2", "val_rouge_l"]
 COMPACT_FIELDS = [*CONFIG_FIELDS, *BEST_FIELDS, *STATUS_FIELDS]
 PROCESS_FIELDS = ["epoch", "train_loss", "val_loss", "val_bleu4", "train_time_sec", "val_time_sec", "grad_stats", "sample_trace"]
 SUMMARY_FIELDS = [*CONFIG_FIELDS, *BEST_FIELDS, "total_train_time_sec", *STATUS_FIELDS, *SUPPLEMENT_FIELDS]
-RNN_EPOCH_FIELDS = [
+EPOCH_FIELDS = [
     *CONFIG_FIELDS, "seed", "parameter_count", "epoch", "train_loss", "val_loss", "val_bleu4", *BEST_FIELDS,
     "train_time_sec", "cumulative_train_time_sec", "val_loss_time_sec", "val_generation_bleu_time_sec",
     "validation_time_sec", "cumulative_validation_time_sec", "run_wall_time_sec", "train_peak_memory_allocated_mib",
     "train_peak_memory_reserved_mib", "train_tokens_per_sec", "grad_norm_before_clip_mean", "grad_norm_before_clip_max",
     "epoch_completed", "is_best_epoch", "run_status", "early_stopped", "error_message",
 ]
-RNN_SUMMARY_FIELDS = [
+EPOCH_SUMMARY_FIELDS = [
     *CONFIG_FIELDS, "seed", "parameter_count", *BEST_FIELDS, "epochs_completed", "total_train_time_sec",
     "total_validation_time_sec", "run_wall_time_sec", "train_peak_memory_allocated_mib",
     "train_peak_memory_reserved_mib", "run_status", "early_stopped", "error_message",
@@ -72,7 +72,7 @@ def supplement_summary(path, checkpoint, scores):
     write_csv(path, rows, list(dict.fromkeys([*fields, *SUPPLEMENT_FIELDS])))
 
 
-def _run(args, *, diagnostics=False, legacy_rnn=False):
+def _run(args, *, diagnostics=False, record_epochs=False):
     started = time.perf_counter()
     directory = Path(args.search_dir).expanduser().resolve()
     directory.mkdir(parents=True, exist_ok=True)
@@ -106,12 +106,12 @@ def _run(args, *, diagnostics=False, legacy_rnn=False):
     count = None
     code = 0
     fields = list(dict.fromkeys([*(list(summary[0]) if summary else []),
-                                *(RNN_SUMMARY_FIELDS if legacy_rnn else SUMMARY_FIELDS)]))
+                                *(EPOCH_SUMMARY_FIELDS if record_epochs else SUMMARY_FIELDS)]))
 
     def summary_row():
         row = {**identity, **_best_columns(reported_best), "total_train_time_sec": train_time,
                "run_status": status, "error_message": error}
-        if legacy_rnn:
+        if record_epochs:
             row.update(seed=config["seed"], parameter_count=count, epochs_completed=len(history),
                        total_validation_time_sec=val_time, run_wall_time_sec=time.perf_counter() - started,
                        early_stopped=int(status == "early_stopped"),
@@ -132,12 +132,12 @@ def _run(args, *, diagnostics=False, legacy_rnn=False):
                 rows.append({**row, **{key: json.dumps(row[key], ensure_ascii=False, allow_nan=False)
                                        for key in ("grad_stats", "sample_trace")}})
             write_csv(run_path, rows, PROCESS_FIELDS)
-        elif legacy_rnn:
+        elif record_epochs:
             rows = [{**identity, **row, "seed": config["seed"], "parameter_count": count,
                      "run_status": status, "early_stopped": int(status == "early_stopped"), "error_message": error,
                      "is_best_epoch": int(reported_best is not None and row["epoch"] == reported_best["epoch"])}
                     for row in history]
-            write_csv(run_path, rows or [summary_row()], RNN_EPOCH_FIELDS)
+            write_csv(run_path, rows or [summary_row()], EPOCH_FIELDS)
         else:
             write_csv(run_path, [summary_row()], COMPACT_FIELDS)
 
@@ -168,11 +168,11 @@ def _run(args, *, diagnostics=False, legacy_rnn=False):
         count = counts["total_trainable"]
         if not summary:
             print(f"Trainable parameters: {count:,}", flush=True)
-        if legacy_rnn and any(row.get("parameter_count") and int(row["parameter_count"]) != count for row in summary):
-            raise ValueError("The existing RNN search has a different parameter count.")
+        if record_epochs and any(row.get("parameter_count") and int(row["parameter_count"]) != count for row in summary):
+            raise ValueError("The existing search has a different parameter count.")
         for result in fit_epochs(model, optimizer, loaders, datasets, tokenizers, source_vocab, target_vocab,
-                                  device, config, record_diagnostics=diagnostics or legacy_rnn,
-                                  record_costs=legacy_rnn, record_trace=diagnostics):
+                                  device, config, record_diagnostics=diagnostics or record_epochs,
+                                  record_costs=record_epochs, record_trace=diagnostics):
             train_time += result["train_time_sec"]
             val_time += result["val_time_sec"]
             candidate = result["best"]
@@ -182,7 +182,7 @@ def _run(args, *, diagnostics=False, legacy_rnn=False):
                 global_best = dict(candidate)
             if is_better(candidate["val_bleu4"], candidate["val_loss"], reported_best):
                 reported_best = dict(candidate)
-            if legacy_rnn:
+            if record_epochs:
                 history.append({**result, **_best_columns(candidate), "cumulative_train_time_sec": train_time,
                                 "validation_time_sec": result["val_time_sec"], "cumulative_validation_time_sec": val_time,
                                 "run_wall_time_sec": time.perf_counter() - started, "epoch_completed": 1,
@@ -190,7 +190,7 @@ def _run(args, *, diagnostics=False, legacy_rnn=False):
                                 "grad_norm_before_clip_max": result["grad_stats"]["global_max"]})
             elif diagnostics:
                 history.append(result)
-            if diagnostics or legacy_rnn:
+            if diagnostics or record_epochs:
                 save_trial()
                 print(f"Group {args.group_id:04d} | epoch {result['epoch']:02d} | BLEU4={result['val_bleu4']:.2f}", flush=True)
             status = "early_stopped" if result["early_stopped"] else "completed"
@@ -215,7 +215,8 @@ def run_compact_trial(args, *, record_diagnostics=False):
 
 def run_trial(args):
     try:
-        return _run(args, legacy_rnn=args.model == "rnn" and not args.compact_search)
+        record_epochs = args.record_epochs or (args.model == "rnn" and not args.compact_search)
+        return _run(args, record_epochs=record_epochs)
     except (OSError, ValueError) as exc:
         print(f"Search setup: {exc}", flush=True)
         return 2
