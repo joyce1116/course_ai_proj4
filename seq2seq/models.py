@@ -52,6 +52,16 @@ class Seq2Seq(nn.Module):
 
 
 def build_model(config, source_vocab, target_vocab):
+    if config["model"] in ("rnn_attention", "rnn_coverage"):
+        from .rnn_attention import AttentionLSTMSeq2Seq
+
+        return AttentionLSTMSeq2Seq(
+            len(source_vocab), len(target_vocab), source_vocab.pad, target_vocab.pad,
+            embedding_dim=config["embedding_dim"], hidden_size=config["hidden_size"],
+            num_layers=config["num_layers"], dropout=config["dropout"],
+            attention_dim=config.get("attention_dim", 128), use_coverage=config["model"] == "rnn_coverage",
+            target_eos=target_vocab.eos,
+        )
     if config["model"] == "transformer":
         from .transformer import TransformerSeq2Seq
 
@@ -72,8 +82,11 @@ def build_model(config, source_vocab, target_vocab):
 
 
 def parameter_counts(model):
+    names = ["source_embedding", "target_embedding", "encoder", "decoder", "output_layer"]
+    names += [name for name in ("attention", "fusion", "coverage_projection")
+              if getattr(model, name, None) is not None]
     groups = {name: sum(p.numel() for p in getattr(model, name).parameters() if p.requires_grad)
-              for name in ("source_embedding", "target_embedding", "encoder", "decoder", "output_layer")}
+              for name in names}
     total = sum(p.numel() for p in model.parameters() if p.requires_grad)
     if sum(groups.values()) != total:
         raise RuntimeError("Parameter groups must partition every trainable parameter.")

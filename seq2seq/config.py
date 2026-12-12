@@ -20,6 +20,7 @@ DEFAULTS = {
     "max_grad_norm": 1.0, "patience": 8, "max_new_tokens": 100,
     "num_workers": 0, "fixed_sample_count": 8, "deterministic": True,
     "nhead": 4, "dim_feedforward": 256, "activation": "relu", "norm_first": False, "bias": True,
+    "attention_dim": 128,
 }
 
 HYPERPARAMETER_KEYS = (
@@ -28,6 +29,7 @@ HYPERPARAMETER_KEYS = (
     "adam_eps", "weight_decay", "teacher_forcing_ratio", "max_grad_norm", "patience",
     "max_new_tokens", "num_workers", "fixed_sample_count", "deterministic",
     "nhead", "dim_feedforward", "activation", "norm_first", "bias",
+    "attention_dim",
 )
 
 
@@ -55,7 +57,7 @@ def configure_environment(args):
 def parse_train_args(argv=None, *, search=False):
     pre = argparse.ArgumentParser(add_help=False)
     pre.add_argument("--config", type=Path)
-    pre.add_argument("--model", choices=["rnn", "transformer"])
+    pre.add_argument("--model", choices=["rnn", "transformer", "rnn_attention", "rnn_coverage"])
     known, _ = pre.parse_known_args(argv)
     defaults = dict(DEFAULTS)
     if known.config:
@@ -88,6 +90,7 @@ def parse_train_args(argv=None, *, search=False):
         record_mode = parser.add_mutually_exclusive_group()
         record_mode.add_argument("--compact-search", action="store_true")
         record_mode.add_argument("--record-epochs", action="store_true", help="Save all epoch statistics in each trial CSV.")
+        record_mode.add_argument("--lean-search", action="store_true", help="Basic epoch CSVs and one global checkpoint.")
     else:
         parser.add_argument("--group-id", type=int, default=1)
         parser.add_argument("--record-diagnostics", action="store_true")
@@ -102,8 +105,13 @@ def parse_train_args(argv=None, *, search=False):
 
 
 def validate_config(c):
-    if c["model"] not in ("rnn", "transformer"):
-        raise ValueError("model must be rnn or transformer.")
+    if c["model"] not in ("rnn", "transformer", "rnn_attention", "rnn_coverage"):
+        raise ValueError("Unknown Seq2Seq model.")
+    if c["model"] in ("rnn_attention", "rnn_coverage"):
+        if c["teacher_forcing_ratio"] != 1.0:
+            raise ValueError("Attention/Coverage LSTM requires teacher_forcing_ratio=1.0.")
+        if type(c.get("attention_dim", 128)) is not int or c.get("attention_dim", 128) <= 0:
+            raise ValueError("attention_dim must be a positive integer.")
     if c["model"] == "transformer":
         if c["teacher_forcing_ratio"] != 1.0:
             raise ValueError("Transformer requires teacher_forcing_ratio=1.0.")
