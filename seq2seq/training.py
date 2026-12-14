@@ -158,7 +158,7 @@ def fit_epochs(model, optimizer, loaders, datasets, tokenizers, source_vocab, ta
 def model_payload(model, config, source_vocab, target_vocab, tokenizers, group_id, best, counts):
     return {"group_id": group_id, "epoch": best["epoch"], "best_epoch": best["epoch"],
             "val_bleu4": best["val_bleu4"], "val_loss": best["val_loss"],
-            "config": {key: config[key] for key in HYPERPARAMETER_KEYS}, "parameter_counts": counts,
+            "config": {key: config.get(key, DEFAULTS[key]) for key in HYPERPARAMETER_KEYS}, "parameter_counts": counts,
             "model_state": model.state_dict(), "source_vocab": source_vocab.saved,
             "target_vocab": target_vocab.saved, "tokenizers": tokenizers.state()}
 

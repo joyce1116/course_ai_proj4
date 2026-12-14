@@ -33,10 +33,12 @@ class SinusoidalPosition(nn.Module):
 class TransformerSeq2Seq(Seq2Seq):
     def __init__(self, source_size, target_size, source_pad, target_pad, embedding_dim=256,
                  num_layers=2, dropout=0.2, nhead=4, dim_feedforward=256,
-                 activation="relu", norm_first=False, bias=True):
+                 activation="relu", norm_first=False, bias=True, encoder_variant="standard",
+                 local_dim=128, local_num_heads=4, local_kernel_sizes="3,5", relative_max_distance=16):
         super().__init__()
         self.source_pad, self.target_pad = source_pad, target_pad
         self.dimension = embedding_dim
+        self.encoder_variant = encoder_variant
         self.source_embedding = nn.Embedding(source_size, embedding_dim, padding_idx=source_pad)
         self.target_embedding = nn.Embedding(target_size, embedding_dim, padding_idx=target_pad)
         self.position = SinusoidalPosition(embedding_dim, dropout)
@@ -45,6 +47,21 @@ class TransformerSeq2Seq(Seq2Seq):
             dim_feedforward=dim_feedforward, dropout=dropout, activation=activation,
             batch_first=True, norm_first=norm_first, bias=bias)
         self.output_layer = nn.Linear(embedding_dim, target_size, bias=bias)
+        if encoder_variant not in ("standard", "local", "relative", "local_relative"):
+            raise ValueError("Unknown encoder_variant.")
+        if encoder_variant != "standard":
+            from ..config import normalize_kernel_sizes
+            from .encoder import EnhancedEncoder
+
+            if norm_first or not bias or local_dim <= 0 or local_num_heads <= 0 or local_dim % local_num_heads:
+                raise ValueError("Enhanced encoders require Post-LN, bias and valid local dimensions.")
+            if relative_max_distance <= 0:
+                raise ValueError("relative_max_distance must be positive.")
+            # Baseline initialization has finished. New modules restore CPU RNG
+            # on exit, leaving both the shared backbone and dropout RNG intact.
+            self.transformer.encoder = EnhancedEncoder(
+                self.transformer.encoder, encoder_variant, embedding_dim, nhead, local_dim,
+                local_num_heads, normalize_kernel_sizes(local_kernel_sizes), relative_max_distance)
 
     @property
     def encoder(self):
@@ -63,13 +80,22 @@ class TransformerSeq2Seq(Seq2Seq):
         return torch.ones(length, length, dtype=torch.bool, device=device).triu(1)
 
     def embed_source(self, source):
-        return self.position(self.source_embedding(source) * math.sqrt(self.dimension))
+        value = self.source_embedding(source) * math.sqrt(self.dimension)
+        if "relative" in self.encoder_variant:
+            return self.position.dropout(value)
+        return self.position(value)
 
     def embed_target(self, target):
         return self.position(self.target_embedding(target) * math.sqrt(self.dimension))
 
-    def encode(self, source, source_lengths):
+    def encode(self, source, source_lengths, *, disable_local=False, disabled_scales=()):
         padding = self.source_mask(source, source_lengths)
+        if self.encoder_variant != "standard":
+            memory = self.encoder(self.embed_source(source), src_key_padding_mask=padding,
+                                  disable_local=disable_local, disabled_scales=disabled_scales)
+            return memory, padding
+        if disable_local or disabled_scales:
+            raise ValueError("The standard encoder has no local branch to disable.")
         return self.encoder(self.embed_source(source), src_key_padding_mask=padding), padding
 
     def decode_prefix(self, prefix, memory, source_padding):
@@ -93,12 +119,18 @@ class TransformerSeq2Seq(Seq2Seq):
         return self.output_layer(value[:, -1]), state
 
     @torch.inference_mode()
-    def attention_encode(self, source, source_lengths):
+    def attention_encode(self, source, source_lengths, *, return_details=False,
+                         disable_local=False, disabled_scales=()):
         """Diagnostic path only; explicit per-head weights using the trained layers."""
         if self.training:
             raise ValueError("Attention extraction requires eval().")
         padding = self.source_mask(source, source_lengths)
         value = self.embed_source(source)
+        if self.encoder_variant != "standard":
+            memory, details = self.encoder(value, src_key_padding_mask=padding, return_details=True,
+                                           disable_local=disable_local, disabled_scales=disabled_scales)
+            result = (memory, padding, [layer["attention"] for layer in details])
+            return (*result, details) if return_details else result
         weights = []
         for layer in self.encoder.layers:
             query = layer.norm1(value) if layer.norm_first else value
@@ -114,7 +146,11 @@ class TransformerSeq2Seq(Seq2Seq):
             weights.append(heads)
         if self.encoder.norm is not None:
             value = self.encoder.norm(value)
-        return value, padding, weights
+        # Standard may use native nested-tensor PAD handling. Preserve that
+        # actual memory rather than exposing the manual path's PAD convention.
+        value = self.encoder(self.embed_source(source), src_key_padding_mask=padding)
+        result = (value, padding, weights)
+        return (*result, []) if return_details else result
 
     @torch.inference_mode()
     def attention_decode(self, prefix, memory, source_padding):
@@ -148,7 +184,7 @@ class TransformerSeq2Seq(Seq2Seq):
 
 
 @torch.inference_mode()
-def generation_attention(model, source_ids, source_vocab, target_vocab, max_new_tokens=100):
+def generation_attention(model, source_ids, source_vocab, target_vocab, max_new_tokens=100, *, include_interventions=False):
     """One source including BOS/EOS; CPU tensors retain [head, query, key].
 
     Each diagnostic step uses the generated prefix. Decoder maps retain the
@@ -167,16 +203,53 @@ def generation_attention(model, source_ids, source_vocab, target_vocab, max_new_
     steps = generated.steps[0].item()
     tokens = generated.token_ids[0, :steps].tolist()
     probabilities = generated.probabilities[0, :steps].tolist()
-    memory, padding, encoder = model.attention_encode(source, lengths)
+    memory, padding, encoder, details = model.attention_encode(source, lengths, return_details=True)
     valid = ~padding[0]
+    interventions = {}
+    if include_interventions:
+        if "local" not in model.encoder_variant:
+            raise ValueError("Local branch interventions require local or local_relative.")
+        interventions["local_off"] = model.encode(source, lengths, disable_local=True)
+        for scale in model.encoder.layers[0].local.kernels:
+            interventions[f"kernel_{scale}_off"] = model.encode(source, lengths, disabled_scales=(scale,))
     prefix = torch.tensor([[target_vocab.bos]], dtype=torch.long, device=device)
     trace = []
     for token, probability in zip(tokens, probabilities):
         _, self_maps, cross_maps = model.attention_decode(prefix, memory, padding)
-        trace.append({"prefix_tokens": [target_vocab.itos[i] for i in prefix[0].tolist()],
-                      "token": target_vocab.itos[token], "probability": probability,
-                      "decoder_self": [heads[0, :, -1:, :].cpu().clone() for heads in self_maps],
-                      "decoder_cross": [heads[0, :, -1:, :][..., valid].cpu() for heads in cross_maps]})
+        row = {"prefix_tokens": [target_vocab.itos[i] for i in prefix[0].tolist()],
+               "token": target_vocab.itos[token], "probability": probability,
+               "decoder_self": [heads[0, :, -1:, :].cpu().clone() for heads in self_maps],
+               "decoder_cross": [heads[0, :, -1:, :][..., valid].cpu() for heads in cross_maps]}
+        if interventions:
+            # Every candidate is the full model's chosen token. Neither a
+            # reference nor an intervention's own greedy history is fed back.
+            full = model.output_layer(model.decode_prefix(prefix, memory, padding)[:, -1]).log_softmax(-1)[0, token].item()
+            row["log_probability"] = full
+            row["interventions"] = {}
+            for name, (other_memory, other_padding) in interventions.items():
+                logp = model.output_layer(model.decode_prefix(prefix, other_memory, other_padding)[:, -1]).log_softmax(-1)[0, token].item()
+                row["interventions"][name] = {"log_probability": logp, "delta_log_probability": logp - full}
+        trace.append(row)
         prefix = torch.cat((prefix, torch.tensor([[token]], device=device)), dim=1)
-    return {"source_tokens": [source_vocab.itos[i] for i in source[0, valid].tolist()],
-            "encoder_self": [heads[0][:, valid, :][..., valid].cpu() for heads in encoder], "steps": trace}
+    result = {"source_tokens": [source_vocab.itos[i] for i in source[0, valid].tolist()],
+              "encoder_self": [heads[0][:, valid, :][..., valid].cpu() for heads in encoder], "steps": trace}
+    if details:
+        result["encoder_variant"] = model.encoder_variant
+        result["encoder_details"] = []
+        for layer in details:
+            exported = {"attention": layer["attention"][0][:, valid, :][..., valid].cpu(),
+                        "global_output": layer["global_output"][0, valid].cpu()}
+            if "S_cc" in layer:
+                for key in ("S_cc", "S_cp", "S_pc"):
+                    exported[key] = layer[key][0][:, valid, :][..., valid].cpu()
+                for key in ("signed_distances", "clipped_distances"):
+                    exported[key] = layer[key][valid][:, valid].cpu()
+            if "local" in layer:
+                local = layer["local"]
+                exported["local"] = {
+                    "kernel_weights": {key: value[0][:, valid, :].cpu() for key, value in local["kernel_weights"].items()},
+                    "scale_outputs": {key: value[0, valid].cpu() for key, value in local["scale_outputs"].items()},
+                    "output": local["output"][0, valid].cpu(),
+                }
+            result["encoder_details"].append(exported)
+    return result

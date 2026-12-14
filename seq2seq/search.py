@@ -7,7 +7,7 @@ import signal
 import time
 from pathlib import Path
 
-from .config import DEFAULTS, HYPERPARAMETER_KEYS, configure_environment, parse_train_args
+from .config import DEFAULTS, ENCODER_DEFAULTS, HYPERPARAMETER_KEYS, configure_environment, encoder_settings, parse_train_args
 from .data import write_csv
 
 
@@ -33,25 +33,38 @@ EPOCH_SUMMARY_FIELDS = [
 ]
 COMPLETE = {"completed", "early_stopped"}
 LEAN_FIXED = [key for key in HYPERPARAMETER_KEYS if key not in SEARCH_VALUES
-              and key not in ("nhead", "dim_feedforward", "activation", "norm_first", "bias")]
+              and key not in ("nhead", "dim_feedforward", "activation", "norm_first", "bias")
+              and key not in ENCODER_DEFAULTS]
 LEAN_FIXED += ["data_source", "data_dir", "dataset_revision"]
 LEAN_FIELDS = ["epoch", "train_loss", "val_loss", "val_bleu4", "train_time_sec", "val_time_sec", *STATUS_FIELDS]
 LEAN_SUMMARY_FIELDS = [*CONFIG_FIELDS, "parameter_count", *BEST_FIELDS, "epochs_completed",
                        "total_train_time_sec", "total_validation_time_sec", *STATUS_FIELDS, *LEAN_FIXED]
 
 
+def _fixed_settings(config):
+    return {**{key: config[key] for key in LEAN_FIXED}, **encoder_settings(config)}
+
+
+def _lean_summary_fields(config):
+    settings = encoder_settings(config)
+    extra = list(settings) if settings.get("encoder_variant", "standard") != "standard" else []
+    return [*LEAN_SUMMARY_FIELDS, *extra]
+
+
 def _matches_settings(row, config):
-    for key in LEAN_FIXED:
-        if key not in row or row[key] in (None, ""):
+    for key, value in _fixed_settings(config).items():
+        stored = row.get(key)
+        if key == "encoder_variant" and stored in (None, ""):
+            stored = "standard"
+        if stored in (None, ""):
             return False
-        value = config[key]
         if isinstance(value, bool):
-            if str(row[key]).lower() != str(value).lower():
+            if str(stored).lower() != str(value).lower():
                 return False
         elif isinstance(value, (int, float)):
-            if float(row[key]) != value:
+            if float(stored) != value:
                 return False
-        elif str(row[key]) != str(value):
+        elif str(stored) != str(value):
             return False
     return True
 
@@ -96,7 +109,7 @@ def _recover_lean_commit(directory, checkpoint, summary):
     for row in trial:
         row.update(run_status=committed["run_status"], error_message="")
     rows = [row for row in summary if int(row["group_id"]) != group] + [committed]
-    fields = list(dict.fromkeys([*(list(summary[0]) if summary else []), *LEAN_SUMMARY_FIELDS]))
+    fields = list(dict.fromkeys([*(list(summary[0]) if summary else []), *_lean_summary_fields(checkpoint["config"])]))
     write_csv(path, trial, LEAN_FIELDS)
     write_csv(directory / "search_summary.csv", sorted(rows, key=_rank), fields)
     return rows
@@ -112,7 +125,15 @@ def read_rows(path):
 def _rank(row):
     bleu4 = float(row["best_val_bleu4"]) if row.get("best_val_bleu4") not in ("", None) else -math.inf
     loss = float(row["best_val_loss"]) if row.get("best_val_loss") not in ("", None) else math.inf
-    return -bleu4, loss, int(row["group_id"])
+    enhanced = row.get("encoder_variant", "standard") in ("local", "relative", "local_relative")
+    epoch = int(row["best_epoch"]) if enhanced and row.get("best_epoch") not in ("", None) else 0
+    return -bleu4, loss, epoch, int(row["group_id"])
+
+
+def _earlier_equal_candidate(candidate, best, config):
+    return (config["model"] == "transformer" and config.get("encoder_variant", "standard") != "standard"
+            and best is not None and candidate["val_bleu4"] == best["val_bleu4"]
+            and candidate["val_loss"] == best["val_loss"] and candidate["epoch"] < best["epoch"])
 
 
 def _best_columns(best):
@@ -160,9 +181,23 @@ def _run(args, *, diagnostics=False, record_epochs=False, lean=False):
 
             lean_checkpoint = load_checkpoint(model_path)
             saved = {**DEFAULTS, **lean_checkpoint["config"]}
-            if any(saved[key] != config[key] for key in LEAN_FIXED if key in HYPERPARAMETER_KEYS):
+            expected = _fixed_settings(config)
+            actual = _fixed_settings({**config, **saved})
+            if any(actual[key] != value for key, value in expected.items() if key in HYPERPARAMETER_KEYS):
                 raise ValueError("The global checkpoint belongs to different fixed settings.")
             summary = _recover_lean_commit(directory, lean_checkpoint, summary)
+    elif model_path.is_file():
+        # Validate before the completed-group shortcut, including callers that
+        # use the older compact/diagnostic formats rather than lean-search.
+        from .runtime import load_checkpoint
+
+        lean_checkpoint = load_checkpoint(model_path)
+        saved = lean_checkpoint["config"]
+        if encoder_settings(saved) != encoder_settings(config):
+            raise ValueError("Encoder structure differs from the existing search.")
+        if any(key not in SEARCH_VALUES and key not in ENCODER_DEFAULTS and key in saved
+               and saved[key] != config[key] for key in HYPERPARAMETER_KEYS):
+            raise ValueError("Fixed settings differ from the existing search.")
     previous = next((row for row in summary if int(row["group_id"]) == args.group_id), {})
     old_trial = read_rows(run_path)
     if lean and old_trial and (set(old_trial[0]) != set(LEAN_FIELDS) or not previous):
@@ -197,13 +232,13 @@ def _run(args, *, diagnostics=False, record_epochs=False, lean=False):
     count = None
     code = 0
     fields = list(dict.fromkeys([*(list(summary[0]) if summary else []),
-                                *(LEAN_SUMMARY_FIELDS if lean else EPOCH_SUMMARY_FIELDS if record_epochs else SUMMARY_FIELDS)]))
+                                *(_lean_summary_fields(config) if lean else EPOCH_SUMMARY_FIELDS if record_epochs else SUMMARY_FIELDS)]))
 
     def summary_row():
         row = {**identity, **_best_columns(reported_best), "total_train_time_sec": train_time,
                "run_status": status, "error_message": error}
         if lean:
-            row.update({key: config[key] for key in LEAN_FIXED})
+            row.update(_fixed_settings(config))
             row.update(parameter_count=count, epochs_completed=len(history), total_validation_time_sec=val_time)
         if record_epochs:
             row.update(seed=config["seed"], parameter_count=count, epochs_completed=len(history),
@@ -251,9 +286,12 @@ def _run(args, *, diagnostics=False, record_epochs=False, lean=False):
             checkpoint = lean_checkpoint if lean_checkpoint is not None else load_checkpoint(model_path)
             saved_config = checkpoint["config"]
             for key in HYPERPARAMETER_KEYS:
-                if key not in SEARCH_VALUES and key in saved_config and saved_config[key] != config[key]:
+                if key not in SEARCH_VALUES and key not in ENCODER_DEFAULTS and key in saved_config and saved_config[key] != config[key]:
                     print(f"Fixed setting {key} differs from the existing search. Use a separate output directory.", flush=True)
                     return 2
+            if encoder_settings(saved_config) != encoder_settings(config):
+                print("Encoder structure differs from the existing search. Use a separate output directory.", flush=True)
+                return 2
             global_best = {key: checkpoint[key] for key in ("epoch", "val_bleu4", "val_loss")}
             if not lean and checkpoint.get("group_id") == args.group_id:
                 # An interrupted attempt may already own the global checkpoint.
@@ -275,7 +313,8 @@ def _run(args, *, diagnostics=False, record_epochs=False, lean=False):
             train_time += result["train_time_sec"]
             val_time += result["val_time_sec"]
             candidate = result["best"]
-            if result["improved"] and is_better(candidate["val_bleu4"], candidate["val_loss"], global_best):
+            if result["improved"] and (is_better(candidate["val_bleu4"], candidate["val_loss"], global_best)
+                                       or _earlier_equal_candidate(candidate, global_best, config)):
                 payload = model_payload(model, config, source_vocab, target_vocab, tokenizers, args.group_id, candidate, counts)
                 if lean:
                     # Keep a trial's candidate in CPU memory, committing only a

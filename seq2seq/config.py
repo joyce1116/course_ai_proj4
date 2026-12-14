@@ -8,6 +8,38 @@ import re
 import sys
 from pathlib import Path
 
+ENCODER_DEFAULTS = {
+    "encoder_variant": "standard", "local_dim": 128, "local_num_heads": 4,
+    "local_kernel_sizes": "3,5", "relative_max_distance": 16,
+}
+
+
+def normalize_kernel_sizes(value):
+    try:
+        items = value.split(",") if isinstance(value, str) else list(value)
+        if any(isinstance(item, bool) or (not isinstance(item, str) and type(item) is not int) for item in items):
+            raise ValueError
+        kernels = tuple(sorted(int(item) for item in items))
+    except (TypeError, ValueError):
+        raise ValueError("local_kernel_sizes must contain two distinct positive odd integers.") from None
+    if len(kernels) != 2 or len(set(kernels)) != 2 or any(k <= 0 or k % 2 == 0 for k in kernels):
+        raise ValueError("local_kernel_sizes must contain two distinct positive odd integers.")
+    return kernels
+
+
+def encoder_settings(config):
+    """Canonical search identity. Old RNN/standard records need no new fields."""
+    if config["model"] != "transformer":
+        return {}
+    variant = config.get("encoder_variant", "standard")
+    settings = {"encoder_variant": variant}
+    if variant != "standard":
+        settings.update({key: config.get(key, value) for key, value in ENCODER_DEFAULTS.items()})
+        settings["local_kernel_sizes"] = ",".join(map(str, normalize_kernel_sizes(settings["local_kernel_sizes"])))
+        settings.update({key: config.get(key, DEFAULTS[key])
+                         for key in ("nhead", "dim_feedforward", "activation", "norm_first", "bias")})
+    return settings
+
 
 DEFAULTS = {
     "model": "rnn", "data_source": "local", "data_dir": "data/multi30k",
@@ -21,6 +53,7 @@ DEFAULTS = {
     "num_workers": 0, "fixed_sample_count": 8, "deterministic": True,
     "nhead": 4, "dim_feedforward": 256, "activation": "relu", "norm_first": False, "bias": True,
     "attention_dim": 128,
+    **ENCODER_DEFAULTS,
 }
 
 HYPERPARAMETER_KEYS = (
@@ -30,6 +63,7 @@ HYPERPARAMETER_KEYS = (
     "max_new_tokens", "num_workers", "fixed_sample_count", "deterministic",
     "nhead", "dim_feedforward", "activation", "norm_first", "bias",
     "attention_dim",
+    *ENCODER_DEFAULTS,
 )
 
 
@@ -96,6 +130,7 @@ def parse_train_args(argv=None, *, search=False):
         parser.add_argument("--record-diagnostics", action="store_true")
         parser.add_argument("--plot", action="store_true", help="Draw loss, BLEU and gradient curves after training.")
     args = parser.parse_args(argv)
+    args.local_kernel_sizes = normalize_kernel_sizes(args.local_kernel_sizes)
     validate_config(vars(args))
     if args.group_id < 1:
         parser.error("--group-id must be positive.")
@@ -113,6 +148,19 @@ def validate_config(c):
         if type(c.get("attention_dim", 128)) is not int or c.get("attention_dim", 128) <= 0:
             raise ValueError("attention_dim must be a positive integer.")
     if c["model"] == "transformer":
+        variant = c.get("encoder_variant", "standard")
+        if variant not in ("standard", "local", "relative", "local_relative"):
+            raise ValueError("Unknown encoder_variant.")
+        if variant != "standard":
+            if c["norm_first"] or not c["bias"]:
+                raise ValueError("Enhanced encoders require Post-LN (norm_first=false) and bias=true.")
+            for key in ("local_dim", "local_num_heads", "relative_max_distance"):
+                value = c.get(key, ENCODER_DEFAULTS[key])
+                if type(value) is not int or value <= 0:
+                    raise ValueError(f"{key} must be a positive integer.")
+            if c.get("local_dim", 128) % c.get("local_num_heads", 4):
+                raise ValueError("local_dim must be divisible by local_num_heads.")
+            normalize_kernel_sizes(c.get("local_kernel_sizes", "3,5"))
         if c["teacher_forcing_ratio"] != 1.0:
             raise ValueError("Transformer requires teacher_forcing_ratio=1.0.")
         if any(type(c[key]) is not int or c[key] <= 0 for key in ("embedding_dim", "nhead", "dim_feedforward")):

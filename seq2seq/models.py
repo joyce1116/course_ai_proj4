@@ -71,6 +71,10 @@ def build_model(config, source_vocab, target_vocab):
             nhead=config.get("nhead", 4), dim_feedforward=config.get("dim_feedforward", 256),
             activation=config.get("activation", "relu"), norm_first=config.get("norm_first", False),
             bias=config.get("bias", True),
+            encoder_variant=config.get("encoder_variant", "standard"),
+            local_dim=config.get("local_dim", 128), local_num_heads=config.get("local_num_heads", 4),
+            local_kernel_sizes=config.get("local_kernel_sizes", "3,5"),
+            relative_max_distance=config.get("relative_max_distance", 16),
         )
     if config["model"] != "rnn":
         raise ValueError(f"Unknown model: {config['model']}")

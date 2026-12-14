@@ -16,6 +16,8 @@ def main():
     inputs.add_argument("--sample-id", type=int, help="Zero-based validation sample (default: 0).")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--max-new-tokens", type=int, help="Default: checkpoint setting.")
+    parser.add_argument("--interventions", action="store_true", help="Local branch/scale log probabilities with fixed full-model prefixes.")
+    parser.add_argument("--plot-dir", type=Path, help="Explicitly draw enhanced encoder plots into this directory.")
     args = parser.parse_args()
     configure_environment(args)
 
@@ -36,13 +38,23 @@ def main():
         sample_id = None
         source_ids = source_vocab.encode(tokenizers.tokenize(args.text, "de"))
     limit = args.max_new_tokens if args.max_new_tokens is not None else checkpoint["config"]["max_new_tokens"]
-    trace = generation_attention(model, source_ids, source_vocab, target_vocab, limit)
+    if args.interventions and (checkpoint["config"]["model"] != "transformer"
+                               or checkpoint["config"].get("encoder_variant", "standard") not in ("local", "local_relative")):
+        parser.error("--interventions requires a Transformer local/local_relative encoder.")
+    if args.plot_dir and checkpoint["config"].get("encoder_variant", "standard") == "standard":
+        parser.error("--plot-dir requires an enhanced Transformer encoder.")
+    options = {"include_interventions": args.interventions} if checkpoint["config"]["model"] == "transformer" else {}
+    trace = generation_attention(model, source_ids, source_vocab, target_vocab, limit, **options)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", encoding="utf-8") as stream:
         json.dump({"sample_id": sample_id, "epoch": checkpoint["epoch"], **trace}, stream,
                   ensure_ascii=False, allow_nan=False, default=lambda tensor: tensor.tolist())
         stream.write("\n")
     print(args.output)
+    if args.plot_dir:
+        from seq2seq.transformer.visualization import plot_encoder_trace
+
+        print(plot_encoder_trace(trace, args.plot_dir))
 
 
 if __name__ == "__main__":
