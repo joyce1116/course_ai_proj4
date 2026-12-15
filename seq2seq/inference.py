@@ -45,6 +45,7 @@ def generate_predictions(model, loader, device, target_vocab, tokenizers, max_ne
             predictions.append({
                 "sample_id": row["sample_id"], "split": row["split"], "source": row["de"],
                 "reference": row["en"], "prediction": prediction,
+                "source_length": len(row["source_tokens"]),
                 "generated_length": len(content), "generated_steps": count,
                 "ended_with_eos": ended, "hit_length_limit": not ended,
                 "reached_max_new_tokens": count == max_new_tokens,

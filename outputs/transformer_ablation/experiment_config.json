@@ -1,0 +1,104 @@
+{
+  "config": {
+    "model": "transformer",
+    "data_source": "local",
+    "data_dir": "/home/homework2_cxy/data/multi30k",
+    "cache_dir": "/home/homework2_cxy/.cache/huggingface",
+    "dataset_revision": "main",
+    "offline": false,
+    "output_root": "outputs",
+    "gpus": "0",
+    "seed": 42,
+    "min_freq": 2,
+    "embedding_dim": 256,
+    "hidden_size": 256,
+    "num_layers": 2,
+    "dropout": 0.3,
+    "batch_size": 64,
+    "eval_batch_size": 128,
+    "epochs": 80,
+    "learning_rate": 0.0005,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_eps": 1e-08,
+    "weight_decay": 0.0001,
+    "teacher_forcing_ratio": 1.0,
+    "max_grad_norm": 1.0,
+    "patience": 8,
+    "max_new_tokens": 100,
+    "num_workers": 0,
+    "fixed_sample_count": 0,
+    "deterministic": true,
+    "nhead": 4,
+    "dim_feedforward": 256,
+    "activation": "relu",
+    "norm_first": false,
+    "bias": true,
+    "attention_dim": 128,
+    "encoder_variant": "standard",
+    "local_dim": 128,
+    "local_num_heads": 4,
+    "local_kernel_sizes": [
+      3,
+      5
+    ],
+    "relative_max_distance": 16
+  },
+  "variants": [
+    "standard",
+    "local",
+    "relative",
+    "local_relative"
+  ],
+  "prediction_checkpoints": {
+    "standard": {
+      "validation": {
+        "epoch": 39,
+        "val_loss": 1.7544082599333448,
+        "val_bleu4": 35.95984349483745
+      },
+      "test": {
+        "epoch": 39,
+        "val_loss": 1.7544082599333448,
+        "val_bleu4": 35.95984349483745
+      }
+    },
+    "local": {
+      "validation": {
+        "epoch": 44,
+        "val_loss": 1.6713262077183604,
+        "val_bleu4": 38.451355454809
+      },
+      "test": {
+        "epoch": 44,
+        "val_loss": 1.6713262077183604,
+        "val_bleu4": 38.451355454809
+      }
+    },
+    "relative": {
+      "validation": {
+        "epoch": 39,
+        "val_loss": 1.6688610636956804,
+        "val_bleu4": 37.82987964715873
+      },
+      "test": {
+        "epoch": 39,
+        "val_loss": 1.6688610636956804,
+        "val_bleu4": 37.82987964715873
+      }
+    },
+    "local_relative": {
+      "validation": {
+        "epoch": 30,
+        "val_loss": 1.6822571307998615,
+        "val_bleu4": 37.540530869924496
+      },
+      "test": {
+        "epoch": 30,
+        "val_loss": 1.6822571307998615,
+        "val_bleu4": 37.540530869924496
+      }
+    }
+  },
+  "scoring_errors": {}
+}

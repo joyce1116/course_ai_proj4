@@ -38,12 +38,55 @@ def load_split(args, split, tokenizers, source_vocab, target_vocab):
 
 def _lexical_metrics(predictions):
     values, timings = {}, {}
-    for name, metric in (("bleu1", lambda rows: bleu(rows, 1)), ("bleu2", lambda rows: bleu(rows, 2)),
-                         ("bleu4", lambda rows: bleu(rows, 4)), ("rouge_l", rouge_l)):
+    for name in ("bleu1", "bleu2", "bleu4", "rouge_l"):
         started = time.perf_counter()
-        values[name] = metric(predictions)
+        values[name] = lexical_metric(predictions, name)
         timings[name + "_time_sec"] = time.perf_counter() - started
     return values, timings
+
+
+def lexical_metric(predictions, name):
+    functions = {"bleu1": lambda rows: bleu(rows, 1), "bleu2": lambda rows: bleu(rows, 2),
+                 "bleu4": lambda rows: bleu(rows, 4), "rouge_l": rouge_l}
+    return functions[name](predictions)
+
+
+def generate_split(model, dataset, source_vocab, target_vocab, tokenizers, device,
+                   batch_size=128, max_new_tokens=100, seed=42):
+    """Structured generation only: no directories, metrics or checkpoint writes."""
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, drop_last=False,
+                        collate_fn=DynamicCollator(source_vocab.pad, target_vocab.pad),
+                        num_workers=0, pin_memory=device.type == "cuda",
+                        generator=torch.Generator().manual_seed(seed + 2))
+    synchronize(device)
+    started = time.perf_counter()
+    rows = generate_predictions(model, loader, device, target_vocab, tokenizers, max_new_tokens)
+    synchronize(device)
+    return rows, time.perf_counter() - started
+
+
+class BertScoreEvaluator:
+    """One lazy, reusable default BERTScore scorer for a final test phase."""
+    def __init__(self, device):
+        self.device, self.scorer, self.error = str(device), None, None
+
+    def score(self, predictions):
+        if self.error is not None:
+            raise RuntimeError(f"BERTScore initialization failed: {self.error}")
+        if self.scorer is None:
+            from bert_score import BERTScorer
+
+            try:
+                self.scorer = BERTScorer(model_type=BERTSCORE_MODEL, lang="en", device=self.device)
+            except Exception as exc:
+                self.error = exc
+                raise
+        _, _, f1 = self.scorer.score([r["prediction"] for r in predictions],
+                                     [r["reference_metric_text"] for r in predictions])
+        values = f1.cpu().tolist()
+        if len(values) != len(predictions) or not all(math.isfinite(value) for value in values):
+            raise RuntimeError("BERTScore must return one finite F1 per sample.")
+        return float(f1.double().mean().item())
 
 
 def evaluate(args):
@@ -61,15 +104,8 @@ def evaluate(args):
     if split == "validation" and (max_new_tokens != config["max_new_tokens"] or batch_size != config["eval_batch_size"]):
         raise ValueError("Supplementary validation must use the checkpoint's generation settings.")
     dataset = load_split(args, split, tokenizers, source_vocab, target_vocab)
-    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False, drop_last=False,
-                        collate_fn=DynamicCollator(source_vocab.pad, target_vocab.pad),
-                        num_workers=0, pin_memory=device.type == "cuda",
-                        generator=torch.Generator().manual_seed(config["seed"] + 2))
-    synchronize(device)
-    started = time.perf_counter()
-    predictions = generate_predictions(model, loader, device, target_vocab, tokenizers, max_new_tokens)
-    synchronize(device)
-    generation_time = time.perf_counter() - started
+    predictions, generation_time = generate_split(model, dataset, source_vocab, target_vocab, tokenizers, device,
+                                                   batch_size, max_new_tokens, config["seed"])
     scores, elapsed = _lexical_metrics(predictions)
     if split == "validation":
         summary = checkpoint_path.parent / "search_summary.csv"
@@ -98,7 +134,7 @@ def evaluate(args):
         "data_statistics": dataset.statistics(source_vocab, target_vocab),
         **scores, **elapsed,
     }
-    del model, loader, checkpoint, selected
+    del model, checkpoint, selected
     if device.type == "cuda":
         torch.cuda.empty_cache()
     for row in predictions:

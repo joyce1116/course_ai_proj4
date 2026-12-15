@@ -29,13 +29,18 @@ def make_loaders(datasets, source_vocab, target_vocab, config, device):
                        generator=torch.Generator().manual_seed(config["seed"] + 1), **common))
 
 
-def prepare_experiment(config):
-    device = select_device(config["gpus"])
-    seed_everything(config["seed"], config["deterministic"])
+def prepare_training_data(config):
     raw, _ = load_raw_splits(config["data_source"], config["data_dir"], config["cache_dir"],
                              config["dataset_revision"], splits=("train", "validation"))
     tokenizers, source_vocab, target_vocab = create_preprocessing(raw, config["min_freq"])
     datasets = {split: TranslationDataset(rows, tokenizers, source_vocab, target_vocab) for split, rows in raw.items()}
+    return datasets, tokenizers, source_vocab, target_vocab
+
+
+def prepare_experiment(config, *, prepared=None):
+    device = select_device(config["gpus"])
+    seed_everything(config["seed"], config["deterministic"])
+    datasets, tokenizers, source_vocab, target_vocab = prepared or prepare_training_data(config)
     model = build_model(config, source_vocab, target_vocab).to(device=device, dtype=torch.float32)
     counts = parameter_counts(model)
     optimizer = torch.optim.Adam(model.parameters(), lr=config["learning_rate"],
