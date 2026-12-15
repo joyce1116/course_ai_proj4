@@ -67,7 +67,8 @@ def _gradient_norm(parameters):
     return torch.stack(norms).norm(2).item() if norms else 0.0
 
 
-def train_epoch(model, loader, optimizer, device, config, target_pad, *, record_diagnostics=False, record_costs=False):
+def train_epoch(model, loader, optimizer, device, config, target_pad, *, record_diagnostics=False,
+                record_costs=False, record_grad_norm=False):
     model.train()
     groups = _layer_groups(model) if record_diagnostics else {}
     sums = {side: [0.0] * len(layers) for side, layers in groups.items()}
@@ -96,7 +97,7 @@ def train_epoch(model, loader, optimizer, device, config, target_pad, *, record_
                 for index, parameters in enumerate(layers):
                     sums[side][index] += _gradient_norm(parameters)
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), config["max_grad_norm"], error_if_nonfinite=True)
-        if record_diagnostics:
+        if record_diagnostics or record_grad_norm:
             value = norm.item()
             norm_sum += value
             norm_max = max(norm_max, value)
@@ -107,6 +108,10 @@ def train_epoch(model, loader, optimizer, device, config, target_pad, *, record_
     synchronize(device)
     stats = {"train_loss": loss_sum / token_count, "train_time_sec": time.perf_counter() - started,
              "train_target_tokens": token_count}
+    if record_grad_norm:
+        # Unweighted mean and maximum of the per-batch global L2 norm returned
+        # by clip_grad_norm_: these values describe gradients BEFORE clipping.
+        stats.update(grad_norm_before_clip_mean=norm_sum / batches, grad_norm_before_clip_max=norm_max)
     if record_diagnostics:
         stats["grad_stats"] = {"global_mean": norm_sum / batches, "global_max": norm_max,
                                **{side + "_layers": [value / batches for value in values] for side, values in sums.items()}}
@@ -135,12 +140,13 @@ def validation_epoch(model, loader, device, target_vocab, tokenizers, max_new_to
 
 
 def fit_epochs(model, optimizer, loaders, datasets, tokenizers, source_vocab, target_vocab, device, config,
-               *, record_diagnostics=False, record_costs=False, record_trace=False):
+               *, record_diagnostics=False, record_costs=False, record_trace=False, record_grad_norm=False):
     best, bad_epochs = None, 0
     expected_tokens = sum(len(row["target_ids"]) - 1 for row in datasets["train"].items)
     for epoch in range(1, config["epochs"] + 1):
         train = train_epoch(model, loaders[0], optimizer, device, config, target_vocab.pad,
-                            record_diagnostics=record_diagnostics, record_costs=record_costs)
+                            record_diagnostics=record_diagnostics, record_costs=record_costs,
+                            record_grad_norm=record_grad_norm)
         if train["train_target_tokens"] != expected_tokens:
             raise RuntimeError("Training must consume all train samples.")
         validation = validation_epoch(model, loaders[1], device, target_vocab, tokenizers, config["max_new_tokens"])

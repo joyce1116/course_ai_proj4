@@ -17,6 +17,8 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--config", type=Path)
     parser.add_argument("--gpus", default="0")
+    parser.add_argument("--figure", choices=("both", "bleu", "attention"), default="both",
+                        help="For visualize: both PNGs, predictions-only BLEU, or sample-619 cross-attention.")
     parser.add_argument("--variants", nargs="+", default=["standard", "local", "relative", "local_relative"])
     parser.add_argument("--data-dir")
     parser.add_argument("--cache-dir")
@@ -32,6 +34,8 @@ def main():
     args.variants = [variant for variant in allowed if variant in selected]
     if args.metrics_only and args.stage != "evaluate":
         parser.error("--metrics-only requires --stage evaluate.")
+    if args.figure != "both" and args.stage != "visualize":
+        parser.error("--figure requires --stage visualize.")
     args.run_dir = args.run_dir.expanduser().resolve()
     saved = args.run_dir / "experiment_config.json"
     if saved.exists():
@@ -57,6 +61,11 @@ def main():
         parser.error("Ablation requires model=transformer.")
     args.cache_dir, args.offline = config["cache_dir"], config["offline"]
     configure_environment(args)
+    if args.stage == "visualize":
+        from seq2seq.plotting import plot_ablation
+
+        print(plot_ablation(args.run_dir, args.variants, gpus=args.gpus, figure=args.figure))
+        return 0
     from seq2seq.ablation import run_ablation
 
     return run_ablation(args, config)

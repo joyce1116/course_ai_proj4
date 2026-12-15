@@ -297,17 +297,8 @@ def evaluate_variants(experiment, variants, metrics, *, metrics_only=False):
 
 def visualize_variants(experiment, variants):
     from .plotting import plot_ablation
-    from .transformer.visualization import export_ablation_diagnostics
 
-    rows = read_predictions(experiment.root)
-    for variant in variants:
-        checkpoint = experiment.completed(variant, required=True)
-        for split in ("validation", "test"):
-            if (not _prediction_group(rows, variant, split)
-                    or experiment.meta.get("prediction_checkpoints", {}).get(variant, {}).get(split) != _checkpoint_stamp(checkpoint)):
-                raise ValueError(f"Run --stage evaluate before visualize; current {variant}/{split} predictions are required.")
-    export_ablation_diagnostics(experiment.root, experiment.config, variants, rows)
-    plot_ablation(experiment.root, variants)
+    plot_ablation(experiment.root, variants, gpus=experiment.config["gpus"])
 
 
 def run_ablation(args, config):

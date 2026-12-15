@@ -249,3 +249,177 @@ def plot_ablation_modules(diagnostics, figures, variants):
         fig.tight_layout()
         fig.savefig(figures / "local_interventions.png", dpi=160)
         plt.close(fig)
+
+
+def extract_decoder_cross_sample(run_dir, predictions, *, gpus="0", sample_id=619):
+    """In-memory export from each best model's own greedy prefixes.
+
+    A matching existing diagnostic export supplies the EXACT encoded source
+    tokens, including UNK and boundaries. Otherwise restore the checkpoint's
+    saved spaCy tokenizer. No new JSON, predictions or metrics are written.
+    """
+    import gc
+    import json
+
+    import torch
+
+    from ..data import Vocabulary, restore_preprocessing
+    from ..models import build_model
+    from ..runtime import load_checkpoint, seed_everything, select_device
+    from . import generation_attention
+
+    root = Path(run_dir)
+    meta = json.loads((root / "experiment_config.json").read_text(encoding="utf-8"))
+    cached_path = root / "figures" / "attention_data.json"
+    cached = json.loads(cached_path.read_text(encoding="utf-8")) if cached_path.exists() else {}
+    sample = next((row for row in cached.get("samples", []) if row["sample_id"] == sample_id), None)
+    records = {}
+    for variant in ("standard", "local"):
+        rows = [row for row in predictions if row["variant"] == variant and row["split"] == "validation"
+                and int(row["sample_id"]) == sample_id]
+        if len(rows) != 1:
+            raise ValueError(f"Expected one validation prediction for {variant}/{sample_id}.")
+        records[variant] = rows[0]
+    if any(records["standard"][key] != records["local"][key] for key in ("source", "reference", "source_length")):
+        raise ValueError("Cross-attention panels must use the same validation source.")
+    device = select_device(gpus)
+    results = {}
+    for variant in ("standard", "local"):
+        checkpoint = load_checkpoint(root / variant / "best.pt")
+        config = checkpoint["config"]
+        stamp = {key: checkpoint[key] for key in ("epoch", "val_loss", "val_bleu4")}
+        if (config["model"] != "transformer" or config.get("encoder_variant", "standard") != variant
+                or checkpoint.get("kind", "best") != "best"
+                or checkpoint["epoch"] != checkpoint.get("best", checkpoint).get("epoch")):
+            raise ValueError(f"{variant}/best.pt is not the selected Transformer structure.")
+        if meta.get("prediction_checkpoints", {}).get(variant, {}).get("validation") != stamp:
+            raise ValueError(f"{variant} checkpoint does not match the saved validation predictions.")
+        saved = checkpoint.get("artifacts", checkpoint)
+        source, target = Vocabulary(saved["source_vocab"]), Vocabulary(saved["target_vocab"])
+        prior = sample.get("variants", {}).get(variant) if sample else None
+        reuse = (prior is not None and cached.get("best_checkpoints", {}).get(variant) == stamp
+                 and sample["source"] == records[variant]["source"]
+                 and sample["reference"] == records[variant]["reference"])
+        if reuse:
+            source_tokens = prior["source_tokens"]
+            if (not source_tokens or source_tokens[0] != source.itos[source.bos]
+                    or source_tokens[-1] != source.itos[source.eos]
+                    or len(source_tokens) != records[variant]["source_length"] + 2
+                    or any(token not in source.stoi for token in source_tokens)):
+                raise ValueError("Saved diagnostic source tokens are inconsistent with the checkpoint vocabulary.")
+            source_ids = [source.stoi[token] for token in source_tokens]
+        else:
+            tokenizers, source, target = restore_preprocessing(checkpoint)
+            source_ids = source.encode(tokenizers.tokenize(records[variant]["source"], "de"))
+            del tokenizers
+        seed_everything(config["seed"], config["deterministic"])
+        model = build_model(config, source, target)
+        model.load_state_dict(checkpoint["model_state"])
+        model.to(device=device, dtype=torch.float32).eval()
+        try:
+            trace = generation_attention(model, source_ids, source, target, config["max_new_tokens"])
+            if (reuse and cached.get("max_new_tokens") == config["max_new_tokens"]
+                    and [row["token"] for row in trace["steps"]] != [row["token"] for row in prior["steps"]]):
+                raise ValueError(f"Regenerated {variant}/{sample_id} tokens differ from the matching saved trace.")
+            # Each map is [heads, current-query=1, non-PAD source]. Keep the
+            # actual last-layer cross-attention, averaged over heads only.
+            matrix = torch.stack([step["decoder_cross"][-1].mean(dim=0)[0] for step in trace["steps"]])
+            # Source columns are lexical tokens (BOS/EOS removed, no renormalization).
+            # Target rows retain all actual emitted tokens, including the first EOS.
+            columns = [i for i, token in enumerate(trace["source_tokens"])
+                       if token not in (source.itos[source.bos], source.itos[source.eos], source.itos[source.pad])]
+            results[variant] = {"sample_id": sample_id, "source_tokens": [trace["source_tokens"][i] for i in columns],
+                                "target_tokens": [step["token"] for step in trace["steps"]],
+                                "attention": matrix[:, columns].tolist()}
+            del trace, matrix
+        finally:
+            del checkpoint, model, source, target
+            gc.collect()
+            if device.type == "cuda":
+                torch.cuda.empty_cache()
+    if results["standard"]["source_tokens"] != results["local"]["source_tokens"]:
+        raise ValueError("Cross-attention panels have different source-token columns.")
+    return results
+
+
+def _phrase_rows(tokens, phrase, occurrence):
+    starts = [i for i in range(len(tokens) - len(phrase) + 1) if tokens[i:i + len(phrase)] == list(phrase)]
+    if len(starts) < occurrence:
+        raise ValueError(f"Generated tokens do not contain occurrence {occurrence} of {' '.join(phrase)!r}.")
+    return starts[occurrence - 1], len(phrase)
+
+
+def plot_decoder_cross_comparison(traces, output_path):
+    """Compact labeled token grids and one shared blue probability scale.
+
+    Boundary-token rows are omitted for display only. Shorter outputs leave
+    genuinely empty space below them, rather than stretching their token rows.
+    """
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap, Normalize
+    from matplotlib.patches import Rectangle
+    import numpy as np
+
+    from ..plotting import _apply_ablation_font
+
+    variants = ("standard", "local")
+    tokens, arrays = {}, {}
+    for variant in variants:
+        values = np.asarray(traces[variant]["attention"], dtype=float)
+        expected = len(traces[variant]["target_tokens"]), len(traces[variant]["source_tokens"])
+        if values.shape != expected or not np.isfinite(values).all():
+            raise ValueError("Cross-attention rows/columns must match the generated/source tokens.")
+        indices = [i for i, token in enumerate(traces[variant]["target_tokens"]) if token not in ("<bos>", "<eos>", "<pad>")]
+        tokens[variant] = [traces[variant]["target_tokens"][i] for i in indices]
+        arrays[variant] = values[indices]
+        if not len(indices):
+            raise ValueError("The selected heatmap has no lexical generated tokens.")
+    if traces["standard"]["source_tokens"] != traces["local"]["source_tokens"]:
+        raise ValueError("The panels must have identical source-token columns.")
+    source_tokens = traces["standard"]["source_tokens"]
+    boxes = {"standard": _phrase_rows(tokens["standard"], ("a", "boat", "drives"), 2),
+             "local": _phrase_rows(tokens["local"], ("a", "boat", "passes", "by"), 1)}
+    scale = Normalize(vmin=0.0, vmax=max(float(values.max()) for values in arrays.values()) or 1.0)
+    cmap = LinearSegmentedColormap.from_list("cross_attention_blue", ["#E8F0F7", "#A9C6DE", "#6194BE", "#315F8C", "#153858"])
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.2))
+    max_rows = max(len(words) for words in tokens.values())
+    for ax, variant, title in zip(axes, variants, ("Standard", "Local")):
+        values = arrays[variant]
+        image = ax.imshow(values, origin="upper", aspect="auto", interpolation="nearest", cmap=cmap, norm=scale)
+        start, height = boxes[variant]
+        ax.add_patch(Rectangle((-0.48, start - 0.5), values.shape[1] - 0.04, height, zorder=4,
+                               linewidth=1.05, edgecolor="#A0526C", facecolor="none"))
+        ax.set_title(title, loc="left", fontsize=10.5, weight="bold", color="black", pad=8)
+        ax.set_xlim(-0.5, len(source_tokens) - 0.5)
+        ax.set_ylim(max_rows - 0.5, -0.5)
+        ax.set_xticks(range(len(source_tokens)), source_tokens, rotation=45, ha="right", rotation_mode="anchor", fontsize=8)
+        ax.set_yticks(range(len(tokens[variant])), tokens[variant], fontsize=8.5)
+        ax.set_xlabel("German source tokens", fontsize=9, color="black", labelpad=-4)
+        ax.tick_params(axis="both", length=0, colors="black", pad=4)
+        for index, label in enumerate(ax.get_yticklabels()):
+            if start <= index < start + height:
+                label.set_color("black")
+                label.set_weight("bold")
+        ax.set_xticks(np.arange(-0.5, len(source_tokens), 1), minor=True)
+        ax.set_yticks(np.arange(-0.5, len(tokens[variant]), 1), minor=True)
+        ax.grid(which="minor", color="white", linewidth=0.4)
+        ax.tick_params(which="minor", length=0)
+        for spine in ax.spines.values():
+            spine.set_color("#DCE3E9")
+            spine.set_linewidth(0.65)
+    axes[0].set_ylabel("Generated English tokens", fontsize=9, color="black", labelpad=9)
+    fig.text(0.08, 0.955, "Decoder cross-attention · validation sample 619", fontsize=13, weight="bold", color="black")
+    fig.subplots_adjust(left=0.08, right=0.89, bottom=0.22, top=0.84, wspace=0.33)
+    fig.canvas.draw()
+    position = axes[0].get_position()
+    color_axes = fig.add_axes([0.925, position.y0, 0.012, position.height])
+    colorbar = fig.colorbar(image, cax=color_axes)
+    colorbar.set_label("Mean attention weight", fontsize=9, color="black", labelpad=8)
+    colorbar.ax.tick_params(labelsize=8, colors="black", length=3)
+    colorbar.outline.set_visible(False)
+    _apply_ablation_font(fig)
+    fig.savefig(output_path, dpi=240, facecolor="white")
+    plt.close(fig)
