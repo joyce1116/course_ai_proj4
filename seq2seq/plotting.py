@@ -543,7 +543,7 @@ def plot_rnn_attention_comparison(attention_path, coverage_path, output_path):
         ax.set_ylim(max_rows - 0.5, -0.5)
         ax.set_xticks(range(len(source_tokens)), source_tokens, rotation=45, ha="right", rotation_mode="anchor", fontsize=8)
         ax.set_yticks(range(len(words)), words, fontsize=8.5)
-        ax.set_xlabel("German source tokens", color="black", fontsize=9, labelpad=-4)
+        ax.set_xlabel("German source tokens", color="black", fontsize=9, labelpad=6)
         ax.tick_params(axis="both", length=0, pad=4, colors="black")
         ax.set_xticks(np.arange(-0.5, len(source_tokens), 1), minor=True)
         ax.set_yticks(np.arange(-0.5, len(words), 1), minor=True)

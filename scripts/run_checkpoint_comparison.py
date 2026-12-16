@@ -180,7 +180,7 @@ def gradients(args):
     print(path, flush=True)
 
 
-def attention(args, metadata=None):
+def attention(args, metadata=None, *, generate=True):
     from seq2seq.data import write_json
     from seq2seq.plotting import figure_input, plot_rnn_attention_comparison
 
@@ -188,6 +188,13 @@ def attention(args, metadata=None):
     first = args.output_dir / "figures/rnn_attention.json"
     second = args.output_dir / "figures/rnn_coverage.json"
     cached_paths = [figure_input(args.output_dir, name, args.figures_dir) for name in (first.name, second.name)]
+    if not generate:
+        if not all(path.is_file() for path in cached_paths):
+            raise FileNotFoundError("Plot-only mode requires exported rnn_attention.json and rnn_coverage.json.")
+        path = args.figures_dir / "rnn_attention_coverage.png"
+        plot_rnn_attention_comparison(*cached_paths, path)
+        print(path, flush=True)
+        return
     metadata = metadata or checkpoint_metadata()
     cached = False
     try:
@@ -215,8 +222,8 @@ def attention(args, metadata=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", choices=("all", "evaluate", "curves", "gradients", "attention", "validate"), default="evaluate",
-                        help="Default evaluate: tests and data checks only. all evaluates successfully before plotting.")
+    parser.add_argument("--stage", choices=("all", "evaluate", "curves", "gradients", "attention", "plots", "validate"), default="evaluate",
+                        help="evaluate tests only; plots reads existing CSV/attention data without GPU inference; all evaluates first.")
     parser.add_argument("--gpus", choices=("0",), default="0")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/final_comparison")
     parser.add_argument("--figures-dir", type=Path, default=ROOT / "figures")
@@ -254,21 +261,21 @@ def main():
             success = False
         if args.stage == "all" and not success:
             return 1
-    if args.stage in ("all", "curves"):
+    if args.stage in ("all", "curves", "plots"):
         try:
             curves(args)
         except (OSError, ValueError, RuntimeError) as exc:
             print(str(exc), file=sys.stderr, flush=True)
             success = False
-    if args.stage in ("all", "gradients"):
+    if args.stage in ("all", "gradients", "plots"):
         try:
             gradients(args)
         except (OSError, ValueError, RuntimeError) as exc:
             print(str(exc), file=sys.stderr, flush=True)
             success = False
-    if args.stage in ("all", "attention"):
+    if args.stage in ("all", "attention", "plots"):
         try:
-            attention(args, metadata)
+            attention(args, metadata, generate=args.stage != "plots")
         except (OSError, ValueError, KeyError, RuntimeError) as exc:
             print(str(exc), file=sys.stderr, flush=True)
             success = False
