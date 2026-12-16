@@ -206,4 +206,5 @@ def evaluation_parser():
     p.add_argument("--batch-size", type=int, default=None, help="Default: checkpoint eval_batch_size.")
     p.add_argument("--max-new-tokens", type=int, default=None, help="Default: checkpoint setting.")
     p.add_argument("--output-root", default="evaluations")
+    p.add_argument("--output-dir", type=Path, help="Save the two test files directly in this directory.")
     return p

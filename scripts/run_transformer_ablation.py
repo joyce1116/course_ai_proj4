@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True)
     parser.add_argument("--config", type=Path)
     parser.add_argument("--gpus", default="0")
+    parser.add_argument("--figures-dir", type=Path, default=ROOT / "figures")
     parser.add_argument("--figure", choices=("both", "bleu", "attention"), default="both",
                         help="For visualize: both PNGs, predictions-only BLEU, or sample-619 cross-attention.")
     parser.add_argument("--variants", nargs="+", default=["standard", "local", "relative", "local_relative"])
@@ -64,7 +65,7 @@ def main():
     if args.stage == "visualize":
         from seq2seq.plotting import plot_ablation
 
-        print(plot_ablation(args.run_dir, args.variants, gpus=args.gpus, figure=args.figure))
+        print(plot_ablation(args.run_dir, args.variants, gpus=args.gpus, figure=args.figure, figures_dir=args.figures_dir))
         return 0
     from seq2seq.ablation import run_ablation
 

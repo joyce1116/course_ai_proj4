@@ -5,6 +5,16 @@ import json
 from pathlib import Path
 
 
+def figure_directory(output_dir=None):
+    return Path(output_dir).expanduser().resolve() if output_dir is not None else Path(__file__).resolve().parents[1] / "figures"
+
+
+def figure_input(run_dir, filename, figures_dir=None):
+    """Read centralized figure data first, with legacy run-folder fallback."""
+    current = figure_directory(figures_dir) / filename
+    return current if current.is_file() else Path(run_dir) / "figures" / filename
+
+
 def plot_history(csv_path, output_dir=None):
     import matplotlib
 
@@ -12,7 +22,7 @@ def plot_history(csv_path, output_dir=None):
     import matplotlib.pyplot as plt
 
     csv_path = Path(csv_path)
-    directory = Path(output_dir) if output_dir else csv_path.parent / "plots"
+    directory = figure_directory(output_dir) if output_dir is not None else csv_path.parent / "plots"
     directory.mkdir(parents=True, exist_ok=True)
     with csv_path.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -78,7 +88,7 @@ def length_group_scores(predictions, variants):
     return [len(ids) for ids in buckets], values
 
 
-def plot_ablation_overview(run_dir, variants=("standard", "local", "relative", "local_relative")):
+def plot_ablation_overview(run_dir, variants=("standard", "local", "relative", "local_relative"), *, figures_dir=None):
     """Read only this run's saved data; never generate translations or scores."""
     import textwrap
 
@@ -91,7 +101,7 @@ def plot_ablation_overview(run_dir, variants=("standard", "local", "relative", "
     from .transformer.visualization import plot_ablation_modules
 
     root = Path(run_dir)
-    figures = root / "figures"
+    figures = figure_directory(figures_dir if figures_dir is not None else root / "figures")
     figures.mkdir(parents=True, exist_ok=True)
 
     def read_rows(path):
@@ -108,7 +118,7 @@ def plot_ablation_overview(run_dir, variants=("standard", "local", "relative", "
 
     summary = {row["variant"]: row for row in read_rows(root / "ablation_summary.csv")}
     predictions = [json.loads(line) for line in (root / "predictions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
-    diagnostics = json.loads((figures / "attention_data.json").read_text(encoding="utf-8"))
+    diagnostics = json.loads(figure_input(root, "attention_data.json", figures).read_text(encoding="utf-8"))
     colors = {variant: f"C{index}" for index, variant in enumerate(("standard", "local", "relative", "local_relative"))}
     fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
     for variant in variants:
@@ -355,10 +365,10 @@ def plot_bleu_intervals(predictions, output_path):
     return results
 
 
-def plot_ablation(run_dir, variants=("standard", "local", "relative", "local_relative"), *, gpus="0", figure="both"):
+def plot_ablation(run_dir, variants=("standard", "local", "relative", "local_relative"), *, gpus="0", figure="both", figures_dir=None):
     """Only the two requested PNGs; existing unrelated plots/data stay intact."""
     root = Path(run_dir)
-    figures = root / "figures"
+    figures = figure_directory(figures_dir)
     figures.mkdir(parents=True, exist_ok=True)
     if figure not in ("both", "bleu", "attention"):
         raise ValueError("figure must be both, bleu or attention.")
@@ -372,10 +382,188 @@ def plot_ablation(run_dir, variants=("standard", "local", "relative", "local_rel
     if figure in ("both", "attention"):
         from .transformer.visualization import extract_decoder_cross_sample, plot_decoder_cross_comparison
 
-        traces = extract_decoder_cross_sample(root, predictions, gpus=gpus, sample_id=619)
+        traces = extract_decoder_cross_sample(root, predictions, gpus=gpus, sample_id=619, figures_dir=figures)
         plot_decoder_cross_comparison(traces, figures / "decoder_cross_0619.png")
         obsolete += ["encoder_sample_0619.png"]
     # Delete only the superseded plots, after all requested replacements succeed.
     for name in obsolete:
         (figures / name).unlink(missing_ok=True)
     return figures
+
+
+def plot_baseline_comparison(lstm_csv, transformer_csv, output_path):
+    """Full, unsmoothed histories, with each model's validation-selected epoch."""
+    import math
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    histories = []
+    for path, name, color, expected_best in ((lstm_csv, "LSTM", "#276F82", 74),
+                                              (transformer_csv, "Transformer", "#654D9C", 35)):
+        with Path(path).open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        if not rows or [int(row["epoch"]) for row in rows] != list(range(1, len(rows) + 1)):
+            raise ValueError(f"Incomplete epoch history: {path}")
+        if not all(math.isfinite(float(row[key])) for row in rows for key in ("train_loss", "val_loss", "val_bleu4")):
+            raise ValueError(f"Nonfinite curve values: {path}")
+        best = min(rows, key=lambda row: (-float(row["val_bleu4"]), float(row["val_loss"]), int(row["epoch"])))
+        if int(best["epoch"]) != expected_best:
+            raise ValueError(f"Expected {name} best epoch {expected_best}, found {best['epoch']}.")
+        histories.append((name, color, rows, best))
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.1))
+    last_epoch = max(len(rows) for _, _, rows, _ in histories)
+    for name, color, rows, best in histories:
+        epochs = [int(row["epoch"]) for row in rows]
+        axes[0].plot(epochs, [float(row["train_loss"]) for row in rows], color=color, linewidth=1.5, label=f"{name} train")
+        axes[0].plot(epochs, [float(row["val_loss"]) for row in rows], color=color, linewidth=1.5,
+                     linestyle="--", label=f"{name} validation")
+        axes[1].plot(epochs, [float(row["val_bleu4"]) for row in rows], color=color, linewidth=1.5, label=name)
+        epoch, score = int(best["epoch"]), float(best["val_bleu4"])
+        axes[1].scatter([epoch], [score], color=color, edgecolor="white", linewidth=0.5, marker="*", s=85, zorder=4)
+        axes[1].annotate(str(epoch), (epoch, score), xytext=(0, 7), textcoords="offset points", ha="center",
+                          color="black", fontsize=8.5)
+    for ax, title, ylabel in zip(axes, ("Loss", "Validation BLEU-4"), ("Cross entropy", "BLEU-4")):
+        ax.set_title(title, fontsize=10.5, color="black", loc="left", pad=8)
+        ax.set_xlabel("Epoch", fontsize=9.5, color="black", labelpad=6)
+        ax.set_ylabel(ylabel, fontsize=9.5, color="black", labelpad=7)
+        ax.set_xlim(1, last_epoch)
+        ax.margins(y=0.14)
+        ax.grid(color="#E6E9EE", linewidth=0.65)
+        ax.tick_params(labelsize=8.5, colors="black")
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        for side in ("bottom", "left"):
+            ax.spines[side].set_color("#D8DDE4")
+        ax.legend(loc="best", frameon=False, fontsize=8, labelcolor="black")
+    fig.text(0.08, 0.95, "Baseline training curves", fontsize=13, weight="bold", color="black")
+    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.16, top=0.82, wspace=0.28)
+    _apply_ablation_font(fig)
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=240, facecolor="white")
+    plt.close(fig)
+
+
+def plot_rnn_gradient_comparison(lstm_csv, attention_csv, output_path):
+    """Raw pre-clipping global norms: LSTM epochs 1-80, Attention epochs 1-20."""
+    import math
+
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    keys = ("grad_norm_before_clip_mean", "grad_norm_before_clip_max")
+    histories = []
+    for path, name, color, limit in ((lstm_csv, "LSTM", "#276F82", 80),
+                                     (attention_csv, "LSTM + Attention", "#654D9C", 20)):
+        with Path(path).open(encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream)
+            if not {"epoch", *keys} <= set(reader.fieldnames or []):
+                raise ValueError(f"Missing pre-clipping global gradient fields in {path}.")
+            rows = [row for row in reader if 1 <= int(row["epoch"]) <= limit]
+        if [int(row["epoch"]) for row in rows] != list(range(1, limit + 1)):
+            raise ValueError(f"Expected complete epochs 1 through {limit} in {path}.")
+        if not all(math.isfinite(float(row[key])) and float(row[key]) >= 0 for row in rows for key in keys):
+            raise ValueError(f"Nonfinite or negative gradient norms in {path}.")
+        if any(float(row[keys[0]]) > float(row[keys[1]]) for row in rows):
+            raise ValueError(f"A mean gradient norm exceeds its epoch maximum in {path}.")
+        histories.append((name, color, rows))
+    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.1))
+    for ax, key, title in zip(axes, keys, ("Epoch mean", "Epoch maximum")):
+        for name, color, rows in histories:
+            ax.plot([int(row["epoch"]) for row in rows], [float(row[key]) for row in rows],
+                     color=color, linewidth=1.5, label=name)
+        ax.axhline(1.0, color="#444444", linewidth=1.0, linestyle="--", label="Clipping threshold 1.0")
+        maximum = max(1.0, max(float(row[key]) for _, _, rows in histories for row in rows))
+        ax.set_ylim(0, maximum * 1.12)
+        ax.set_xlim(1, 80)
+        ax.set_title(title, fontsize=10.5, color="black", loc="left", pad=8)
+        ax.set_xlabel("Epoch", fontsize=9.5, color="black", labelpad=6)
+        ax.set_ylabel("Global gradient norm", fontsize=9.5, color="black", labelpad=7)
+        ax.grid(color="#E6E9EE", linewidth=0.65)
+        ax.tick_params(labelsize=8.5, colors="black")
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+        for side in ("bottom", "left"):
+            ax.spines[side].set_color("#D8DDE4")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper left", bbox_to_anchor=(0.075, 0.89), ncol=3,
+                frameon=False, fontsize=8.5, labelcolor="black", columnspacing=2.0)
+    fig.text(0.08, 0.95, "RNN gradient norms before clipping", fontsize=13, weight="bold", color="black")
+    fig.subplots_adjust(left=0.08, right=0.98, bottom=0.16, top=0.76, wspace=0.28)
+    _apply_ablation_font(fig)
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=240, facecolor="white")
+    plt.close(fig)
+
+
+def plot_rnn_attention_comparison(attention_path, coverage_path, output_path):
+    """Same validation source, each model's own generated words and raw alpha."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.colors import LinearSegmentedColormap, Normalize
+    import numpy as np
+
+    traces = [json.loads(Path(path).read_text(encoding="utf-8")) for path in (attention_path, coverage_path)]
+    if traces[0]["sample_id"] != traces[1]["sample_id"] or traces[0]["source_tokens"] != traces[1]["source_tokens"]:
+        raise ValueError("Attention and Coverage traces must use identical validation source tokens and sample_id.")
+    if traces[0]["coverage_in_scores"] or not traces[1]["coverage_in_scores"]:
+        raise ValueError("Expected ordinary Attention on the left and Coverage on the right.")
+    if traces[0]["prediction"] == traces[1]["prediction"]:
+        raise ValueError("Select a validation sample with different greedy translations.")
+    boundaries = {"<pad>", "<bos>", "<eos>"}
+    columns = [i for i, token in enumerate(traces[0]["source_tokens"]) if token not in boundaries]
+    source_tokens = [traces[0]["source_tokens"][i] for i in columns]
+    matrices, targets = [], []
+    for trace in traces:
+        raw = np.asarray([row["alpha"] for row in trace["steps"]], dtype=float)
+        if (raw.shape != (len(trace["steps"]), len(trace["source_tokens"])) or not np.isfinite(raw).all()
+                or (raw < 0).any() or not np.allclose(raw.sum(axis=1), 1.0, atol=1e-5)):
+            raise ValueError("Invalid source-aligned attention probabilities.")
+        indices = [i for i, row in enumerate(trace["steps"]) if row["token"] not in boundaries]
+        if not indices or not columns:
+            raise ValueError("Heatmaps require nonempty lexical source and generated tokens.")
+        matrices.append(raw[np.ix_(indices, columns)])
+        targets.append([trace["steps"][i]["token"] for i in indices])
+    scale = Normalize(0.0, max(float(matrix.max()) for matrix in matrices) or 1.0)
+    cmap = LinearSegmentedColormap.from_list("rnn_attention_blue", ["#E8F0F7", "#A9C6DE", "#6194BE", "#315F8C", "#153858"])
+    fig, axes = plt.subplots(1, 2, figsize=(12.0, 5.2))
+    max_rows = max(map(len, targets))
+    for ax, title, matrix, words in zip(axes, ("Attention", "Coverage"), matrices, targets):
+        image = ax.imshow(matrix, aspect="auto", interpolation="nearest", origin="upper", cmap=cmap, norm=scale)
+        ax.set_title(title, fontsize=10.5, color="black", weight="bold", loc="left", pad=8)
+        ax.set_xlim(-0.5, len(source_tokens) - 0.5)
+        ax.set_ylim(max_rows - 0.5, -0.5)
+        ax.set_xticks(range(len(source_tokens)), source_tokens, rotation=45, ha="right", rotation_mode="anchor", fontsize=8)
+        ax.set_yticks(range(len(words)), words, fontsize=8.5)
+        ax.set_xlabel("German source tokens", color="black", fontsize=9, labelpad=-4)
+        ax.tick_params(axis="both", length=0, pad=4, colors="black")
+        ax.set_xticks(np.arange(-0.5, len(source_tokens), 1), minor=True)
+        ax.set_yticks(np.arange(-0.5, len(words), 1), minor=True)
+        ax.grid(which="minor", color="white", linewidth=0.4)
+        ax.tick_params(which="minor", length=0)
+        for spine in ax.spines.values():
+            spine.set_color("#DCE3E9")
+            spine.set_linewidth(0.65)
+    axes[0].set_ylabel("Generated English tokens", color="black", fontsize=9, labelpad=9)
+    fig.text(0.08, 0.955, f"RNN attention · validation sample {traces[0]['sample_id']}",
+             fontsize=13, color="black", weight="bold")
+    fig.subplots_adjust(left=0.08, right=0.89, bottom=0.22, top=0.84, wspace=0.33)
+    position = axes[0].get_position()
+    color_axes = fig.add_axes([0.925, position.y0, 0.012, position.height])
+    colorbar = fig.colorbar(image, cax=color_axes)
+    colorbar.set_label("Attention weight", color="black", fontsize=9, labelpad=8)
+    colorbar.ax.tick_params(labelsize=8, colors="black", length=3)
+    colorbar.outline.set_visible(False)
+    _apply_ablation_font(fig)
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, dpi=240, facecolor="white")
+    plt.close(fig)

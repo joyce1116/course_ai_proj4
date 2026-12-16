@@ -1,0 +1,52 @@
+{
+  "checkpoint": "/home/homework2_cxy/outputs/rnn_attention_retrain/20261215_155416_341643/best.pt",
+  "model": "rnn_attention",
+  "split": "test",
+  "decoding": "greedy",
+  "samples": 1000,
+  "checkpoint_epoch": 12,
+  "checkpoint_val_bleu4": 38.034058177509756,
+  "checkpoint_val_loss": 1.5701702931581112,
+  "batch_size": 128,
+  "max_new_tokens": 100,
+  "bertscore_model": "microsoft/deberta-large-mnli",
+  "bertscore_lang": "en",
+  "test_generation_time_sec": 5.163343567401171,
+  "empty_predictions": 0,
+  "length_limited_predictions": 0,
+  "mean_generated_length": 12.605,
+  "data_statistics": {
+    "samples": 1000,
+    "source": {
+      "tokens": 12101,
+      "min_length": 5,
+      "max_length": 31,
+      "mean_length": 12.101,
+      "unknown_tokens": 474,
+      "unknown_rate": 0.039170316502768365,
+      "vocab_size": 8012
+    },
+    "target": {
+      "tokens": 13058,
+      "min_length": 5,
+      "max_length": 33,
+      "mean_length": 13.058,
+      "unknown_tokens": 246,
+      "unknown_rate": 0.01883902588451524,
+      "vocab_size": 6190
+    },
+    "loss_target_tokens_including_eos": 14058
+  },
+  "bleu1": 68.26149698361465,
+  "bleu2": 55.563082060311466,
+  "bleu4": 37.79522944043217,
+  "rouge_l": 0.6813368707461821,
+  "bleu1_time_sec": 0.025794530287384987,
+  "bleu2_time_sec": 0.05103829503059387,
+  "bleu4_time_sec": 0.09203370101749897,
+  "rouge_l_time_sec": 0.04532920569181442,
+  "bertscore_complete": 1,
+  "bertscore_f1": 0.8431652975678444,
+  "bertscore_time_sec": 20.97735506296158,
+  "evaluation_wall_time_sec": 29.17323991470039
+}

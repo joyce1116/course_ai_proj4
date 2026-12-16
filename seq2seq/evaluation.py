@@ -120,13 +120,17 @@ def evaluate(args):
         print("Validation | BLEU1={bleu1:.2f} BLEU2={bleu2:.2f} BLEU4={bleu4:.2f} ROUGE-L={rouge_l:.4f}".format(**scores))
         return scores
 
-    out = new_directory(args.output_root)
+    explicit_output = getattr(args, "output_dir", None)
+    out = explicit_output.expanduser().resolve() if explicit_output is not None else new_directory(args.output_root)
+    out.mkdir(parents=True, exist_ok=True)
     logger = make_logger(out)
     logger.info("Output: %s", out)
     results = {
+        "checkpoint": str(checkpoint_path), "model": config["model"], "split": "test", "decoding": "greedy",
         "samples": len(predictions), "checkpoint_epoch": checkpoint["epoch"],
         "checkpoint_val_bleu4": selected["val_bleu4"], "checkpoint_val_loss": selected["val_loss"],
         "batch_size": batch_size, "max_new_tokens": max_new_tokens,
+        "bertscore_model": BERTSCORE_MODEL, "bertscore_lang": "en",
         "test_generation_time_sec": generation_time,
         "empty_predictions": sum(not p["prediction_tokens"] for p in predictions),
         "length_limited_predictions": sum(p["hit_length_limit"] for p in predictions),

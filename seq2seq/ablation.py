@@ -295,10 +295,10 @@ def evaluate_variants(experiment, variants, metrics, *, metrics_only=False):
     return success
 
 
-def visualize_variants(experiment, variants):
+def visualize_variants(experiment, variants, *, figures_dir=None):
     from .plotting import plot_ablation
 
-    plot_ablation(experiment.root, variants, gpus=experiment.config["gpus"])
+    plot_ablation(experiment.root, variants, gpus=experiment.config["gpus"], figures_dir=figures_dir)
 
 
 def run_ablation(args, config):
@@ -310,5 +310,5 @@ def run_ablation(args, config):
     if args.stage in ("all", "evaluate"):
         success = evaluate_variants(experiment, args.variants, args.metrics, metrics_only=args.metrics_only)
     if args.stage in ("all", "visualize"):
-        visualize_variants(experiment, args.variants)
+        visualize_variants(experiment, args.variants, figures_dir=getattr(args, "figures_dir", None))
     return 0 if success else 1

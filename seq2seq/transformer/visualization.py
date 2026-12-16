@@ -100,7 +100,7 @@ def plot_encoder_trace(trace, output_dir):
     return root
 
 
-def export_ablation_diagnostics(run_dir, config, variants, predictions):
+def export_ablation_diagnostics(run_dir, config, variants, predictions, *, figures_dir=None):
     """Two shared length-quantile validation samples; final layer/head mean only."""
     import gc
     import json
@@ -110,6 +110,7 @@ def export_ablation_diagnostics(run_dir, config, variants, predictions):
 
     from ..data import write_json
     from ..evaluation import load_selected_model
+    from ..plotting import figure_input
     from . import generation_attention
 
     root = Path(run_dir)
@@ -118,18 +119,21 @@ def export_ablation_diagnostics(run_dir, config, variants, predictions):
     sample_ids = [ordered[round((len(ordered) - 1) * quantile)]["sample_id"] for quantile in (0.5, 0.9)]
     by_key = {(row["variant"], row["split"], row["sample_id"]): row for row in predictions}
     path = root / "figures" / "attention_data.json"
+    cached_path = figure_input(root, "attention_data.json", figures_dir)
     import csv
 
     with (root / "ablation_summary.csv").open(encoding="utf-8", newline="") as stream:
         selections = {row["variant"]: {"epoch": int(row["best_epoch"]), "val_loss": float(row["val_loss"]),
                                        "val_bleu4": float(row["val_bleu4"])}
                       for row in csv.DictReader(stream) if row["best_epoch"] and row["val_bleu4"]}
-    if path.exists():
-        saved = json.loads(path.read_text(encoding="utf-8"))
+    if cached_path.exists():
+        saved = json.loads(cached_path.read_text(encoding="utf-8"))
         if (saved.get("sample_ids") == sample_ids
                 and all(saved.get("best_checkpoints", {}).get(v) == selections.get(v) for v in variants)
                 and saved.get("max_new_tokens") == config["max_new_tokens"]
                 and all(v in sample["variants"] for sample in saved["samples"] for v in variants)):
+            if cached_path != path:
+                write_json(path, saved)
             return saved
     result = {"sample_ids": sample_ids, "best_checkpoints": {v: selections[v] for v in variants},
               "max_new_tokens": config["max_new_tokens"], "source_includes_bos_eos": True,
@@ -251,7 +255,7 @@ def plot_ablation_modules(diagnostics, figures, variants):
         plt.close(fig)
 
 
-def extract_decoder_cross_sample(run_dir, predictions, *, gpus="0", sample_id=619):
+def extract_decoder_cross_sample(run_dir, predictions, *, gpus="0", sample_id=619, figures_dir=None):
     """In-memory export from each best model's own greedy prefixes.
 
     A matching existing diagnostic export supplies the EXACT encoded source
@@ -265,12 +269,13 @@ def extract_decoder_cross_sample(run_dir, predictions, *, gpus="0", sample_id=61
 
     from ..data import Vocabulary, restore_preprocessing
     from ..models import build_model
+    from ..plotting import figure_input
     from ..runtime import load_checkpoint, seed_everything, select_device
     from . import generation_attention
 
     root = Path(run_dir)
     meta = json.loads((root / "experiment_config.json").read_text(encoding="utf-8"))
-    cached_path = root / "figures" / "attention_data.json"
+    cached_path = figure_input(root, "attention_data.json", figures_dir)
     cached = json.loads(cached_path.read_text(encoding="utf-8")) if cached_path.exists() else {}
     sample = next((row for row in cached.get("samples", []) if row["sample_id"] == sample_id), None)
     records = {}
